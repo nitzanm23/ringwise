@@ -14,6 +14,7 @@ type Tone = {
   gain: number;
 };
 
+/** The game's sounds, made with the Web Audio API */
 export class Sound {
   private context: AudioContext | null = null;
   private master: GainNode | null = null;

@@ -20,6 +20,7 @@ export const DISK_COLORS = [
   "#FF6FB5",
 ] as const;
 
+/** The board's width in layout units on wider screens */
 export const BOARD_WIDTH = 1000;
 
 /** The width on phones: a narrower board scales up, so the disks stay big enough to tap */

@@ -17,6 +17,7 @@ export type Command =
   | { kind: "view" }
   | { kind: "help" };
 
+/** The parts of a keyboard event that commandFor reads */
 export interface KeyInput {
   key: string;
   ctrlKey?: boolean;

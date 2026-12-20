@@ -9,6 +9,7 @@
 
 import { desktopApi, type DesktopApi } from "./engine/desktop";
 
+/** The two things that are saved */
 export type SaveKind = "progress" | "settings";
 
 /** The localStorage keys, with a version so a future format can move old saves over */
@@ -17,6 +18,7 @@ export const STORAGE_KEYS: Record<SaveKind, string> = {
   settings: "ringwise:settings:v1",
 };
 
+/** Where saves go: localStorage or the desktop app's files */
 export interface Store {
   load(kind: SaveKind): Promise<unknown>;
   save(kind: SaveKind, data: unknown): Promise<void>;

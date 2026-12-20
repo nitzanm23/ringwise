@@ -68,6 +68,7 @@ function gameTile(
       );
 }
 
+/** The climb: ten steps, each open once the one before is solved */
 export const climbScreen: Screen = (app, root) => {
   const open = app.climbOpen;
   root.append(
@@ -89,6 +90,7 @@ export const climbScreen: Screen = (app, root) => {
   );
 };
 
+/** Today's daily puzzle and the set of twelve */
 export const puzzlesScreen: Screen = (app, root) => {
   const today = app.catalog.daily;
   root.append(
@@ -113,6 +115,7 @@ export const puzzlesScreen: Screen = (app, root) => {
   );
 };
 
+/** The Academy: the six lessons with their stars */
 export const academyScreen: Screen = (app, root) => {
   root.append(
     h(
@@ -179,6 +182,7 @@ function nextFor(app: App, game: Game): { label: string; path: string } | null {
   return null;
 }
 
+/** A game, from the id in the URL */
 export const playScreen: Screen = (app, root, path) => {
   const id = path[0] ?? "";
   // A locked climb step, or an id that doesn't exist, goes back to its list

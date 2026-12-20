@@ -422,6 +422,7 @@ class LessonPlayer {
   }
 }
 
+/** One lesson, from the id in the URL */
 export const lessonScreen: Screen = (app, root, path) => {
   const lesson = app.lessons.find((item) => item.id === path[0]);
   if (!lesson) {

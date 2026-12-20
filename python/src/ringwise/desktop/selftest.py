@@ -31,6 +31,7 @@ def play_a_game(api: DesktopApi) -> bool:
     """Plays step 1 of the climb in the fewest moves, through call(), and checks the review."""
 
     def call(name: str, *args: object) -> Any:
+        """One engine call, the way the page makes it: JSON in, JSON out."""
         answer = api.call(name, json.dumps(args))
         assert isinstance(answer, str), answer
         return json.loads(answer)

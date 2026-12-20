@@ -8,6 +8,7 @@
 
 import { h } from "../dom";
 
+/** One radio choice in a dialog */
 export interface DialogChoice {
   value: string;
   label: string;
@@ -15,12 +16,14 @@ export interface DialogChoice {
   disabled?: boolean;
 }
 
+/** One button of a dialog */
 export interface DialogAction {
   value: string;
   label: string;
   tone?: "primary" | "danger";
 }
 
+/** What a dialog shows: its title, text, choices and buttons */
 export interface DialogOptions {
   title: string;
   text?: string;

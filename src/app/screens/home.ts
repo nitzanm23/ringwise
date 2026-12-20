@@ -36,6 +36,7 @@ function card(
       );
 }
 
+/** Home: the self-solving board, and the ways to play with progress on each */
 export const homeScreen: Screen = (app, root) => {
   const { progress, catalog, lessons } = app;
   const open = app.climbOpen;

@@ -7,6 +7,7 @@
 
 import type { CallName, Versions } from "./types";
 
+/** A call the page sends to the worker */
 export interface Request {
   id: number;
   call: CallName;
@@ -14,6 +15,7 @@ export interface Request {
   args: string;
 }
 
+/** What the worker sends back: ready, failed, or the answer to one call */
 export type Reply =
   | { kind: "ready"; versions: Versions }
   | { kind: "failed"; message: string }

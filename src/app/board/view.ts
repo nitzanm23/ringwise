@@ -8,6 +8,7 @@
 
 import type { Board, Move } from "./pegs";
 
+/** What the play screen needs from a board view, so 2D and 3D can swap mid-game */
 export interface BoardView {
   /** The element the view draws into, placed by the play screen */
   readonly element: HTMLElement;

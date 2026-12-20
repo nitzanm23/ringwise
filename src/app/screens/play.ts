@@ -57,6 +57,7 @@ const opening = (game: Game): State => ({
   watched: false,
 });
 
+/** The play screen: one game, its board, the coach line and the controls */
 export class PlayScreen {
   readonly element: HTMLElement;
   readonly game: Game;

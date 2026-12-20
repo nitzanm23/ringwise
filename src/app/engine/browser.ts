@@ -19,6 +19,7 @@ interface Pending {
   reject: (error: Error) => void;
 }
 
+/** The engine of the web app: Python in a Web Worker */
 export class BrowserEngine implements Engine {
   readonly kind = "browser";
   readonly ready: Promise<Versions>;

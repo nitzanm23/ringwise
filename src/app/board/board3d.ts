@@ -102,6 +102,7 @@ function label(text: string, color: string, size: number): Sprite {
   return sprite;
 }
 
+/** The 3D board, drawn with Three.js and rendered only when something moves */
 export class Board3D implements BoardView {
   readonly element: HTMLElement;
   private renderer: WebGLRenderer;

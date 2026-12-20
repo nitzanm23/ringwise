@@ -9,11 +9,13 @@
 /** The peg of each disk, smallest disk first */
 export type Board = number[];
 
+/** A move from one peg to another */
 export interface Move {
   from: number;
   to: number;
 }
 
+/** A game to play: its size, start, goal peg and fewest moves */
 export interface Game {
   id: string;
   title: string;
@@ -24,6 +26,7 @@ export interface Game {
   minimum: number;
 }
 
+/** How a move compares with the shortest route */
 export type Verdict = "best" | "detour" | "undo" | "blocked";
 
 /** The coach's verdict on one move */
@@ -62,6 +65,7 @@ export interface State {
   watched: boolean;
 }
 
+/** What a click on a peg did: lift, drop (with the coach's report), put back, or nothing */
 export type Selection =
   | { kind: "lift"; peg: number; disk: number; report: null }
   | { kind: "drop"; peg: number; disk: number; report: MoveReport }
@@ -72,6 +76,7 @@ export type Selection =
       report: null;
     };
 
+/** One part of the score, with the rule behind it */
 export interface ScorePart {
   label: string;
   points: number;
@@ -79,6 +84,7 @@ export interface ScorePart {
   rule: string;
 }
 
+/** The review of a game: the score, stars, parts and notes */
 export interface Review {
   score: number;
   stars: number;
@@ -91,6 +97,7 @@ export interface Review {
   reports: MoveReport[];
 }
 
+/** Everything there is to play, from the engine */
 export interface Catalog {
   climb: Game[];
   puzzles: Game[];
@@ -98,6 +105,7 @@ export interface Catalog {
   limits: { disks: number; disksWithFourPegs: number };
 }
 
+/** A lesson step to read, with a board to look at */
 export interface ReadStep {
   kind: "read";
   title: string;
@@ -112,6 +120,7 @@ export interface Call {
   to: number;
 }
 
+/** A lesson step that replays the recursion, with the calls open at each move */
 export interface WatchStep {
   kind: "watch";
   title: string;
@@ -120,6 +129,7 @@ export interface WatchStep {
   plan: (Move & { disk: number; calls: Call[] })[];
 }
 
+/** A lesson step with a board to solve */
 export interface TaskStep {
   kind: "task";
   title: string;
@@ -129,6 +139,7 @@ export interface TaskStep {
   fewest: boolean;
 }
 
+/** A lesson step with one question */
 export interface QuizStep {
   kind: "quiz";
   question: string;
@@ -137,8 +148,10 @@ export interface QuizStep {
   explanation: string;
 }
 
+/** Any lesson step */
 export type Step = ReadStep | WatchStep | TaskStep | QuizStep;
 
+/** One lesson of the Academy */
 export interface Lesson {
   id: string;
   title: string;
@@ -146,12 +159,14 @@ export interface Lesson {
   steps: Step[];
 }
 
+/** The best result on one game */
 export interface Best {
   stars: number;
   moves: number;
   score: number;
 }
 
+/** One finished game in the history */
 export interface HistoryEntry extends Best {
   id: string;
   title: string;
@@ -159,12 +174,14 @@ export interface HistoryEntry extends Best {
   minimum: number;
 }
 
+/** Saved progress, as the engine checked it */
 export interface Progress {
   best: Record<string, Best>;
   lessons: Record<string, number>;
   history: HistoryEntry[];
 }
 
+/** Saved settings, as the engine checked them */
 export interface Settings {
   view: "2d" | "3d";
   sound: boolean;
@@ -174,6 +191,7 @@ export interface Settings {
   showLeft: boolean;
 }
 
+/** Version numbers by name, for About */
 export type Versions = Record<string, string>;
 
 /** A started game: its session id, the game, and the first state */
@@ -212,6 +230,7 @@ export interface Calls {
   lesson_stars: [[firstAnswerRight: boolean, taskInFewest: boolean], number];
 }
 
+/** The name of any engine call */
 export type CallName = keyof Calls;
 
 /** The Python engine, wherever it runs */

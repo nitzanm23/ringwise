@@ -107,6 +107,7 @@ def seeded_random(seed: int) -> Callable[[], float]:
     state = seed & MASK
 
     def next_number() -> float:
+        """The next number, from 0 up to but not including 1."""
         nonlocal state
         state = (state + 0x6D2B79F5) & MASK
         t = imul(state ^ (state >> 15), state | 1)

@@ -32,6 +32,7 @@ export function shade(hex: string, amount: number): string {
   return `rgb(${channel(16)} ${channel(8)} ${channel(0)})`;
 }
 
+/** The 2D board, drawn in SVG */
 export class Board2D implements BoardView {
   readonly element: HTMLElement;
   private svg: SVGSVGElement;

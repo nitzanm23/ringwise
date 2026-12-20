@@ -56,6 +56,7 @@ const STARTING_SETTINGS: Settings = {
   showLeft: true,
 };
 
+/** The game app: starts the engine, routes between screens, and keeps settings and progress */
 export class App {
   progress: Progress = { best: {}, lessons: {}, history: [] };
   settings: Settings = { ...STARTING_SETTINGS };

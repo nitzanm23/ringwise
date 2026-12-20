@@ -39,6 +39,7 @@ export function desktopApi(): Promise<DesktopApi> {
   });
 }
 
+/** The engine of the desktop app: the computer's own Python, through pywebview */
 export class DesktopEngine implements Engine {
   readonly kind = "desktop";
   readonly ready: Promise<Versions>;
