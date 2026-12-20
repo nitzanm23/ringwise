@@ -1,0 +1,239 @@
+/**
+ * RingWise: the play screen: its bar, the board in 2D and 3D, the coach line and the actions.
+ */
+
+/* ========== LAYOUT ========== */
+
+.play {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 14px;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 16px var(--gutter) 18px;
+}
+
+.play.in-lesson {
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  height: auto;
+  padding: 0;
+}
+
+.play.in-lesson .stage {
+  height: min(48vh, 460px);
+}
+
+.play-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.play-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.play-title h1 {
+  overflow: hidden;
+  font-size: 1.35rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.play-title p {
+  color: var(--text-faint);
+  font-size: 0.88rem;
+}
+
+.stats {
+  display: flex;
+  gap: 6px;
+}
+
+.stat {
+  display: grid;
+  min-width: 70px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-raised);
+  text-align: center;
+}
+
+.stat span {
+  color: var(--text-faint);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.stat strong {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.stat-left strong {
+  color: var(--jade);
+}
+
+.view-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.18);
+}
+
+.view-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-soft);
+  font-weight: 700;
+}
+
+.view-choice .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.view-choice[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--dusk);
+}
+
+/* ========== STAGE ========== */
+
+.stage {
+  position: relative;
+  min-height: 0;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.board-view-3d {
+  position: absolute;
+  inset: 0;
+}
+
+.board-view-3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.stage .board-view-2d {
+  cursor: pointer;
+}
+
+.stage.dragging,
+.stage.dragging * {
+  cursor: grabbing;
+}
+
+/* Invisible buttons over the pegs: the keyboard and screen readers use them, the mouse doesn't */
+.peg-buttons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.peg-button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+}
+
+.peg-button:focus-visible {
+  outline: 2px dashed var(--jade);
+  outline-offset: -6px;
+  background: rgb(79 224 176 / 0.06);
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ========== COACH ========== */
+
+.coach {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.coach-line {
+  min-height: 3em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  color: var(--text);
+}
+
+/* One mark per move, colored by the coach's verdict */
+.trace {
+  display: flex;
+  gap: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  justify-content: flex-end;
+  max-width: min(40vw, 420px);
+  min-height: 22px;
+}
+
+/* ========== ACTIONS ========== */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions-gap {
+  flex: 1;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  font-weight: 650;
+  transition: background 0.18s;
+}
+
+.action:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.action:disabled {
+  opacity: 0.4;
+}

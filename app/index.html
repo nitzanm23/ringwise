@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    RingWise: the game. The same page is the web game here and the window of the desktop app.
+    Sections: Home (the ways to play), Climb, Puzzles, Academy and its lessons, Play (the board,
+      the coach line, the trace of moves, the actions), dialogs (settings, review, About).
+    Every screen is rendered into #app by src/app/main.ts, and the URL hash picks the screen.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Play the Tower of Hanoi in 2D or 3D, with a coach that judges every move and explains the best one, daily puzzles, and six lessons on the recursion behind it."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#1a1642" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>RingWise | Play the Tower of Hanoi with a Coach</title>
+
+    <!-- Website only: the desktop build leaves out everything up to the closing comment -->
+    <link rel="icon" href="../favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://nitzanm23.github.io/ringwise/app/" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X). These require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RingWise" />
+    <meta
+      property="og:title"
+      content="RingWise | Play the Tower of Hanoi with a Coach"
+    />
+    <meta
+      property="og:description"
+      content="The Tower of Hanoi in 2D or 3D, with a coach that judges every move and explains the best one, daily puzzles, and lessons on the recursion behind it."
+    />
+    <meta
+      property="og:url"
+      content="https://nitzanm23.github.io/ringwise/app/"
+    />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/ringwise/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="RingWise on a laptop and a phone: glass rings on brass pegs, with the coach's note under the board"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /Website only -->
+  </head>
+  <body>
+    <div id="app">
+      <!-- Shown until the game starts, and in place of it without JavaScript -->
+      <div class="boot">
+        <h1>RingWise</h1>
+        <p class="boot-note">Setting up the pegs.</p>
+        <noscript>
+          <p>RingWise needs JavaScript to run the game.</p>
+        </noscript>
+      </div>
+    </div>
+
+    <!-- Project script (bundled by Vite) -->
+    <script type="module" src="../src/app/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    RingWise: the product page, with the downloads and the way into the web game.
+    Sections: Header, Hero (a board the coach solves by itself), How it plays, The coach, 2D or
+      3D, The Academy, Ways to play, Download, Footer.
+    src/site/main.ts runs the hero's board and points the main button at the download for this
+      computer.
+  -->
+
+  <head>
+    <!-- Basic Meta -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="RingWise is the Tower of Hanoi with a coach that knows the shortest way from every position. Play in 2D or 3D, learn the recursion in six lessons, in the browser or on Mac and Windows."
+    />
+    <meta name="author" content="NM Dev · Nitzan Mizrachi" />
+    <meta name="theme-color" content="#1a1642" />
+    <meta name="color-scheme" content="dark" />
+
+    <title>RingWise | The Tower of Hanoi with a Coach</title>
+
+    <link rel="icon" href="./favicon.ico" sizes="32x32" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://nitzanm23.github.io/ringwise/" />
+
+    <!-- Home screen install (Android, iOS) -->
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+
+    <!-- Social sharing preview (LinkedIn, Slack, WhatsApp, X). These require absolute URLs -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RingWise" />
+    <meta
+      property="og:title"
+      content="RingWise | The Tower of Hanoi with a Coach"
+    />
+    <meta
+      property="og:description"
+      content="The Tower of Hanoi with a coach that judges every move and explains the best one, in 2D or 3D. In the browser, and as a desktop game for Mac and Windows."
+    />
+    <meta property="og:url" content="https://nitzanm23.github.io/ringwise/" />
+    <meta
+      property="og:image"
+      content="https://nitzanm23.github.io/ringwise/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="RingWise on a laptop and a phone: glass rings on brass pegs, with the coach's note under the board"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="RingWise home">
+        <picture>
+          <source media="(max-width: 560px)" srcset="./brand/mark.svg" />
+          <img src="./brand/logo-dark.svg" width="181" height="40" alt="" />
+        </picture>
+      </a>
+      <nav class="site-nav" aria-label="Page">
+        <a href="#how">How it plays</a>
+        <a href="#coach">The coach</a>
+        <a href="#academy">Academy</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="button primary small" href="./app/">Play now</a>
+    </header>
+
+    <main id="main">
+      <!-- ========== HERO ========== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text">
+          <h1 id="hero-title">Every move, explained.</h1>
+          <p class="lede">
+            RingWise is the Tower of Hanoi with a coach that knows the shortest
+            way from every position. Play it in 2D or 3D, learn the recursion
+            behind it, and get a review that shows where your moves went.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="./app/">Play in the browser</a>
+            <a class="button" href="#download" data-download-main
+              >Download for Mac or Windows</a
+            >
+          </div>
+          <p class="hero-note" data-download-note>
+            Free, with no account. Your progress stays on your device.
+          </p>
+        </div>
+        <div class="hero-board" data-attract>
+          <noscript>
+            <p class="hero-fallback">
+              With JavaScript on, the coach solves a board here, move by move.
+            </p>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- ========== HOW IT PLAYS ========== -->
+      <section class="section" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How it plays</h2>
+        <ol class="steps">
+          <li class="step">
+            <h3>Move the stack</h3>
+            <p>
+              Click a peg to lift its top disk, then click where it goes. You
+              can also drag it, tap it on a phone, or use the keys 1 to 4. A
+              disk can only land on a larger one.
+            </p>
+          </li>
+          <li class="step">
+            <h3>Hear from the coach</h3>
+            <p>
+              After each move the coach says whether it was the best one, and if
+              not, how many moves it added. A hint gives the move and the plan
+              behind it.
+            </p>
+          </li>
+          <li class="step">
+            <h3>Read your review</h3>
+            <p>
+              A solve ends with a score out of 100, the rule for each part
+              written beside it, and notes on where the moves went off the
+              shortest route.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ========== THE COACH ========== -->
+      <section class="section split" id="coach" aria-labelledby="coach-title">
+        <div>
+          <h2 id="coach-title">A coach that knows every position</h2>
+          <p class="section-lead">
+            Before the first move, RingWise works out how far the goal is from
+            every position the board can reach, up to 65,536 of them, with one
+            breadth-first search from the goal. A best move brings you one step
+            closer. Any other move adds a known number, and the coach says
+            which.
+          </p>
+          <p class="section-lead">
+            With three pegs it also explains the plan: the largest disk that is
+            out of place sets the goal, and every smaller disk has to wait on
+            the third peg first.
+          </p>
+        </div>
+        <figure class="coach-demo" aria-label="Examples of the coach's notes">
+          <p>
+            <span class="verdict verdict-best">Best move</span> The largest disk
+            is home. What is left is the same puzzle with one disk fewer.
+          </p>
+          <p>
+            <span class="verdict verdict-detour">Detour</span> That adds 2
+            moves. The best move was disk 1 to peg C.
+          </p>
+          <p>
+            <span class="verdict verdict-hint">Hint</span> Disk 4 has to reach
+            peg C, so the 3 smaller disks wait on peg B first. Next: disk 1 to
+            peg B.
+          </p>
+          <figcaption>
+            <span class="trace" aria-hidden="true"
+              ><span class="mark"></span><span class="mark"></span
+              ><span class="mark mark-detour"></span
+              ><span class="mark mark-undo"></span><span class="mark"></span
+              ><span class="mark"></span><span class="mark mark-blocked"></span
+              ><span class="mark"></span><span class="mark"></span
+              ><span class="mark"></span
+            ></span>
+            Every move leaves a mark under the board, colored by the coach's
+            verdict.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ========== 2D OR 3D ========== -->
+      <section class="section" id="views" aria-labelledby="views-title">
+        <h2 id="views-title">2D or 3D, the same game</h2>
+        <p class="section-lead">
+          Switch views in the middle of a game, even with a disk in your hand.
+          The 3D board is drawn with Three.js and loads only when you pick it.
+          Drag the background to turn it.
+        </p>
+        <div class="views">
+          <figure>
+            <img
+              src="./screens/play-2d.webp"
+              width="1200"
+              height="700"
+              alt="The 2D board: glass bars with their numbers, brass pegs, and peg C marked as the goal"
+              loading="lazy"
+            />
+            <figcaption>2D, clear at any size</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="./screens/play-3d.webp"
+              width="1200"
+              height="700"
+              alt="The 3D board: glossy rings on brass pegs over a stone base, lit from the front"
+              loading="lazy"
+            />
+            <figcaption>3D, with real light and shadow</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ========== ACADEMY ========== -->
+      <section
+        class="section split"
+        id="academy"
+        aria-labelledby="academy-title"
+      >
+        <div>
+          <h2 id="academy-title">The Academy</h2>
+          <p class="section-lead">
+            Six short lessons take you from the one rule to recursion, the idea
+            behind every solution. Each lesson has something to read, a board to
+            solve with the coach, and one question. You can watch the recursive
+            plan unfold, with the steps it has open at each move.
+          </p>
+          <p class="section-lead">
+            The score is about this puzzle and how you played it. It isn't an IQ
+            test, and speed never counts.
+          </p>
+        </div>
+        <ol class="lesson-list">
+          <li>
+            <strong>One rule</strong> What you may move, and what you may not.
+          </li>
+          <li>
+            <strong>Three moves for two</strong> The smallest plan, and why it
+            is the smallest.
+          </li>
+          <li>
+            <strong>Think backward</strong> Start from the move that matters
+            most.
+          </li>
+          <li>
+            <strong>The plan inside the plan</strong> Recursion, and where 2^n -
+            1 comes from.
+          </li>
+          <li>
+            <strong>The small disk's rhythm</strong> A rule you can follow
+            without counting.
+          </li>
+          <li><strong>A fourth peg</strong> One more peg, far fewer moves.</li>
+        </ol>
+      </section>
+
+      <!-- ========== WAYS TO PLAY ========== -->
+      <section class="section" aria-labelledby="modes-title">
+        <h2 id="modes-title">Ways to play</h2>
+        <dl class="modes-list">
+          <div>
+            <dt>The climb</dt>
+            <dd>
+              Ten steps, from 3 disks to 8, then four pegs. Each opens when you
+              solve the one before.
+            </dd>
+          </div>
+          <div>
+            <dt>Daily puzzle</dt>
+            <dd>
+              A scrambled board that changes every day, the same for everyone.
+            </dd>
+          </div>
+          <div>
+            <dt>Puzzles</dt>
+            <dd>
+              Twelve boards that start in the middle of a game, with a goal on
+              any peg.
+            </dd>
+          </div>
+          <div>
+            <dt>Free play</dt>
+            <dd>Any size, from 1 to 10 disks, with three or four pegs.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ========== DOWNLOAD ========== -->
+      <section
+        class="section download"
+        id="download"
+        aria-labelledby="download-title"
+      >
+        <h2 id="download-title">Download</h2>
+        <p class="section-lead">
+          Version 1.0. The desktop game is the same as the web one, in its own
+          window, with your progress saved in a file on your computer. The
+          installers are not signed with a paid developer certificate yet, so
+          your computer asks once before the first launch.
+        </p>
+        <div class="platforms">
+          <article class="platform glass" data-platform="mac">
+            <h3>macOS</h3>
+            <p class="requires">macOS 14 Sonoma or later</p>
+            <div class="platform-actions">
+              <a
+                class="button primary"
+                href="https://github.com/nitzanm23/ringwise/releases/latest/download/RingWise-macOS-AppleSilicon.dmg"
+                >Apple silicon (M1 and later)</a
+              >
+              <a
+                class="button"
+                href="https://github.com/nitzanm23/ringwise/releases/latest/download/RingWise-macOS-Intel.dmg"
+                >Intel</a
+              >
+            </div>
+            <ol class="first-launch">
+              <li>Open the .dmg and drag RingWise to Applications.</li>
+              <li>
+                Open RingWise. macOS says it cannot check the app, so click
+                Done.
+              </li>
+              <li>
+                In System Settings, open Privacy &amp; Security, scroll down and
+                click Open Anyway next to RingWise.
+              </li>
+            </ol>
+          </article>
+          <article class="platform glass" data-platform="windows">
+            <h3>Windows</h3>
+            <p class="requires">Windows 10 or 11, 64-bit</p>
+            <div class="platform-actions">
+              <a
+                class="button primary"
+                href="https://github.com/nitzanm23/ringwise/releases/latest/download/RingWise-Windows-Setup.exe"
+                >Download the installer</a
+              >
+            </div>
+            <ol class="first-launch">
+              <li>Run RingWise-Windows-Setup.exe.</li>
+              <li>
+                If Microsoft Defender SmartScreen appears, click More info, then
+                Run anyway.
+              </li>
+              <li>Finish the setup and open RingWise from the Start menu.</li>
+            </ol>
+          </article>
+        </div>
+        <p class="download-more">
+          Every version, with its changes, is on the
+          <a href="https://github.com/nitzanm23/ringwise/releases"
+            >releases page</a
+          >. The source code is on
+          <a href="https://github.com/nitzanm23/ringwise">GitHub</a>. No
+          installer needed for the <a href="./app/">web game</a>.
+        </p>
+      </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <img
+        src="./brand/logo-dark.svg"
+        width="136"
+        height="30"
+        alt=""
+        class="footer-logo"
+      />
+      <p>Desktop game · Portfolio demonstration</p>
+      <p>
+        &copy; <span data-year>2026</span> RingWise. Built by
+        <a
+          class="footer-credit"
+          href="https://nm-dev.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m18 16 4-4-4-4" />
+            <path d="m6 8-4 4 4 4" />
+            <path d="m14.5 4-5 16" /></svg
+          >&nbsp;NM Dev.</a
+        >
+      </p>
+    </footer>
+
+    <!-- Project script (bundled by Vite) -->
+    <script type="module" src="/src/site/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,238 @@
+/**
+ * RingWise: the board and the coach's marks, shared by the game and the product page.
+ *
+ * The 2D board's parts, the verdict labels, the marks of the move trace, and the board that
+ * solves itself on the home screen and the product page.
+ */
+
+/* ========== BOARD ========== */
+
+.board-view {
+  width: 100%;
+  height: 100%;
+}
+
+.board-2d {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.floor-glow {
+  pointer-events: none;
+}
+
+.base-shine {
+  fill: rgb(255 255 255 / 0.2);
+}
+
+.base-front {
+  fill: #191442;
+  stroke: rgb(255 255 255 / 0.06);
+}
+
+.peg-socket {
+  fill: rgb(8 5 30 / 0.45);
+}
+
+.goal-pill {
+  fill: rgb(79 224 176 / 0.16);
+  stroke: rgb(79 224 176 / 0.5);
+}
+
+.goal-text {
+  fill: var(--jade);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.peg-label {
+  fill: var(--text-faint);
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 750;
+}
+
+.peg.goal .peg-label {
+  fill: var(--jade);
+}
+
+.peg.refused .peg-rod {
+  animation: refuse 0.5s ease;
+}
+
+@keyframes refuse {
+  30% {
+    fill: var(--rose);
+    filter: drop-shadow(0 0 8px var(--rose));
+  }
+}
+
+.disk-shine {
+  fill: rgb(255 255 255 / 0.42);
+}
+
+.disk-number {
+  fill: rgb(27 23 69 / 0.78);
+  font-family: var(--font-display);
+  font-weight: 750;
+  pointer-events: none;
+}
+
+.disk-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 4px 3px rgb(8 5 30 / 0.38));
+  transition: filter 0.2s;
+}
+
+.disk.lifted .disk-body {
+  filter: drop-shadow(0 14px 14px rgb(8 5 30 / 0.55)) brightness(1.08);
+  animation: hover 1.8s ease-in-out infinite;
+}
+
+@keyframes hover {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.disk.hinted .disk-body {
+  animation: glow 1.3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  50% {
+    filter: drop-shadow(0 0 10px rgb(255 255 255 / 0.75)) brightness(1.15);
+  }
+}
+
+.disk.shake .disk-body {
+  animation: shake 0.42s ease;
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-9px);
+  }
+  40%,
+  80% {
+    transform: translateX(9px);
+  }
+}
+
+.disk.landed .disk-body {
+  animation: land 0.26s ease-out;
+}
+
+@keyframes land {
+  40% {
+    transform: scale(1.03, 0.9);
+  }
+}
+
+.hint-arc {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.7);
+  stroke-width: 3;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+}
+
+.hint-slot {
+  fill: rgb(255 255 255 / 0.1);
+  stroke: rgb(255 255 255 / 0.75);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+
+/* ========== VERDICTS ========== */
+
+.verdict {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.verdict-best {
+  background: rgb(79 224 176 / 0.18);
+  color: var(--jade);
+}
+
+.verdict-detour {
+  background: rgb(255 197 71 / 0.18);
+  color: var(--gold);
+}
+
+.verdict-undo,
+.verdict-blocked {
+  background: rgb(255 93 115 / 0.18);
+  color: #ff8a9a;
+}
+
+.verdict-hint {
+  background: rgb(255 255 255 / 0.14);
+  color: var(--text);
+}
+
+/* ========== MOVE MARKS ========== */
+
+.mark {
+  flex: none;
+  width: 7px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--jade);
+}
+
+.mark-detour {
+  background: var(--gold);
+}
+
+.mark-undo {
+  background: var(--rose);
+}
+
+.mark-blocked {
+  height: 10px;
+  align-self: center;
+  background: var(--slate);
+}
+
+/* ========== SELF-SOLVING BOARD ========== */
+
+/* The board that plays itself, with the coach's reason under it */
+.attract {
+  padding: 18px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      90% 60% at 50% 100%,
+      rgb(242 166 90 / 0.18),
+      transparent 70%
+    ),
+    rgb(14 11 44 / 0.35);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+.attract .board-view {
+  aspect-ratio: 1000 / 470;
+}
+
+.attract figcaption {
+  display: flex;
+  min-height: 3.2em;
+  margin-top: 6px;
+  padding-left: 14px;
+  border-left: 3px solid var(--jade);
+  color: var(--text-soft);
+  font-size: 0.95rem;
+}
+
+.attract-caption {
+  align-self: center;
+}

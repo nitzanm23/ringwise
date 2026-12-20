@@ -1,0 +1,64 @@
+/**
+ * RingWise: the product page's script.
+ *
+ * Runs the board the coach solves in the hero, and points the main download button at the
+ * installer for this computer. Without JavaScript the page still works: the hero says what the
+ * board would show, and the button goes to the download section.
+ */
+
+import "@fontsource-variable/bricolage-grotesque/wght.css";
+import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/board.css";
+import "../styles/site.css";
+
+import { attract } from "../app/board/attract";
+import { platformOf, type Platform } from "./platform";
+
+const RELEASES =
+  "https://github.com/nitzanm23/ringwise/releases/latest/download/";
+
+const DOWNLOADS: Record<
+  Exclude<Platform, "other">,
+  { file: string; label: string; note: string }
+> = {
+  mac: {
+    file: "RingWise-macOS-AppleSilicon.dmg",
+    label: "Download for Mac",
+    note: "For Apple silicon. Intel Macs and Windows are in the download section.",
+  },
+  windows: {
+    file: "RingWise-Windows-Setup.exe",
+    label: "Download for Windows",
+    note: "Windows 10 or 11, 64-bit. The Mac version is in the download section.",
+  },
+};
+
+/** Starts the self-solving board in the hero */
+function startBoard(): void {
+  const host = document.querySelector<HTMLElement>("[data-attract]");
+  if (!host) return;
+  const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  host.append(attract(motion).element);
+}
+
+/** Points the main button at this computer's installer, when there is one */
+function startDownload(): void {
+  const platform = platformOf(navigator.userAgent, navigator.maxTouchPoints);
+  const button = document.querySelector<HTMLAnchorElement>(
+    "[data-download-main]",
+  );
+  const note = document.querySelector<HTMLElement>("[data-download-note]");
+  document.documentElement.dataset.platform = platform;
+  if (platform === "other" || !button || !note) return;
+  const download = DOWNLOADS[platform];
+  button.href = RELEASES + download.file;
+  button.textContent = download.label;
+  note.textContent = download.note;
+}
+
+startBoard();
+startDownload();
+for (const year of document.querySelectorAll("[data-year]"))
+  year.textContent = String(new Date().getFullYear());
