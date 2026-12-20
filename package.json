@@ -2,9 +2,9 @@
   "name": "ringwise",
   "version": "1.0.0",
   "private": true,
-  "description": "The Tower of Hanoi with a coach that explains every move, in 2D or 3D, in the browser and as a desktop app.",
+  "description": "The Tower of Hanoi with a coach that explains every move, written in Python and running in the browser and as a desktop game, in 2D or 3D.",
   "license": "MIT",
-  "author": "NM Dev \u00b7 Nitzan Mizrachi (https://nm-dev.com)",
+  "author": "NM Dev · Nitzan Mizrachi (https://nm-dev.com)",
   "type": "module",
   "engines": {
     "node": "^22.13.0 || >=24.0.0"
