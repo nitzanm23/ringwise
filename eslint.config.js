@@ -25,5 +25,10 @@ export default tseslint.config(
     },
   },
   { files: ["src/**/*.ts"], languageOptions: { globals: globals.browser } },
+  // The Python worker runs in a Web Worker, not on the page
+  {
+    files: ["src/app/engine/worker.ts"],
+    languageOptions: { globals: globals.worker },
+  },
   prettier,
 );

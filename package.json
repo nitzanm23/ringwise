@@ -10,6 +10,7 @@
     "node": "^22.13.0 || >=24.0.0"
   },
   "scripts": {
+    "python": "node scripts/prepare-python.mjs",
     "predev": "node scripts/prepare-python.mjs",
     "dev": "vite --host 0.0.0.0",
     "dev:desktop": "vite --mode desktop --port 5174",
