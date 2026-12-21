@@ -134,7 +134,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-**118 Python tests** with pytest, and **45 TypeScript tests** with Vitest:
+**118 Python tests** with pytest, and **46 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the rules, the coach, the review, the content, the engine, the desktop app
