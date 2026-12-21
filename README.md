@@ -102,6 +102,7 @@ The game is one Python package. The rules, the solver, the coach, the scoring, t
 - **Seeded puzzles:** Puzzles and the daily puzzle come from a small seeded random number generator (mulberry32, with 32-bit masks in Python), so puzzle 7 and today's puzzle are the same on every device, and their fewest moves come from the same distance table.
 - **Saves that can't break the game:** Saved data is checked field by field by `progress.py` when it loads, and anything damaged falls back to the default. In the desktop app, Python writes each save to a temporary file and moves it into place, so a crash never leaves half a save.
 - **Installers built in CI:** On a version tag, GitHub Actions builds the app with PyInstaller on macOS (Apple silicon and Intel) and Windows, runs `--self-test` on each build (the bundled game, a whole game played through the engine to its review, a save and a load), then makes the `.dmg` images and an Inno Setup installer and publishes a release.
+- **A quiet console:** Pyodide makes a shared memory as it loads, for a sleep this project never uses, and browsers warn about that on any site that isn't cross-origin isolated, which GitHub Pages can't be. The build changes that one line so the memory is made on first use (`scripts/lazy-memory.mjs`, with a test).
 
 ---
 
@@ -133,7 +134,7 @@ flowchart LR
 
 ## 🧪 Testing
 
-**118 Python tests** with pytest, and **43 TypeScript tests** with Vitest:
+**118 Python tests** with pytest, and **45 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the rules, the coach, the review, the content, the engine, the desktop app
@@ -151,6 +152,7 @@ npm test               # the package inside Pyodide, the app against it in a sim
 | `python/tests/test_store.py`         | Saving and loading, damaged and refused saves, no temporary files left, each system's app data folder                                    |
 | `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line            |
 | `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, and the answers' shapes. The browser engine matches replies by id  |
+| `tests/lazy-memory.test.ts`          | The change to Pyodide's shared memory, made against the real Pyodide file                                                                |
 | `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a locked step, a full game to the review, a refused move, hints, undo  |
 | `tests/ui.test.ts`                   | Every keyboard shortcut, the board layout, the compact board for phones, the path of a move                                              |
 | `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places |
@@ -195,7 +197,7 @@ ringwise/
 │   ├── site/               # the product page's script and download platform
 │   └── styles/             # tokens, base, board, site, and app/ (screens, play, dialogs, narrow)
 ├── packaging/              # PyInstaller spec, app icons, Inno Setup script, disk image script
-├── scripts/                # prepare-python.mjs (Pyodide into public/python/), verify-build.mjs
+├── scripts/                # prepare-python.mjs (Pyodide into public/python/), lazy-memory.mjs, verify-build.mjs
 ├── tests/                  # Vitest tests
 ├── docs/                   # demo GIF, screenshots, signatures
 ├── public/                 # logo, icons, screenshots for the product page, social preview, manifest, sitemap
@@ -306,7 +308,7 @@ Dependabot opens grouped monthly updates for npm, pip, and the workflows' action
 
 - **Artwork:** The logo, the mark and the app icon are my own design.
 - **Sounds:** Made in the browser with the Web Audio API. There are no audio files.
-- **Libraries:** Pyodide (MPL 2.0), Three.js (MIT), pywebview (BSD), PyInstaller (GPL 2.0 with an exception that allows any license for the apps it builds).
+- **Libraries:** Pyodide (MPL 2.0, with the one change in `scripts/lazy-memory.mjs` made at build time), Three.js (MIT), pywebview (BSD), PyInstaller (GPL 2.0 with an exception that allows any license for the apps it builds).
 - **Fonts:** Bricolage Grotesque and Atkinson Hyperlegible Next (both OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
 - **The puzzle:** The Tower of Hanoi was published by Édouard Lucas in 1883. The four-peg method is by J. S. Frame and B. M. Stewart (1941), proven optimal for four pegs by Thierry Bousch (2014).
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
