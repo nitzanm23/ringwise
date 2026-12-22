@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ringwise"
-version = "1.0.1"
+version = "1.0.2"
 description = "The Tower of Hanoi with a coach: the rules, solver, scoring and lessons of RingWise."
 readme = "README.md"
 license = "MIT"

@@ -1,6 +1,6 @@
 {
   "name": "ringwise",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "The Tower of Hanoi with a coach that explains every move, written in Python and running in the browser and as a desktop game, in 2D or 3D.",
   "license": "MIT",
