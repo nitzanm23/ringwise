@@ -645,14 +645,12 @@ main {
   }
 }
 
-@media (max-width: 640px) {
+/* The links fold into the Menu button where the five links and Play now stop fitting on one
+   line beside the logo. Keep in step with src/site/main.ts */
+@media (max-width: 920px) {
   .site-header {
     flex-wrap: wrap;
     gap: 10px;
-  }
-
-  .brand img {
-    height: 36px;
   }
 
   .site-header > .button {
@@ -715,6 +713,12 @@ main {
       padding: 12px 14px;
       border-radius: 10px;
     }
+  }
+}
+
+@media (max-width: 640px) {
+  .brand img {
+    height: 36px;
   }
 
   .modes-list,
