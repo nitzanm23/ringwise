@@ -1,8 +1,8 @@
 /**
  * RingWise: the product page's script.
  *
- * Runs the board the coach solves in the hero, and points the main download button at the
- * installer for this computer. Without JavaScript the page still works: the hero says what the
+ * Runs the board the coach solves in the hero and the Menu button on narrow screens, and points
+ * the main download button at the installer for this computer. Without JavaScript the page still works: the hero says what the
  * board would show, and the button goes to the download section.
  */
 
@@ -14,6 +14,7 @@ import "../styles/board.css";
 import "../styles/site.css";
 
 import { attract } from "../app/board/attract";
+import { startMenu } from "./menu";
 import { platformOf, type Platform } from "./platform";
 
 const RELEASES =
@@ -60,5 +61,7 @@ function startDownload(): void {
 
 startBoard();
 startDownload();
+const header = document.querySelector<HTMLElement>(".site-header");
+if (header) startMenu(header, "(max-width: 640px)");
 for (const year of document.querySelectorAll("[data-year]"))
   year.textContent = String(new Date().getFullYear());

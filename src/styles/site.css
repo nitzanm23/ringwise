@@ -1,8 +1,9 @@
 /**
  * RingWise: the product page.
  *
- * One column of sections under a header that stays at the top. The hero puts the self-solving
- * board beside the title, and the download section ends the page.
+ * The board is the star. The hero centers the title over a wide stage where the coach solves a
+ * board by itself, with the horizon's glow under it. The steps hang from a brass rail like
+ * pegs, and the Academy's six lessons stand as a tower of disks, the first one smallest, on top.
  */
 
 /* ========== PAGE ========== */
@@ -58,20 +59,40 @@ main {
   height: 38px;
 }
 
+.brand {
+  margin-right: auto;
+}
+
+/* The links sit in a pill in the middle of the header */
 .site-nav {
   display: flex;
-  gap: 22px;
-  margin-left: auto;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.05);
 }
 
 .site-nav a {
+  padding: 7px 14px;
+  border-radius: 999px;
   color: var(--text-soft);
   font-weight: 600;
   text-decoration: none;
 }
 
 .site-nav a:hover {
+  background: rgb(255 255 255 / 0.08);
   color: var(--text);
+}
+
+.site-header > .button {
+  margin-left: auto;
+}
+
+/* The Menu button and its panel, on narrow screens only (src/site/menu.ts) */
+.menu-button {
+  display: none;
 }
 
 .button.small {
@@ -82,24 +103,22 @@ main {
 /* ========== HERO ========== */
 
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 56px);
   max-width: 1240px;
   margin: 0 auto;
   padding: clamp(28px, 6vw, 72px) var(--gutter) clamp(40px, 6vw, 80px);
+  text-align: center;
 }
 
 .hero h1 {
-  font-size: clamp(2.8rem, 6vw, 5.2rem);
+  font-size: clamp(3rem, 8vw, 6.6rem);
   font-weight: 780;
-  letter-spacing: -0.03em;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
 
 .lede {
-  max-width: 34em;
-  margin-top: 22px;
+  max-width: 36em;
+  margin: 22px auto 0;
   color: var(--text-soft);
   font-size: 1.15rem;
 }
@@ -107,6 +126,7 @@ main {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
   margin-top: 30px;
 }
@@ -115,6 +135,26 @@ main {
   margin-top: 14px;
   color: var(--text-faint);
   font-size: 0.9rem;
+}
+
+/* The stage: the board stands on the horizon, with its warm glow spreading under it */
+.hero-stage {
+  position: relative;
+  max-width: 1040px;
+  margin: clamp(36px, 6vw, 64px) auto 0;
+  text-align: left;
+}
+
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 40% -12% -18%;
+  z-index: -1;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgb(242 166 90 / 0.28),
+    transparent 70%
+  );
 }
 
 /* The board is added by the script, so its space is kept from the start and nothing shifts */
@@ -169,16 +209,30 @@ main {
   gap: clamp(24px, 5vw, 64px);
 }
 
-/* The three steps are a sequence, so they keep their numbers */
+/* The three steps hang from a brass rail like pegs, lettered A to C in the order they happen */
 .steps {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin-top: 32px;
+  margin-top: 36px;
+  padding-top: 46px;
   counter-reset: step;
 }
 
+.steps::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 8%;
+  left: 8%;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #8a6a2c, var(--brass), #8a6a2c);
+}
+
 .step {
+  position: relative;
   padding: 26px;
   border: 1px solid var(--line);
   border-radius: var(--radius-panel);
@@ -186,18 +240,26 @@ main {
   counter-increment: step;
 }
 
+/* The peg from the rail down to the step */
+.step::after {
+  content: "";
+  position: absolute;
+  top: -46px;
+  left: 50%;
+  width: 6px;
+  height: 46px;
+  margin-left: -3px;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #b48c3c, #f0d08a, #b48c3c);
+}
+
 .step::before {
-  content: counter(step);
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: 18px;
-  border-radius: 50%;
-  background: rgb(79 224 176 / 0.16);
-  color: var(--jade);
+  content: "Peg " counter(step, upper-alpha);
+  display: block;
+  margin-bottom: 12px;
+  color: var(--brass);
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 0.95rem;
   font-weight: 750;
 }
 
@@ -212,18 +274,24 @@ main {
 
 /* ========== COACH ========== */
 
+/* The coach's notes read like the log under the board, one note per line */
 .coach-demo {
   display: grid;
-  gap: 12px;
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  background: var(--surface);
+  gap: 18px;
 }
 
 .coach-demo p {
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--tone, var(--jade));
+  font-size: 1.05rem;
+}
+
+.coach-demo p:nth-child(2) {
+  --tone: var(--gold);
+}
+
+.coach-demo p:nth-child(3) {
+  --tone: #5b8cff;
 }
 
 .coach-demo .verdict {
@@ -239,8 +307,10 @@ main {
 
 .coach-demo .trace {
   display: flex;
-  gap: 3px;
+  gap: 4px;
   align-items: center;
+  transform: scale(1.4);
+  transform-origin: left center;
 }
 
 /* ========== VIEWS ========== */
@@ -269,40 +339,108 @@ main {
 
 /* ========== ACADEMY ========== */
 
-.lesson-list {
-  display: grid;
-  gap: 10px;
-  counter-reset: lesson;
+.academy {
+  text-align: center;
 }
 
-.lesson-list li {
+.academy h2,
+.academy .section-lead {
+  margin-right: auto;
+  margin-left: auto;
+}
+
+/* Six disks on one brass peg, each wider than the one above, in the board's own colors */
+.tower {
+  position: relative;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 14px;
-  padding: 14px 18px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
+  justify-items: center;
+  gap: 8px;
+  max-width: 880px;
+  margin: 40px auto 0;
+  padding-bottom: 18px;
+}
+
+.tower::before {
+  content: "";
+  position: absolute;
+  top: -28px;
+  bottom: 12px;
+  left: 50%;
+  z-index: -1;
+  width: 10px;
+  margin-left: -5px;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(90deg, #8a6a2c, #f0d08a, #8a6a2c);
+}
+
+/* The base the peg stands on */
+.tower::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 14px;
+  border-radius: 7px;
+  background: linear-gradient(#3a2f6e, #221a4d);
+  box-shadow: 0 10px 30px rgb(8 5 30 / 0.6);
+}
+
+.tower li {
+  width: calc(46% + var(--size) * 9%);
+  padding: 12px 22px;
+  border: 1px solid color-mix(in srgb, var(--tone) 75%, white);
+  border-radius: 999px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--tone) 52%, var(--dusk)),
+    color-mix(in srgb, var(--tone) 30%, var(--dusk))
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 6px 16px rgb(8 5 30 / 0.35);
   color: var(--text-soft);
-  counter-increment: lesson;
 }
 
-.lesson-list li::before {
-  content: counter(lesson);
-  grid-row: span 2;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgb(201 100 240 / 0.2);
-  color: #e3a6fb;
-  font-family: var(--font-display);
-  font-weight: 750;
-}
-
-.lesson-list strong {
+.tower strong {
+  display: block;
   color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.tower li:nth-child(1) {
+  --size: 0;
+  --tone: #ff5d73;
+}
+
+.tower li:nth-child(2) {
+  --size: 1;
+  --tone: #ff8a4c;
+}
+
+.tower li:nth-child(3) {
+  --size: 2;
+  --tone: #ffc547;
+}
+
+.tower li:nth-child(4) {
+  --size: 3;
+  --tone: #b8e05a;
+}
+
+.tower li:nth-child(5) {
+  --size: 4;
+  --tone: #38d9a9;
+}
+
+.tower li:nth-child(6) {
+  --size: 5;
+  --tone: #3cc4e8;
+}
+
+.tower-note {
+  margin-top: 22px;
+  color: var(--text-faint);
 }
 
 /* ========== WAYS TO PLAY ========== */
@@ -481,34 +619,104 @@ main {
 /* ========== NARROW ========== */
 
 @media (max-width: 960px) {
-  .hero,
   .split {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .steps,
   .modes-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .places {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 640px) {
-  .site-nav {
-    display: none;
+@media (max-width: 760px) {
+  /* The rail gives way to a stack of steps */
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 0;
   }
 
-  .brand {
-    margin-right: auto;
+  .steps::before,
+  .step::after {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .brand img {
     height: 36px;
   }
 
-  .steps,
+  .site-header > .button {
+    margin-left: 0;
+  }
+
+  /* Without the script, the links wrap onto a row of their own under the header */
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: var(--radius);
+  }
+
+  /* With scripting on, the links fold behind the Menu button from the first paint, so
+     nothing moves when the script arrives */
+  @media (scripting: enabled) {
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .menu-button svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .site-nav {
+      display: none;
+    }
+
+    /* The open menu lies over the page, under the header, instead of pushing the page down */
+    .menu-open .site-nav {
+      position: absolute;
+      top: calc(100% - 4px);
+      right: var(--gutter);
+      left: var(--gutter);
+      display: grid;
+      justify-content: stretch;
+      gap: 2px;
+      padding: 8px;
+      background: var(--surface-solid);
+      box-shadow: var(--shadow);
+    }
+
+    .menu-open .site-nav a {
+      padding: 12px 14px;
+      border-radius: 10px;
+    }
+  }
+
   .modes-list,
   .views,
   .platforms {
@@ -517,5 +725,11 @@ main {
 
   .hero-board {
     aspect-ratio: 620 / 600;
+  }
+
+  .tower li {
+    width: calc(70% + var(--size) * 6%);
+    padding: 10px 16px;
+    font-size: 0.92rem;
   }
 }

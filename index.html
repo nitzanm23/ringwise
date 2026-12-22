@@ -2,10 +2,11 @@
 <html lang="en">
   <!--
     RingWise: the product page, with the downloads and the way into the web game.
-    Sections: Header, Hero (a board the coach solves by itself), How it plays, The coach, 2D or
-      3D, The Academy, Ways to play, Download, Footer.
-    src/site/main.ts runs the hero's board and points the main button at the download for this
-      computer. The board plays a tour the Python coach recorded (src/content/attract.json), so
+    Sections: Header, Hero (a board the coach solves by itself, on a stage), How it plays, The
+      coach, 2D or 3D, The Academy (its six lessons stacked as a tower of disks), Ways to play,
+      One Python engine, Download, Footer.
+    src/site/main.ts runs the hero's board, the Menu button on narrow screens (menu.ts), and
+      points the main button at the download for this computer. The board plays a tour the Python coach recorded (src/content/attract.json), so
       this page never loads Python.
   -->
 
@@ -66,7 +67,19 @@
           <img src="./brand/logo-dark.svg" width="181" height="40" alt="" />
         </picture>
       </a>
-      <nav class="site-nav" aria-label="Page">
+      <button
+        class="menu-button"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        data-menu
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Page">
         <a href="#how">How it plays</a>
         <a href="#coach">The coach</a>
         <a href="#academy">Academy</a>
@@ -96,12 +109,14 @@
             Free, with no account. Your progress stays on your device.
           </p>
         </div>
-        <div class="hero-board" data-attract>
-          <noscript>
-            <p class="hero-fallback">
-              With JavaScript on, the coach solves a board here, move by move.
-            </p>
-          </noscript>
+        <div class="hero-stage">
+          <div class="hero-board" data-attract>
+            <noscript>
+              <p class="hero-fallback">
+                With JavaScript on, the coach solves a board here, move by move.
+              </p>
+            </noscript>
+          </div>
         </div>
       </section>
 
@@ -216,24 +231,19 @@
 
       <!-- ========== ACADEMY ========== -->
       <section
-        class="section split"
+        class="section academy"
         id="academy"
         aria-labelledby="academy-title"
       >
-        <div>
-          <h2 id="academy-title">The Academy</h2>
-          <p class="section-lead">
-            Six short lessons take you from the one rule to recursion, the idea
-            behind every solution. Each lesson has something to read, a board to
-            solve with the coach, and one question. You can watch the recursive
-            plan unfold, with the steps it has open at each move.
-          </p>
-          <p class="section-lead">
-            The score is about this puzzle and how you played it. It isn't an IQ
-            test, and speed never counts.
-          </p>
-        </div>
-        <ol class="lesson-list">
+        <h2 id="academy-title">The Academy</h2>
+        <p class="section-lead">
+          Six short lessons take you from the one rule to recursion, the idea
+          behind every solution. Each lesson has something to read, a board to
+          solve with the coach, and one question. You can watch the recursive
+          plan unfold, with the steps it has open at each move.
+        </p>
+        <!-- The lessons stand as a tower: the first is the smallest disk, on top -->
+        <ol class="tower">
           <li>
             <strong>One rule</strong> What you may move, and what you may not.
           </li>
@@ -255,6 +265,10 @@
           </li>
           <li><strong>A fourth peg</strong> One more peg, far fewer moves.</li>
         </ol>
+        <p class="tower-note">
+          The score is about this puzzle and how you played it. It isn't an IQ
+          test, and speed never counts.
+        </p>
       </section>
 
       <!-- ========== WAYS TO PLAY ========== -->

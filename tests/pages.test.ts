@@ -124,7 +124,7 @@ describe("the product page", () => {
   });
 
   it("names the Academy's lessons as the game does", () => {
-    const titles = [...page.querySelectorAll(".lesson-list strong")].map(
+    const titles = [...page.querySelectorAll(".tower strong")].map(
       (item) => item.textContent,
     );
     expect(titles).toEqual(lessons.map((lesson) => lesson.title));

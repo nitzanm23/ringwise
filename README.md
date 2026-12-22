@@ -127,35 +127,36 @@ flowchart LR
 | `src/app/screens/`             | Home, the climb, puzzles, the Academy, the play screen and the lesson player         | Browser, desktop game |
 | `src/app/board/`               | The layout both views share, the 2D view, the 3D view, the self-solving board        | Browser, desktop game |
 | `src/app/ui/`                  | Dialogs, the review, the shortcuts, the credit lines, the confetti                   | Browser, desktop game |
-| `src/site/`                    | The product page's self-solving board and its download button                        | Browser               |
+| `src/site/`                    | The product page's self-solving board, its Menu button and its download button       | Browser               |
 | `packaging/`                   | The PyInstaller spec, app icons, the Windows installer, the macOS disk image         | GitHub Actions        |
 
 ---
 
 ## 🧪 Testing
 
-**118 Python tests** with pytest, and **46 TypeScript tests** with Vitest:
+**118 Python tests** with pytest, and **49 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the rules, the coach, the review, the content, the engine, the desktop app
 npm test               # the package inside Pyodide, the app against it in a simulated browser, the pages
 ```
 
-| File                                 | What it checks                                                                                                                           |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `python/tests/test_board.py`         | Board rules, encoding, 2^n - 1 and Frame-Stewart against the search, solutions from any board, the recursive plan and the goal chain     |
-| `python/tests/test_coach.py`         | Best moves, detours and their cost, undo and blocked moves, hints and their reasons, the session, Show me, the review's score and notes  |
-| `python/tests/test_content.py`       | The climb, free play limits, seeded and daily puzzles, game ids, the lessons' tasks and questions, saved data with damaged entries       |
-| `python/tests/test_engine.py`        | Every call through `Engine.call` as JSON: the allowlist, a full game to its review, undo, redo, hints, Show me, closed sessions          |
-| `python/tests/test_saved_content.py` | The product page's recorded tour matches the coach, and solves both ways in the fewest moves                                             |
-| `python/tests/test_cli.py`           | The `ringwise` command: solve, four pegs, a puzzle, the daily puzzle, refused input                                                      |
-| `python/tests/test_store.py`         | Saving and loading, damaged and refused saves, no temporary files left, each system's app data folder                                    |
-| `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line            |
-| `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, and the answers' shapes. The browser engine matches replies by id  |
-| `tests/lazy-memory.test.ts`          | The change to Pyodide's shared memory, made against the real Pyodide file                                                                |
-| `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a locked step, a full game to the review, a refused move, hints, undo  |
-| `tests/ui.test.ts`                   | Every keyboard shortcut, the board layout, the compact board for phones, the path of a move                                              |
-| `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places |
+| File                                 | What it checks                                                                                                                                |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python/tests/test_board.py`         | Board rules, encoding, 2^n - 1 and Frame-Stewart against the search, solutions from any board, the recursive plan and the goal chain          |
+| `python/tests/test_coach.py`         | Best moves, detours and their cost, undo and blocked moves, hints and their reasons, the session, Show me, the review's score and notes       |
+| `python/tests/test_content.py`       | The climb, free play limits, seeded and daily puzzles, game ids, the lessons' tasks and questions, saved data with damaged entries            |
+| `python/tests/test_engine.py`        | Every call through `Engine.call` as JSON: the allowlist, a full game to its review, undo, redo, hints, Show me, closed sessions               |
+| `python/tests/test_saved_content.py` | The product page's recorded tour matches the coach, and solves both ways in the fewest moves                                                  |
+| `python/tests/test_cli.py`           | The `ringwise` command: solve, four pegs, a puzzle, the daily puzzle, refused input                                                           |
+| `python/tests/test_store.py`         | Saving and loading, damaged and refused saves, no temporary files left, each system's app data folder                                         |
+| `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line                 |
+| `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, and the answers' shapes. The browser engine matches replies by id       |
+| `tests/lazy-memory.test.ts`          | The change to Pyodide's shared memory, made against the real Pyodide file                                                                     |
+| `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a locked step, a full game to the review, a refused move, hints, undo       |
+| `tests/ui.test.ts`                   | Every keyboard shortcut, the board layout, the compact board for phones, the path of a move                                                   |
+| `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places      |
+| `tests/menu.test.ts`                 | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside |
 
 CI also runs Ruff and mypy in strict mode on the Python package, on Python 3.12 and 3.14.
 
@@ -194,7 +195,7 @@ ringwise/
 │   │   ├── board/          # pegs, layout, the 2D and 3D views, the self-solving board
 │   │   └── ui/             # dialog, review, help, credit, confetti
 │   ├── content/            # attract.json, the tour the Python coach recorded
-│   ├── site/               # the product page's script and download platform
+│   ├── site/               # the product page's script, Menu button and download platform
 │   └── styles/             # tokens, base, board, site, and app/ (screens, play, dialogs, narrow)
 ├── packaging/              # PyInstaller spec, app icons, Inno Setup script, disk image script
 ├── scripts/                # prepare-python.mjs (Pyodide into public/python/), lazy-memory.mjs, verify-build.mjs
@@ -289,7 +290,7 @@ Dependabot opens grouped monthly updates for npm, pip, and the workflows' action
   <img src="./docs/screenshots/academy.jpg" alt="The Academy: six lessons with their stars" width="49%" />
   <img src="./docs/screenshots/puzzles.jpg" alt="The puzzles: today's daily puzzle and the set of twelve, with sizes, fewest moves and best results" width="49%" />
   <img src="./docs/screenshots/mobile-home.jpg" alt="The home screen on a phone" width="24%" />
-  <img src="./docs/screenshots/product-page.jpg" alt="The product page: the headline Every move, explained, the play and download buttons, and the self-solving board" width="49%" />
+  <img src="./docs/screenshots/product-page.jpg" alt="The product page: the headline Every move, explained, centered over a wide stage where the board solves itself" width="49%" />
 </details>
 
 ---
