@@ -5,6 +5,7 @@
       "startServerReadyPattern": "Local",
       "url": [
         "http://localhost:4173/ringwise/",
+        "http://localhost:4173/ringwise/he/",
         "http://localhost:4173/ringwise/app/"
       ],
       "numberOfRuns": 3

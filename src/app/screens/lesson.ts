@@ -9,6 +9,7 @@
  * lesson's stars.
  */
 
+import { t } from "../../i18n";
 import type { App, Screen } from "../app";
 import { Board2D } from "../board/board2d";
 import { DISK_COLORS } from "../board/layout";
@@ -26,8 +27,8 @@ import { PlayScreen } from "./play";
 
 const describe = (call: Call): string =>
   call.count === 1
-    ? `Move disk 1 from ${pegName(call.from)} to ${pegName(call.to)}`
-    : `Carry ${call.count} disks from ${pegName(call.from)} to ${pegName(call.to)}`;
+    ? t().lesson.moveOne(pegName(call.from), pegName(call.to))
+    : t().lesson.carry(call.count, pegName(call.from), pegName(call.to));
 
 class LessonPlayer {
   readonly element: HTMLElement;
@@ -49,7 +50,7 @@ class LessonPlayer {
     this.lesson = lesson;
     const number = app.lessons.indexOf(lesson) + 1;
     this.body = h("div", { class: "lesson-body" });
-    this.dots = h("ol", { class: "step-dots", "aria-label": "Steps" });
+    this.dots = h("ol", { class: "step-dots", "aria-label": t().lesson.steps });
     this.back = h(
       "button",
       {
@@ -58,7 +59,7 @@ class LessonPlayer {
         onclick: () => this.go(this.index - 1),
       },
       icon("back"),
-      "Back",
+      t().lesson.back,
     );
     this.next = h("button", {
       class: "button primary",
@@ -75,7 +76,7 @@ class LessonPlayer {
           "a",
           { class: "bar-button labelled", href: "#/academy" },
           icon("back"),
-          h("span", {}, "Academy"),
+          h("span", {}, t().lesson.academy),
         ),
         h(
           "div",
@@ -83,7 +84,7 @@ class LessonPlayer {
           h(
             "p",
             { class: "lesson-kicker" },
-            `Lesson ${number} of ${app.lessons.length}`,
+            t().lesson.of(number, app.lessons.length),
           ),
           h("h1", { tabindex: -1 }, lesson.title),
         ),
@@ -92,7 +93,7 @@ class LessonPlayer {
       this.body,
       h(
         "nav",
-        { class: "lesson-nav", "aria-label": "Lesson steps" },
+        { class: "lesson-nav", "aria-label": t().lesson.nav },
         this.back,
         this.next,
       ),
@@ -143,7 +144,11 @@ class LessonPlayer {
       (step.kind === "task" && !this.solved) ||
       (step.kind === "quiz" && !this.answered);
     this.next.replaceChildren(
-      last ? "Finish" : step.kind === "task" && !this.solved ? "Skip" : "Next",
+      last
+        ? t().lesson.finish
+        : step.kind === "task" && !this.solved
+          ? t().lesson.skip
+          : t().lesson.next,
       icon(last ? "check" : "next"),
     );
     // The task can be skipped, but a lesson only finishes with its task solved and its
@@ -193,7 +198,7 @@ class LessonPlayer {
       "button",
       { class: "button", type: "button" },
       icon("restart"),
-      "Again",
+      t().lesson.again,
     );
     let running = false;
     let stopped = false;
@@ -213,11 +218,15 @@ class LessonPlayer {
       );
       counter.textContent =
         at >= plan.length
-          ? `Done: ${plan.length} moves, which is 2^${step.disks} - 1.`
-          : `Move ${at + 1} of ${plan.length}`;
+          ? t().lesson.watchDone(plan.length, step.disks)
+          : t().lesson.watchAt(at + 1, plan.length);
       play.replaceChildren(
         icon(running ? "stop" : "play"),
-        running ? "Pause" : at >= plan.length ? "Done" : "Play",
+        running
+          ? t().lesson.pause
+          : at >= plan.length
+            ? t().lesson.done
+            : t().lesson.play,
       );
       play.disabled = at >= plan.length;
     };
@@ -267,7 +276,7 @@ class LessonPlayer {
         h(
           "div",
           { class: "watch-panel" },
-          h("h3", {}, "Open steps of the plan"),
+          h("h3", {}, t().lesson.openSteps),
           calls,
           counter,
           h("div", { class: "watch-controls" }, play, restart),
@@ -282,17 +291,16 @@ class LessonPlayer {
       lesson: true,
       onSolved: (result, watched) => {
         if (watched) {
-          note.textContent =
-            "The coach solved it. Start over and solve it yourself to complete the task.";
+          note.textContent = t().lesson.coachSolved;
           return;
         }
         this.solved = true;
         this.fewest = this.fewest || result.moves === result.minimum;
         note.textContent = step.fewest
           ? result.moves === result.minimum
-            ? `Solved in ${result.moves} moves, the fewest. Task complete.`
-            : `Solved in ${result.moves} moves. The fewest is ${result.minimum}: start over to try for it, or go on.`
-          : `Solved in ${result.moves} moves. Task complete.`;
+            ? t().lesson.fewestDone(result.moves)
+            : t().lesson.notFewest(result.moves, result.minimum)
+          : t().lesson.taskDone(result.moves);
         this.updateNext();
       },
     });
@@ -330,10 +338,8 @@ class LessonPlayer {
               options.forEach((button) => (button.disabled = true));
             }
             feedback.replaceChildren(
-              h("strong", {}, right ? "Right. " : "Not quite. "),
-              right
-                ? step.explanation
-                : "Look at the rule again and try another answer.",
+              h("strong", {}, right ? t().lesson.right : t().lesson.wrong),
+              right ? step.explanation : t().lesson.tryAgain,
             );
             this.updateNext();
           },
@@ -375,25 +381,23 @@ class LessonPlayer {
       h(
         "article",
         { class: "lesson-done" },
-        h("h2", { tabindex: -1 }, "Lesson complete"),
+        h("h2", { tabindex: -1 }, t().lesson.complete),
         stars(earned),
         h(
           "ul",
           { class: "earned" },
-          h("li", {}, "One star for finishing the lesson."),
+          h("li", {}, t().lesson.starFinish),
           h(
             "li",
             {},
             this.firstAnswer
-              ? "One star for getting the question right the first time."
-              : "The first answer was wrong, so no star for the question. Retake the lesson to earn it.",
+              ? t().lesson.starQuestion
+              : t().lesson.noStarQuestion,
           ),
           h(
             "li",
             {},
-            this.fewest
-              ? "One star for solving the task in the fewest moves."
-              : "No star for the task: it wasn't solved in the fewest moves.",
+            this.fewest ? t().lesson.starFewest : t().lesson.noStarFewest,
           ),
         ),
         h(
@@ -403,16 +407,16 @@ class LessonPlayer {
             ? h(
                 "a",
                 { class: "button primary", href: `#/academy/${following.id}` },
-                `Lesson ${index + 2}: ${following.title}`,
+                t().lesson.following(index + 2, following.title),
                 icon("next"),
               )
             : h(
                 "a",
                 { class: "button primary", href: "#/climb" },
-                "Put it to work in the climb",
+                t().lesson.toClimb,
                 icon("next"),
               ),
-          h("a", { class: "button", href: "#/academy" }, "All lessons"),
+          h("a", { class: "button", href: "#/academy" }, t().lesson.all),
         ),
       ),
     );

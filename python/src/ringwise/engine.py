@@ -5,6 +5,9 @@ what a click on a peg does, what the coach says, how a game scores. In the brows
 runs it in Pyodide, and in the desktop app pywebview calls it directly. Both go through call(),
 which takes the method's name and its arguments as JSON text and answers in JSON text, and only
 runs the methods listed in CALLS.
+
+The screens set the language once with set_language. From then on every name, lesson, reason
+and review comes back in it.
 """
 
 from __future__ import annotations
@@ -18,16 +21,27 @@ from typing import Any
 from . import __version__, progress
 from .board import MAX_DISKS, MAX_DISKS_FOUR_PEGS, stacks
 from .coach import Hint, Report
-from .lessons import LESSONS, Lesson, Step, lesson_stars
-from .puzzles import CLIMB, PUZZLES, Game, climb_game, daily_game, game_for, puzzle_game
+from .lessons import LESSONS, Lesson, Step, lesson_stars, lessons
+from .puzzles import (
+    CLIMB,
+    PUZZLES,
+    Game,
+    climb_game,
+    daily_game,
+    game_for,
+    game_title,
+    puzzle_game,
+)
 from .recursive import recursive_plan
 from .review import Review
 from .session import Selection, Session
+from .words import Language, language, say
 
 # The methods call() may run, which are all the game needs
 CALLS = frozenset(
     {
         "versions",
+        "set_language",
         "catalog",
         "lessons",
         "game",
@@ -53,11 +67,11 @@ CALLS = frozenset(
 MAX_SESSIONS = 8
 
 
-def game_json(game: Game) -> dict[str, Any]:
-    """A game as the screens read it."""
+def game_json(game: Game, lang: Language = "en") -> dict[str, Any]:
+    """A game as the screens read it, named in the player's language."""
     return {
         "id": game.id,
-        "title": game.title,
+        "title": game_title(game, lang),
         "disks": game.disks,
         "pegs": game.pegs,
         "start": list(game.start),
@@ -100,7 +114,7 @@ def review_json(result: Review) -> dict[str, Any]:
     return asdict(result)
 
 
-def step_json(step: Step) -> dict[str, Any]:
+def step_json(step: Step, lang: Language = "en") -> dict[str, Any]:
     """A lesson step, with only the fields its kind uses."""
     if step.kind == "read":
         data: dict[str, Any] = {"title": step.title, "paragraphs": list(step.paragraphs)}
@@ -134,7 +148,7 @@ def step_json(step: Step) -> dict[str, Any]:
             "kind": "task",
             "title": step.title,
             "prompt": step.prompt,
-            "game": game_json(step.game),
+            "game": game_json(step.game, lang),
             "fewest": step.fewest,
         }
     return {
@@ -146,13 +160,13 @@ def step_json(step: Step) -> dict[str, Any]:
     }
 
 
-def lesson_json(lesson: Lesson) -> dict[str, Any]:
+def lesson_json(lesson: Lesson, lang: Language = "en") -> dict[str, Any]:
     """A lesson with its steps."""
     return {
         "id": lesson.id,
         "title": lesson.title,
         "summary": lesson.summary,
-        "steps": [step_json(step) for step in lesson.steps],
+        "steps": [step_json(step, lang) for step in lesson.steps],
     }
 
 
@@ -160,6 +174,7 @@ class Engine:
     """The open game sessions, and every call the game's screens make."""
 
     def __init__(self) -> None:
+        self.lang: Language = "en"
         self._sessions: dict[int, Session] = {}
         self._next = 1
         # Lesson tasks start from these games, which aren't in the catalog
@@ -180,24 +195,29 @@ class Engine:
         """The engine's version and the Python it runs on."""
         return {"Engine": __version__, "Python": platform.python_version()}
 
+    def set_language(self, lang: str) -> str:
+        """Sets the language the engine answers in, "en" or "he", and returns the one it set."""
+        self.lang = language(lang)
+        return self.lang
+
     def catalog(self, day: str) -> dict[str, Any]:
         """The climb, the puzzle set, the daily puzzle for a date, and the size limits."""
         datetime.date.fromisoformat(day)
         return {
-            "climb": [game_json(climb_game(index)) for index in range(len(CLIMB))],
-            "puzzles": [game_json(puzzle_game(index)) for index in range(len(PUZZLES))],
-            "daily": game_json(daily_game(day)),
+            "climb": [game_json(climb_game(i), self.lang) for i in range(len(CLIMB))],
+            "puzzles": [game_json(puzzle_game(i), self.lang) for i in range(len(PUZZLES))],
+            "daily": game_json(daily_game(day), self.lang),
             "limits": {"disks": MAX_DISKS, "disksWithFourPegs": MAX_DISKS_FOUR_PEGS},
         }
 
     def lessons(self) -> list[dict[str, Any]]:
         """Every lesson with its steps."""
-        return [lesson_json(lesson) for lesson in LESSONS]
+        return [lesson_json(lesson, self.lang) for lesson in lessons(self.lang)]
 
     def game(self, game_id: str) -> dict[str, Any] | None:
         """The game for an id, or None for an id that doesn't exist."""
         found = game_for(game_id) or self._lesson_games.get(game_id)
-        return game_json(found) if found else None
+        return game_json(found, self.lang) if found else None
 
     # --- Playing ---
 
@@ -208,11 +228,15 @@ class Engine:
             return None
         session_id = self._next
         self._next += 1
-        self._sessions[session_id] = Session(found)
+        self._sessions[session_id] = Session(found, self.lang)
         while len(self._sessions) > MAX_SESSIONS:
             del self._sessions[min(self._sessions)]
         session = self._sessions[session_id]
-        return {"session": session_id, "game": game_json(found), "state": self._state(session)}
+        return {
+            "session": session_id,
+            "game": game_json(found, self.lang),
+            "state": self._state(session),
+        }
 
     def select(self, session_id: int, peg: int) -> dict[str, Any]:
         """A click or key on a peg: lift, drop, put back, or nothing."""
@@ -275,8 +299,8 @@ class Engine:
     # --- Saved data ---
 
     def read_progress(self, raw: object) -> dict[str, Any]:
-        """Saved progress, checked entry by entry."""
-        return progress.read_progress(raw)
+        """Saved progress, checked entry by entry, with its history named in the language."""
+        return self._named(progress.read_progress(raw))
 
     def read_settings(self, raw: object) -> dict[str, Any]:
         """Saved settings, checked value by value."""
@@ -284,11 +308,11 @@ class Engine:
 
     def record_game(self, saved: object, entry: dict[str, Any]) -> dict[str, Any]:
         """Progress with a finished game added."""
-        return progress.record_game(progress.read_progress(saved), entry)
+        return self._named(progress.record_game(progress.read_progress(saved), entry))
 
     def record_lesson(self, saved: object, lesson_id: str, stars: int) -> dict[str, Any]:
         """Progress with a finished lesson added."""
-        return progress.record_lesson(progress.read_progress(saved), lesson_id, stars)
+        return self._named(progress.record_lesson(progress.read_progress(saved), lesson_id, stars))
 
     def climb_open(self, saved: object) -> int:
         """How many steps of the climb are open."""
@@ -300,10 +324,18 @@ class Engine:
 
     # --- Internals ---
 
+    def _named(self, saved: dict[str, Any]) -> dict[str, Any]:
+        """Progress whose history names each game in the language, whatever it was saved in."""
+        history = []
+        for entry in saved["history"]:
+            found = game_for(entry["id"]) or self._lesson_games.get(entry["id"])
+            history.append({**entry, "title": game_title(found, self.lang)} if found else entry)
+        return {**saved, "history": history}
+
     def _session(self, session_id: int) -> Session:
         session = self._sessions.get(int(session_id))
         if session is None:
-            raise ValueError("This game is closed. Open it again from the menu.")
+            raise ValueError(say(self.lang, "closed"))
         return session
 
     @staticmethod

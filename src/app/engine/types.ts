@@ -189,6 +189,8 @@ export interface Settings {
   motion: "system" | "full" | "reduced";
   coach: boolean;
   showLeft: boolean;
+  /** "auto" follows the browser or the system until the player picks a language */
+  language: "auto" | "en" | "he";
 }
 
 /** Version numbers by name, for About */
@@ -207,6 +209,7 @@ export interface Calls {
   catalog: [[day: string], Catalog];
   lessons: [[], Lesson[]];
   game: [[id: string], Game | null];
+  set_language: [[lang: string], "en" | "he"];
   start: [[id: string], Started | null];
   select: [
     [session: number, peg: number],

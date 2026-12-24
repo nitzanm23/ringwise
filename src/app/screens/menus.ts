@@ -7,6 +7,7 @@
  * PlayScreen.
  */
 
+import { t } from "../../i18n";
 import type { App, Screen } from "../app";
 import { h, icon, stars } from "../dom";
 import type { Game } from "../engine/types";
@@ -21,7 +22,7 @@ function listHeader(title: string, text: string): HTMLElement {
       "a",
       { class: "bar-button labelled", href: "#/" },
       icon("back"),
-      h("span", {}, "Menu"),
+      h("span", {}, t().bar.menu),
     ),
     h("div", {}, h("h1", { tabindex: -1 }, title), h("p", {}, text)),
   );
@@ -40,24 +41,19 @@ function gameTile(
     h(
       "span",
       { class: "tile-size" },
-      `${game.disks} disks · ${game.pegs} pegs`,
+      `${t().disks(game.disks)} · ${t().pegs(game.pegs)}`,
     ),
-    h("span", { class: "tile-goal" }, `${game.minimum} moves`),
+    h("span", { class: "tile-goal" }, t().moves(game.minimum)),
     locked
-      ? h(
-          "span",
-          { class: "tile-status" },
-          icon("lock"),
-          "Solve the step before",
-        )
+      ? h("span", { class: "tile-status" }, icon("lock"), t().lists.locked)
       : best
         ? h(
             "span",
             { class: "tile-status" },
             stars(best.stars),
-            `Best ${best.moves}`,
+            t().lists.best(best.moves),
           )
-        : h("span", { class: "tile-status" }, "Not solved yet"),
+        : h("span", { class: "tile-status" }, t().home.notSolved),
   ];
   return locked
     ? h("div", { class: "tile locked", "aria-disabled": "true" }, ...inner)
@@ -75,15 +71,12 @@ export const climbScreen: Screen = (app, root) => {
     h(
       "main",
       { class: "list" },
-      listHeader(
-        "The climb",
-        "Ten steps. Each one opens when the step before it is solved. Three stars means the fewest moves without a hint.",
-      ),
+      listHeader(t().home.climb, t().lists.climbText),
       h(
         "div",
         { class: "tiles" },
         ...app.catalog.climb.map((game, index) =>
-          gameTile(app, game, `Step ${index + 1}`, index >= open),
+          gameTile(app, game, t().lists.step(index + 1), index >= open),
         ),
       ),
     ),
@@ -97,18 +90,15 @@ export const puzzlesScreen: Screen = (app, root) => {
     h(
       "main",
       { class: "list" },
-      listHeader(
-        "Puzzles",
-        "These boards start in the middle of a game, and the goal can be any peg. The coach knows the shortest way home from every position.",
-      ),
-      h("h2", { class: "list-section" }, "Today"),
-      h("div", { class: "tiles" }, gameTile(app, today, "Daily puzzle")),
-      h("h2", { class: "list-section" }, "The set"),
+      listHeader(t().home.puzzles, t().lists.puzzlesText),
+      h("h2", { class: "list-section" }, t().lists.today),
+      h("div", { class: "tiles" }, gameTile(app, today, t().lists.daily)),
+      h("h2", { class: "list-section" }, t().lists.set),
       h(
         "div",
         { class: "tiles" },
         ...app.catalog.puzzles.map((game, index) =>
-          gameTile(app, game, `Puzzle ${index + 1}`),
+          gameTile(app, game, t().lists.puzzle(index + 1)),
         ),
       ),
     ),
@@ -121,10 +111,7 @@ export const academyScreen: Screen = (app, root) => {
     h(
       "main",
       { class: "list" },
-      listHeader(
-        "Academy",
-        "Six short lessons, from the one rule to the recursion behind every solution. Each has something to read, a board to solve and a question.",
-      ),
+      listHeader(t().home.academy, t().lists.academyText),
       h(
         "ol",
         { class: "lessons" },
@@ -144,7 +131,7 @@ export const academyScreen: Screen = (app, root) => {
               h("span", { class: "lesson-summary" }, lesson.summary),
               earned
                 ? stars(earned)
-                : h("span", { class: "lesson-status" }, "Not started"),
+                : h("span", { class: "lesson-status" }, t().lists.notStarted),
             ),
           );
         }),
@@ -160,23 +147,26 @@ function nextFor(app: App, game: Game): { label: string; path: string } | null {
   if (climb) {
     const step = Number(climb[1]);
     return step < steps.length
-      ? { label: `Step ${step + 1}`, path: `play/climb-${step + 1}` }
+      ? { label: t().lists.step(step + 1), path: `play/climb-${step + 1}` }
       : null;
   }
   const puzzle = /^puzzle-(\d+)$/.exec(game.id);
   if (puzzle) {
     const number = Number(puzzle[1]);
     return number < puzzles.length
-      ? { label: `Puzzle ${number + 1}`, path: `play/puzzle-${number + 1}` }
-      : { label: "All puzzles", path: "puzzles" };
+      ? {
+          label: t().lists.puzzle(number + 1),
+          path: `play/puzzle-${number + 1}`,
+        }
+      : { label: t().lists.allPuzzles, path: "puzzles" };
   }
   if (game.id.startsWith("daily-"))
-    return { label: "More puzzles", path: "puzzles" };
+    return { label: t().lists.morePuzzles, path: "puzzles" };
   const free = /^free-(\d+)-(\d)$/.exec(game.id);
   const most = free?.[2] === "4" ? limits.disksWithFourPegs : limits.disks;
   if (free && Number(free[1]) < most)
     return {
-      label: `${Number(free[1]) + 1} disks`,
+      label: t().disks(Number(free[1]) + 1),
       path: `play/free-${Number(free[1]) + 1}-${free[2]}`,
     };
   return null;

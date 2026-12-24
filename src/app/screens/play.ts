@@ -10,9 +10,10 @@
  * solution with the coach's reasons, and then the game isn't scored. A solve opens the review.
  */
 
+import { t } from "../../i18n";
 import type { App } from "../app";
 import { Board2D } from "../board/board2d";
-import { capital, diskName, pegName, stacks } from "../board/pegs";
+import { diskNumber, pegName, stacks } from "../board/pegs";
 import type { BoardView } from "../board/view";
 import type { Game, MoveReport, Review, State } from "../engine/types";
 import { h, icon } from "../dom";
@@ -30,13 +31,6 @@ export interface PlayOptions {
   /** Where the review's Next button goes, or nothing for no Next button */
   next?: { label: string; path: string } | null;
 }
-
-const VERDICT_TEXT: Record<MoveReport["verdict"], string> = {
-  best: "Best move",
-  detour: "Detour",
-  undo: "Took back",
-  blocked: "Not allowed",
-};
 
 /** Formats seconds as m:ss */
 const clock = (seconds: number): string =>
@@ -104,7 +98,7 @@ export class PlayScreen {
     this.game = game;
     this.state = opening(game);
     this.session = app.engine.call("start", game.id).then((started) => {
-      if (!started) throw new Error(`There is no game ${game.id}.`);
+      if (!started) throw new Error(t().play.noGame(game.id));
       this.state = started.state;
       return started.session;
     });
@@ -117,7 +111,7 @@ export class PlayScreen {
     this.coachLine = h("p", { class: "coach-line", "aria-live": "polite" });
     this.trace = h("ol", {
       class: "trace",
-      "aria-label": "Your moves, colored by the coach's verdict",
+      "aria-label": t().play.trace,
     });
     this.stats = {
       moves: h("strong", {}, "0"),
@@ -137,11 +131,16 @@ export class PlayScreen {
         h("span", {}, label),
       );
     this.actions = {
-      undo: action("undo", "Undo", () => void this.undo(), "U"),
-      redo: action("redo", "Redo", () => void this.redo()),
-      hint: action("hint", "Hint", () => void this.hint(), "H"),
-      show: action("play", "Show me", () => void this.showMe()),
-      restart: action("restart", "Start over", () => void this.restart(), "R"),
+      undo: action("undo", t().play.undo, () => void this.undo(), "U"),
+      redo: action("redo", t().play.redo, () => void this.redo()),
+      hint: action("hint", t().play.hint, () => void this.hint(), "H"),
+      show: action("play", t().play.show, () => void this.showMe()),
+      restart: action(
+        "restart",
+        t().play.restart,
+        () => void this.restart(),
+        "R",
+      ),
     };
     this.element = h(
       "section",
@@ -200,8 +199,8 @@ export class PlayScreen {
     void this.applySettings();
     this.say(
       options.lesson
-        ? "Your turn. The coach comments on each move."
-        : `Move the stack to peg ${pegName(game.goal)}. The fewest moves is ${game.minimum}.`,
+        ? t().play.lessonStart
+        : t().play.start(pegName(game.goal), game.minimum),
     );
     this.refresh();
     requestAnimationFrame(() => this.placeButtons());
@@ -265,31 +264,31 @@ export class PlayScreen {
         {
           class: "bar-button labelled",
           href: "#/",
-          "aria-label": "Back to the menu",
+          "aria-label": t().bar.back,
         },
         icon("back"),
-        h("span", {}, "Menu"),
+        h("span", {}, t().bar.menu),
       ),
       h(
         "div",
         { class: "play-title" },
         h("h1", { tabindex: -1 }, game.title),
-        h(
-          "p",
-          {},
-          `Goal: peg ${pegName(game.goal)} · Fewest moves: ${game.minimum}`,
-        ),
+        h("p", {}, t().play.goal(pegName(game.goal), game.minimum)),
       ),
       h(
         "div",
         { class: "stats" },
-        stat("Moves", this.stats.moves, "moves"),
-        stat("Left", this.stats.left, "left"),
-        stat("Time", this.stats.time, "time"),
+        stat(t().play.moves, this.stats.moves, "moves"),
+        stat(t().play.left, this.stats.left, "left"),
+        stat(t().play.time, this.stats.time, "time"),
       ),
       h(
         "div",
-        { class: "view-switch", role: "group", "aria-label": "View" },
+        {
+          class: "view-switch",
+          role: "group",
+          "aria-label": t().settings.view,
+        },
         ...this.viewButtons,
       ),
       h(
@@ -297,7 +296,7 @@ export class PlayScreen {
         {
           class: "bar-button",
           type: "button",
-          "aria-label": "Keyboard shortcuts",
+          "aria-label": t().play.shortcuts,
           onclick: () => void showHelp(this.app.root),
         },
         h("span", { class: "key-glyph", "aria-hidden": "true" }, "?"),
@@ -307,7 +306,7 @@ export class PlayScreen {
         {
           class: "bar-button",
           type: "button",
-          "aria-label": "Settings",
+          "aria-label": t().bar.settings,
           onclick: () => void this.app.openSettings(),
         },
         icon("settings"),
@@ -497,17 +496,14 @@ export class PlayScreen {
         case "lift":
           this.view.lift(peg);
           this.app.sound.lift();
-          this.say(
-            `${capital(diskName(selection.disk))} lifted. Choose a peg for it.`,
-            "lift",
-          );
+          this.say(t().play.lifted(diskNumber(selection.disk)), "lift");
           break;
         case "cancel":
           this.view.lift(null);
-          this.say("Put back.");
+          this.say(t().play.putBack);
           break;
         case "empty":
-          this.say(`Peg ${pegName(peg)} is empty.`);
+          this.say(t().play.empty(pegName(peg)));
           break;
         case "done":
           break;
@@ -534,10 +530,7 @@ export class PlayScreen {
     this.addTrace(report);
     if (this.app.settings.coach || this.options.lesson)
       this.say(report.message, report.verdict);
-    else
-      this.say(
-        `${capital(diskName(report.disk))} to peg ${pegName(report.to)}.`,
-      );
+    else this.say(t().play.moved(diskNumber(report.disk), pegName(report.to)));
     this.refresh();
     if (state.solved) await this.finish();
   }
@@ -560,7 +553,7 @@ export class PlayScreen {
         await this.animate({ from: report.to, to: report.from });
         this.trace.lastElementChild?.remove();
         this.say(
-          `Undone: ${diskName(report.disk)} is back on peg ${pegName(report.from)}. Undo is free.`,
+          t().play.undone(diskNumber(report.disk), pegName(report.from)),
         );
       }
       this.refresh();
@@ -575,9 +568,7 @@ export class PlayScreen {
       if (!report) return;
       await this.animate(report);
       this.addTrace(report);
-      this.say(
-        `Redone: ${diskName(report.disk)} to peg ${pegName(report.to)}.`,
-      );
+      this.say(t().play.redone(diskNumber(report.disk), pegName(report.to)));
       this.refresh();
       if (state.solved) await this.finish();
     });
@@ -612,7 +603,7 @@ export class PlayScreen {
       this.timer = 0;
       this.seconds = 0;
       this.stats.time.textContent = clock(0);
-      this.say("Starting over. The count is back to zero.");
+      this.say(t().play.startingOver);
       this.refresh();
     });
   }
@@ -647,7 +638,7 @@ export class PlayScreen {
       this.watching = false;
       void this.applySettings();
       if (this.state.solved) await this.finish();
-      else if (!this.closed) this.say("Stopped. Carry on from here.");
+      else if (!this.closed) this.say(t().play.stopped);
       this.refresh();
     });
   }
@@ -659,9 +650,7 @@ export class PlayScreen {
     const result = await this.app.engine.call("review", await this.session);
     this.refresh();
     if (this.state.watched) {
-      this.say(
-        "Solved by the coach. Start over to try it yourself, and it will count.",
-      );
+      this.say(t().play.coachSolved);
       if (this.options.lesson) this.options.onSolved?.(result, true);
       return;
     }
@@ -721,7 +710,7 @@ export class PlayScreen {
         ? h(
             "span",
             { class: `verdict verdict-${tone}` },
-            tone === "hint" ? "Hint" : VERDICT_TEXT[tone],
+            tone === "hint" ? t().play.hint : t().verdicts[tone],
           )
         : null;
     this.coachLine.replaceChildren(...(badge ? [badge, " "] : []), text);
@@ -730,8 +719,12 @@ export class PlayScreen {
   private addTrace(report: MoveReport): void {
     const label =
       report.verdict === "blocked"
-        ? `Blocked: ${diskName(report.disk)} to peg ${pegName(report.to)}`
-        : `${capital(diskName(report.disk))} to peg ${pegName(report.to)}, ${VERDICT_TEXT[report.verdict].toLowerCase()}`;
+        ? t().play.blocked(diskNumber(report.disk), pegName(report.to))
+        : t().play.mark(
+            diskNumber(report.disk),
+            pegName(report.to),
+            t().verdicts[report.verdict],
+          );
     this.trace.append(
       h(
         "li",
@@ -757,17 +750,20 @@ export class PlayScreen {
       (!this.watching && locked) || (state.solved && !this.watching);
     this.actions.show.replaceChildren(
       icon(this.watching ? "stop" : "play"),
-      h("span", {}, this.watching ? "Stop" : "Show me"),
+      h("span", {}, this.watching ? t().play.stop : t().play.show),
     );
     const piles = stacks(state.board, game.pegs);
     this.pegButtons.forEach((button, peg) => {
       const pile = piles[peg] ?? [];
-      const top = pile.length ? `, ${diskName(pile.at(-1)!)} on top` : "";
-      const goal = peg === game.goal ? ", the goal" : "";
-      const held = state.held === peg ? ", lifted" : "";
       button.setAttribute(
         "aria-label",
-        `Peg ${pegName(peg)}${goal}: ${pile.length} ${pile.length === 1 ? "disk" : "disks"}${top}${held}`,
+        t().play.peg(
+          pegName(peg),
+          peg === game.goal,
+          pile.length,
+          pile.length ? diskNumber(pile.at(-1)!) : null,
+          state.held === peg,
+        ),
       );
       button.classList.toggle("holding", state.held === peg);
     });

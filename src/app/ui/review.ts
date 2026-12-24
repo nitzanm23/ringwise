@@ -6,7 +6,8 @@
  * "menu", or null when closed with Escape.
  */
 
-import { diskName, pegName } from "../board/pegs";
+import { t } from "../../i18n";
+import { diskNumber, pegName } from "../board/pegs";
 import type { MoveReport, Review } from "../engine/types";
 import { h, stars } from "../dom";
 import { showDialog } from "./dialog";
@@ -28,7 +29,7 @@ export function showReview(
         "p",
         { class: "score" },
         h("strong", {}, String(result.score)),
-        h("span", {}, "/ 100"),
+        h("span", {}, t().review.outOf),
       ),
       stars(result.stars),
     ),
@@ -36,7 +37,7 @@ export function showReview(
     h(
       "table",
       { class: "score-parts" },
-      h("caption", { class: "visually-hidden" }, "How the score is made"),
+      h("caption", { class: "visually-hidden" }, t().review.parts),
       h(
         "tbody",
         {},
@@ -62,12 +63,12 @@ export function showReview(
       "ol",
       {
         class: "trace review-trace",
-        "aria-label": "Every move, colored by verdict",
+        "aria-label": t().review.trace,
       },
       ...reports.map((report) =>
         h("li", {
           class: `mark mark-${report.verdict}`,
-          title: `${diskName(report.disk)} to peg ${pegName(report.to)}`,
+          title: t().review.move(diskNumber(report.disk), pegName(report.to)),
         }),
       ),
     ),
@@ -75,26 +76,22 @@ export function showReview(
       "p",
       { class: "legend" },
       h("span", { class: "mark mark-best" }),
-      " Best ",
+      ` ${t().review.legend.best} `,
       h("span", { class: "mark mark-detour" }),
-      " Detour ",
+      ` ${t().review.legend.detour} `,
       h("span", { class: "mark mark-undo" }),
-      " Took back ",
+      ` ${t().review.legend.undo} `,
       h("span", { class: "mark mark-blocked" }),
-      " Not allowed",
+      ` ${t().review.legend.blocked}`,
     ),
-    h(
-      "p",
-      { class: "fine-print" },
-      "Speed never counts. This scores this game, not you.",
-    ),
+    h("p", { class: "fine-print" }, t().review.finePrint),
   );
   return showDialog(host, {
-    title: result.stars === 3 ? "Perfect" : "Solved",
+    title: result.stars === 3 ? t().review.perfect : t().review.solved,
     body,
     actions: [
-      { value: "menu", label: "Menu" },
-      { value: "again", label: "Play again" },
+      { value: "menu", label: t().review.menu },
+      { value: "again", label: t().review.again },
       ...(next
         ? [{ value: "next", label: next.label, tone: "primary" as const }]
         : []),

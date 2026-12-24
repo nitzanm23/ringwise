@@ -10,11 +10,16 @@
  * __DESKTOP__, which makes the page call the computer's own Python instead of starting Pyodide,
  * and save to the app's save files. "npm run dev:desktop" serves that same game with hot reload,
  * for ringwise-desktop --ui http://localhost:5174/.
+ *
+ * The website also gets a Hebrew product page at /he/, made from index.html by
+ * scripts/hebrew-page.ts. The game needs no second page: it picks its language as it starts.
  */
 
 import { cpSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vitest/config";
+import { hebrewPage } from "./scripts/hebrew-page.ts";
+import { PAGE_HE } from "./src/i18n/page-he.ts";
 
 const DESKTOP_UI = resolve("python/src/ringwise/desktop/ui");
 const { version } = JSON.parse(readFileSync("package.json", "utf8")) as {
@@ -53,7 +58,7 @@ export default defineConfig(({ mode, command }) => {
       __DESKTOP__: JSON.stringify(desktop),
       __APP_VERSION__: JSON.stringify(version),
     },
-    plugins: desktop ? [websiteOnly(), desktopAssets()] : [],
+    plugins: desktop ? [websiteOnly(), desktopAssets()] : [hebrewPage(PAGE_HE)],
     // Pyodide loads its own files at run time, so Vite must leave it as it is
     optimizeDeps: { exclude: ["pyodide"] },
     worker: { format: "es" },

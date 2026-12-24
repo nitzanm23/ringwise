@@ -2,11 +2,12 @@
  * RingWise: the game's entry point, for the web app and the desktop app.
  *
  * Loads the fonts and styles, then starts the App with its screens. The Academy route opens the
- * lesson list, or a lesson when the URL names one.
+ * lesson list, or a lesson when the URL names one. Rubik carries the Hebrew letters.
  */
 
 import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "@fontsource-variable/atkinson-hyperlegible-next/wght.css";
+import "@fontsource-variable/rubik/wght.css";
 import "../styles/tokens.css";
 import "../styles/base.css";
 import "../styles/board.css";

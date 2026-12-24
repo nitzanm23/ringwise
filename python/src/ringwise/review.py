@@ -3,7 +3,8 @@
 The score has four parts, each with its rule written next to it, so it explains itself: solving
 (30), efficiency against the fewest moves (40), placing without blocked tries (20) and playing
 without hints or undo (10). Speed never counts. Stars follow the moves alone: three for the
-fewest moves without hints, two within a quarter more, one for solving.
+fewest moves without hints, two within a quarter more, one for solving. The words come in the
+player's language, from words.py.
 """
 
 from __future__ import annotations
@@ -13,6 +14,7 @@ from dataclasses import dataclass, field
 
 from .board import disk_name, peg_name
 from .coach import Report
+from .words import Language, counted, say
 
 
 @dataclass
@@ -54,19 +56,12 @@ class Review:
     notes: list[str]
 
 
-def plural(count: int, word: str) -> str:
-    """The word for a count: 1 move, 2 moves, 1 try, 2 tries."""
-    if count == 1:
-        return word
-    return "tries" if word == "try" else f"{word}s"
-
-
 def moves_made(log: GameLog) -> int:
     """The moves that changed the board, without the blocked tries."""
     return sum(1 for report in log.reports if report.verdict != "blocked")
 
 
-def review(log: GameLog) -> Review:
+def review(log: GameLog, lang: Language = "en") -> Review:
     """Scores a game and writes notes from its moves."""
     moves = moves_made(log)
     blocked = len(log.reports) - moves
@@ -74,25 +69,29 @@ def review(log: GameLog) -> Review:
     accuracy = moves / (moves + blocked) if moves + blocked else 0.0
     support = log.hints + log.undos
     parts = [
-        ScorePart("Solved", 30 if log.solved else 0, 30, "30 for reaching the goal"),
+        ScorePart(say(lang, "part_solved"), 30 if log.solved else 0, 30, say(lang, "rule_solved")),
         ScorePart(
-            "Efficiency",
+            say(lang, "part_efficiency"),
             round_half_up(40 * efficiency),
             40,
-            f"40 × fewest moves ÷ your moves ({log.minimum} ÷ {moves})",
+            say(lang, "rule_efficiency", minimum=log.minimum, moves=moves),
         ),
         ScorePart(
-            "Clean placing",
+            say(lang, "part_placing"),
             round_half_up(20 * accuracy) if log.solved else 0,
             20,
-            f"20 × moves ÷ (moves + blocked tries) ({blocked} blocked)",
+            say(lang, "rule_placing", blocked=blocked),
         ),
         ScorePart(
-            "On your own",
+            say(lang, "part_own"),
             round_half_up(10 / (1 + support)) if log.solved else 0,
             10,
-            f"10 ÷ (1 + hints + undos) ({log.hints} {plural(log.hints, 'hint')}, "
-            f"{log.undos} {plural(log.undos, 'undo')})",
+            say(
+                lang,
+                "rule_own",
+                hints=counted(lang, log.hints, "hint"),
+                undos=counted(lang, log.undos, "undo"),
+            ),
         ),
     ]
     if not log.solved:
@@ -109,8 +108,8 @@ def review(log: GameLog) -> Review:
         moves=moves,
         minimum=log.minimum,
         parts=parts,
-        headline=headline(log, moves, stars),
-        notes=notes(log, moves, blocked),
+        headline=headline(log, moves, stars, lang),
+        notes=notes(log, moves, blocked, lang),
     )
 
 
@@ -119,18 +118,18 @@ def round_half_up(value: float) -> int:
     return math.floor(value + 0.5)
 
 
-def headline(log: GameLog, moves: int, stars: int) -> str:
+def headline(log: GameLog, moves: int, stars: int, lang: Language = "en") -> str:
     """The one line at the top of the review."""
     if not log.solved:
-        return "Not solved yet. The review covers the moves so far."
+        return say(lang, "not_solved")
     if stars == 3:
-        return f"A perfect solve: {moves} {plural(moves, 'move')}, the fewest possible."
+        return say(lang, "perfect", moves=counted(lang, moves, "move"))
     if moves == log.minimum:
-        return f"Solved in the fewest moves, {moves}, with {log.hints} {plural(log.hints, 'hint')}."
-    return f"Solved in {moves} moves, {moves - log.minimum} more than the fewest ({log.minimum})."
+        return say(lang, "fewest", count=moves, hints=counted(lang, log.hints, "hint"))
+    return say(lang, "more", count=moves, extra=moves - log.minimum, minimum=log.minimum)
 
 
-def notes(log: GameLog, moves: int, blocked: int) -> list[str]:
+def notes(log: GameLog, moves: int, blocked: int, lang: Language = "en") -> list[str]:
     """Up to four short notes from this game's moves."""
     result = []
     detours = [r for r in log.reports if r.verdict in ("detour", "undo")]
@@ -139,38 +138,39 @@ def notes(log: GameLog, moves: int, blocked: int) -> list[str]:
         index = log.reports.index(first)
         number = sum(1 for r in log.reports[: index + 1] if r.verdict != "blocked")
         result.append(
-            f"The first detour was move {number}, {disk_name(first.disk)} to peg "
-            f"{peg_name(first.move.target)}. It added {first.extra} {plural(first.extra, 'move')}."
+            say(
+                lang,
+                "first_detour",
+                number=number,
+                disk=disk_name(first.disk, lang),
+                peg=peg_name(first.move.target),
+                added=counted(lang, first.extra, "move"),
+            )
         )
     reversals = sum(1 for r in log.reports if r.verdict == "undo")
     if reversals:
-        result.append(
-            f"{reversals} {plural(reversals, 'move')} took back the move before. "
-            "Undo does the same for free, and keeps the count honest."
-        )
+        result.append(say(lang, "reversals", moves=counted(lang, reversals, "move_times")))
     worst = max(detours, key=lambda r: r.extra, default=None)
     if worst is not None and worst.extra >= 4:
         result.append(
-            f"The costliest move was {disk_name(worst.disk)} to peg "
-            f"{peg_name(worst.move.target)}, which added {worst.extra}. "
-            "Before a big disk moves, check where the smaller ones must wait."
+            say(
+                lang,
+                "costliest",
+                disk=disk_name(worst.disk, lang),
+                peg=peg_name(worst.move.target),
+                extra=worst.extra,
+            )
         )
     if blocked:
-        result.append(
-            f"{blocked} {plural(blocked, 'try')} put a disk on a smaller one. Look at the top disk "
-            "of the destination before you drop."
-        )
+        result.append(say(lang, "blocked", tries=counted(lang, blocked, "try_times")))
     if log.hints:
-        result.append(
-            "Hints are there to learn from. "
-            "Next time, say the next move to yourself before you ask."
-        )
+        result.append(say(lang, "hints"))
     if log.solved and moves == log.minimum and log.hints == 0:
         result.append(
-            f"Next step: try {log.disks + 1} disks. It takes {2 ** (log.disks + 1) - 1} moves."
+            say(lang, "next_bigger", disks=log.disks + 1, moves=2 ** (log.disks + 1) - 1)
             if log.pegs == 3 and log.disks < 10
-            else "Next step: try a puzzle that starts in the middle of a game."
+            else say(lang, "next_puzzle")
         )
     if not result and moves:
-        result.append("Most moves were on a shortest route. Aim for no detours next time.")
+        result.append(say(lang, "mostly_short"))
     return result[:4]

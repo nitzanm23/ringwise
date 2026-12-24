@@ -5,6 +5,8 @@ a best move, and any other legal move adds a known number of moves. Explaining u
 plan for three pegs: the largest disk that is not on its target sets the goal, and every smaller
 disk has to wait on the third peg first. That chain of goals is what a hint says in words. With
 four pegs the coach names the best move and the moves left, without a plan.
+
+Every message comes in the player's language, from the templates in words.py.
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from typing import Literal
 
 from .board import Board, Move, apply_move, can_move, disk_name, peg_name, top_disk
 from .solver import best_moves, distance
+from .words import Language, all_of, counted, say
 
 Verdict = Literal["best", "detour", "undo", "blocked"]
 
@@ -74,7 +77,13 @@ def goal_chain(board: Board, goal: int) -> list[Goal]:
     return chain
 
 
-def hint(board: Board, pegs: int, goal: int) -> Hint | None:
+def names(disk: int, lang: Language) -> dict[str, str]:
+    """A disk's name for the templates: as it starts a sentence, and inside one."""
+    name = disk_name(disk, lang)
+    return {"disk": name, "Disk": capital(name)}
+
+
+def hint(board: Board, pegs: int, goal: int, lang: Language = "en") -> Hint | None:
     """The next move with its reason, or None when the board is solved."""
     left = distance(board, pegs, goal)
     if left == 0:
@@ -83,19 +92,25 @@ def hint(board: Board, pegs: int, goal: int) -> Hint | None:
         chain = goal_chain(board, goal)
         big, step = chain[0], chain[-1]
         move = Move(board[step.disk], step.peg)
-        plan = f"{disk_name(big.disk)} to {peg_name(big.peg)}"
+        big_peg = peg_name(big.peg)
+        plan = say(lang, "plan", disk=disk_name(big.disk, lang), peg=big_peg)
         if len(chain) == 1:
-            reason = (
-                f"{capital(disk_name(big.disk))} is free and peg {peg_name(big.peg)} has room "
-                "for it. Move it there."
-            )
+            reason = say(lang, "free", **names(big.disk, lang), peg=big_peg)
         else:
             spare = 3 - board[big.disk] - big.peg
-            waiting = "smaller disk waits" if big.disk == 1 else f"{big.disk} smaller disks wait"
-            reason = (
-                f"{capital(disk_name(big.disk))} has to reach peg {peg_name(big.peg)}, so the "
-                f"{waiting} on peg {peg_name(spare)} first. Next: {disk_name(step.disk)} to peg "
-                f"{peg_name(step.peg)}."
+            if big.disk == 1:
+                waiting = say(lang, "wait_one")
+            else:
+                waiting = say(lang, "wait_many", count=all_of(lang, big.disk))
+            reason = say(
+                lang,
+                "chain",
+                **names(big.disk, lang),
+                peg=big_peg,
+                waiting=waiting,
+                spare=peg_name(spare),
+                next=disk_name(step.disk, lang),
+                next_peg=peg_name(step.peg),
             )
         return Hint(move, step.disk, left, plan, reason)
     # Four pegs: of the best moves, prefer the one that moves the smallest disk, as people do
@@ -105,22 +120,27 @@ def hint(board: Board, pegs: int, goal: int) -> Hint | None:
         move,
         disk,
         left,
-        f"{left} moves left",
-        f"{capital(disk_name(disk))} to peg {peg_name(move.target)} keeps you on a shortest "
-        "route. With four pegs, park a few small disks on a spare peg, so the rest can travel "
-        "with three.",
+        say(lang, "plan_four", left=left),
+        say(lang, "four", **names(disk, lang), peg=peg_name(move.target)),
     )
 
 
-def judge(board: Board, move: Move, pegs: int, goal: int, previous: Move | None = None) -> Report:
+def judge(
+    board: Board,
+    move: Move,
+    pegs: int,
+    goal: int,
+    previous: Move | None = None,
+    lang: Language = "en",
+) -> Report:
     """Judges a move before it is made. The previous move tells an undo apart from a detour."""
     disk = top_disk(board, move.source)
     if not can_move(board, move):
         below = top_disk(board, move.target)
         message = (
-            f"Peg {peg_name(move.source)} is empty."
+            say(lang, "empty", peg=peg_name(move.source))
             if disk < 0
-            else f"{capital(disk_name(disk))} can't go on {disk_name(below)}, which is smaller."
+            else say(lang, "smaller", **names(disk, lang), below=disk_name(below, lang))
         )
         return Report(move, disk, "blocked", 0, distance(board, pegs, goal), message)
     before = distance(board, pegs, goal)
@@ -129,22 +149,22 @@ def judge(board: Board, move: Move, pegs: int, goal: int, previous: Move | None 
     if extra == 0:
         home = disk == len(board) - 1 and move.target == goal
         if left == 0:
-            message = "Solved in the fewest moves from here."
+            message = say(lang, "solved")
         elif home:
-            message = (
-                "The largest disk is home. What is left is the same puzzle with one disk fewer."
-            )
+            message = say(lang, "home")
         else:
-            message = f"Best move. {left} to go."
+            message = say(lang, "best", left=left)
         return Report(move, disk, "best", 0, left, message)
     if previous is not None and previous == Move(move.target, move.source):
-        message = "That takes back your last move, which costs two moves. Undo is free."
+        message = say(lang, "takeback")
         return Report(move, disk, "undo", extra, left, message)
-    better = hint(board, pegs, goal)
+    better = hint(board, pegs, goal, lang)
     assert better is not None
-    moves = "move" if extra == 1 else "moves"
-    message = (
-        f"That adds {extra} {moves}. The best move was {disk_name(better.disk)} to peg "
-        f"{peg_name(better.move.target)}."
+    message = say(
+        lang,
+        "detour",
+        added=counted(lang, extra, "move"),
+        disk=disk_name(better.disk, lang),
+        peg=peg_name(better.move.target),
     )
     return Report(move, disk, "detour", extra, left, message)

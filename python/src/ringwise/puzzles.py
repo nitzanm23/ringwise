@@ -4,6 +4,9 @@ Three kinds: the climb (a fixed path from 3 disks to 8, then four pegs), puzzles
 the middle of a game, and free play with any size. A puzzle is a scrambled board, a goal peg and
 its exact fewest moves, from the distance table. Puzzles come from a seeded random number
 generator, so puzzle 7 is the same for everyone, and the daily puzzle follows the date.
+
+A game keeps its English title, which saved history uses. game_title() names it in the player's
+language, worked out from its id.
 """
 
 from __future__ import annotations
@@ -14,6 +17,7 @@ from dataclasses import dataclass
 
 from .board import MAX_DISKS, MAX_DISKS_FOUR_PEGS, Board, stacked
 from .solver import distance, minimum_moves
+from .words import Language, counted, say
 
 
 @dataclass(frozen=True)
@@ -163,6 +167,23 @@ def daily_game(day: str) -> Game:
     fewest, most = (11, 17) if pegs == 4 else (24, 44) if disks == 6 else (14, 24)
     start, goal, minimum = scramble(random, disks, pegs, fewest, most)
     return Game(f"daily-{day}", f"Daily puzzle, {day}", disks, pegs, start, goal, minimum)
+
+
+def game_title(game: Game, lang: Language = "en") -> str:
+    """A game's name in a language, from its id: the same as its title in English."""
+    kind, _, rest = game.id.partition("-")
+    disks, pegs = counted(lang, game.disks, "disk"), counted(lang, game.pegs, "peg")
+    if kind == "climb":
+        return say(lang, "climb", number=rest, disks=disks, pegs=pegs)
+    if kind == "free":
+        return say(lang, "free_play", disks=disks, pegs=pegs)
+    if kind == "puzzle":
+        return say(lang, "puzzle", number=rest)
+    if kind == "daily":
+        return say(lang, "daily", day=rest)
+    if kind == "lesson":
+        return say(lang, "lesson_task")
+    return game.title
 
 
 def game_for(game_id: str) -> Game | None:

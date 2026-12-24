@@ -104,7 +104,7 @@ dialog h2 {
   content: "";
   position: absolute;
   top: 3px;
-  left: 3px;
+  inset-inline-start: 3px;
   width: 24px;
   height: 24px;
   border-radius: 50%;
@@ -119,6 +119,11 @@ dialog h2 {
 
 .switch:checked::after {
   translate: 20px 0;
+}
+
+/* Right to left, the switch turns on toward the left */
+:dir(rtl) .switch:checked::after {
+  translate: -20px 0;
 }
 
 .segmented {
@@ -243,7 +248,7 @@ input[type="range"] {
 .score-parts td {
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
-  text-align: left;
+  text-align: start;
   vertical-align: top;
 }
 
@@ -265,7 +270,7 @@ input[type="range"] {
 
 .review-notes li {
   padding: 10px 14px;
-  border-left: 3px solid var(--gold);
+  border-inline-start: 3px solid var(--gold);
   border-radius: 0 12px 12px 0;
   background: var(--surface-raised);
   font-size: 0.93rem;
@@ -310,11 +315,11 @@ input[type="range"] {
 .shortcuts th,
 .shortcuts td {
   padding: 6px 0;
-  text-align: left;
+  text-align: start;
 }
 
 .shortcuts th {
-  padding-right: 18px;
+  padding-inline-end: 18px;
   font-weight: 400;
 }
 

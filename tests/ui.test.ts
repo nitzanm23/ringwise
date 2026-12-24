@@ -8,7 +8,7 @@ import {
   restingPoint,
   COMPACT_WIDTH,
 } from "../src/app/board/layout";
-import { commandFor, SHORTCUTS } from "../src/app/keys";
+import { commandFor, shortcuts } from "../src/app/keys";
 
 describe("keyboard shortcuts", () => {
   it("pick pegs by number, only as many as the board has", () => {
@@ -51,10 +51,10 @@ describe("keyboard shortcuts", () => {
   });
 
   it("are all listed in the help, in words", () => {
-    expect(SHORTCUTS.map(([, action]) => action)).toContain(
+    expect(shortcuts().map(([, action]) => action)).toContain(
       "Hint with a reason",
     );
-    expect(SHORTCUTS.flat().join(" ")).not.toMatch(/[\u2013\u2014;]/);
+    expect(shortcuts().flat().join(" ")).not.toMatch(/[\u2013\u2014;]/);
   });
 });
 

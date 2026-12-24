@@ -21,7 +21,7 @@ main {
 .skip-link {
   position: absolute;
   top: -60px;
-  left: 16px;
+  inset-inline-start: 16px;
   z-index: 10;
   padding: 10px 16px;
   border-radius: 999px;
@@ -60,7 +60,7 @@ main {
 }
 
 .brand {
-  margin-right: auto;
+  margin-inline-end: auto;
 }
 
 /* The links sit in a pill in the middle of the header */
@@ -86,8 +86,23 @@ main {
   color: var(--text);
 }
 
+/* The other language, set apart from the section links by a short rule */
+.site-nav .lang-switch {
+  position: relative;
+  margin-inline-start: 9px;
+}
+
+.site-nav .lang-switch::before {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  inset-inline-start: -6px;
+  border-inline-start: 1px solid var(--line);
+}
+
 .site-header > .button {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 /* The Menu button and its panel, on narrow screens only (src/site/menu.ts) */
@@ -142,7 +157,7 @@ main {
   position: relative;
   max-width: 1040px;
   margin: clamp(36px, 6vw, 64px) auto 0;
-  text-align: left;
+  text-align: start;
 }
 
 .hero-stage::before {
@@ -224,8 +239,8 @@ main {
   content: "";
   position: absolute;
   top: 0;
-  right: 8%;
-  left: 8%;
+  inset-inline-end: 8%;
+  inset-inline-start: 8%;
   height: 6px;
   border-radius: 3px;
   background: linear-gradient(90deg, #8a6a2c, var(--brass), #8a6a2c);
@@ -245,10 +260,10 @@ main {
   content: "";
   position: absolute;
   top: -46px;
-  left: 50%;
+  inset-inline-start: 50%;
   width: 6px;
   height: 46px;
-  margin-left: -3px;
+  margin-inline-start: -3px;
   border-radius: 3px 3px 0 0;
   background: linear-gradient(90deg, #b48c3c, #f0d08a, #b48c3c);
 }
@@ -261,6 +276,10 @@ main {
   font-family: var(--font-display);
   font-size: 0.95rem;
   font-weight: 750;
+}
+
+:lang(he) .step::before {
+  content: "מוט " counter(step, upper-alpha);
 }
 
 .step h3 {
@@ -281,8 +300,9 @@ main {
 }
 
 .coach-demo p {
-  padding: 4px 0 4px 18px;
-  border-left: 3px solid var(--tone, var(--jade));
+  padding: 4px 0;
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid var(--tone, var(--jade));
   font-size: 1.05rem;
 }
 
@@ -295,7 +315,7 @@ main {
 }
 
 .coach-demo .verdict {
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 .coach-demo figcaption {
@@ -311,6 +331,10 @@ main {
   align-items: center;
   transform: scale(1.4);
   transform-origin: left center;
+}
+
+:dir(rtl) .coach-demo .trace {
+  transform-origin: right center;
 }
 
 /* ========== VIEWS ========== */
@@ -345,8 +369,8 @@ main {
 
 .academy h2,
 .academy .section-lead {
-  margin-right: auto;
-  margin-left: auto;
+  margin-inline-end: auto;
+  margin-inline-start: auto;
 }
 
 /* Six disks on one brass peg, each wider than the one above, in the board's own colors */
@@ -365,10 +389,10 @@ main {
   position: absolute;
   top: -28px;
   bottom: 12px;
-  left: 50%;
+  inset-inline-start: 50%;
   z-index: -1;
   width: 10px;
-  margin-left: -5px;
+  margin-inline-start: -5px;
   border-radius: 5px 5px 0 0;
   background: linear-gradient(90deg, #8a6a2c, #f0d08a, #8a6a2c);
 }
@@ -377,9 +401,9 @@ main {
 .tower::after {
   content: "";
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
-  left: 0;
+  inset-inline-start: 0;
   height: 14px;
   border-radius: 7px;
   background: linear-gradient(#3a2f6e, #221a4d);
@@ -578,7 +602,7 @@ main {
 .first-launch {
   display: grid;
   gap: 6px;
-  padding-left: 20px;
+  padding-inline-start: 20px;
   list-style: decimal;
   color: var(--text-soft);
   font-size: 0.94rem;
@@ -647,14 +671,14 @@ main {
 
 /* The links fold into the Menu button where the five links and Play now stop fitting on one
    line beside the logo. Keep in step with src/site/main.ts */
-@media (max-width: 920px) {
+@media (max-width: 1001px) {
   .site-header {
     flex-wrap: wrap;
     gap: 10px;
   }
 
   .site-header > .button {
-    margin-left: 0;
+    margin-inline-start: 0;
   }
 
   /* Without the script, the links wrap onto a row of their own under the header */
@@ -699,8 +723,8 @@ main {
     .menu-open .site-nav {
       position: absolute;
       top: calc(100% - 4px);
-      right: var(--gutter);
-      left: var(--gutter);
+      inset-inline-end: var(--gutter);
+      inset-inline-start: var(--gutter);
       display: grid;
       justify-content: stretch;
       gap: 2px;
@@ -712,6 +736,17 @@ main {
     .menu-open .site-nav a {
       padding: 12px 14px;
       border-radius: 10px;
+    }
+
+    /* In the panel, the rule above the language link runs across instead of beside it */
+    .menu-open .site-nav .lang-switch {
+      margin: 4px 0 0;
+      border-top: 1px solid var(--line);
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+
+    .menu-open .site-nav .lang-switch::before {
+      content: none;
     }
   }
 }

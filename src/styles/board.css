@@ -227,8 +227,8 @@
   display: flex;
   min-height: 3.2em;
   margin-top: 6px;
-  padding-left: 14px;
-  border-left: 3px solid var(--jade);
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--jade);
   color: var(--text-soft);
   font-size: 0.95rem;
 }

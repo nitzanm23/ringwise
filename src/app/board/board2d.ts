@@ -6,6 +6,7 @@
  * along the path in layout.ts with requestAnimationFrame, and a lifted disk hovers above its peg.
  */
 
+import { t } from "../../i18n";
 import { pegName, stacks, topDisk, type Board, type Move } from "./pegs";
 import { s } from "../dom";
 import {
@@ -388,7 +389,7 @@ export class Board2D implements BoardView {
                   y: floor + 97,
                   "text-anchor": "middle",
                 }),
-                { textContent: "goal" },
+                { textContent: t().goal },
               ),
             ]
           : []),

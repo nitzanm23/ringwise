@@ -6,14 +6,14 @@ import json
 from pathlib import Path
 
 from ringwise.board import Move, apply_move, stacked
-from ringwise.content import attract_tour
+from ringwise.content import attract_tour, attract_tours
 
 SAVED = Path(__file__).resolve().parents[2] / "src" / "content" / "attract.json"
 
 
 def test_the_saved_tour_matches_the_coach() -> None:
     saved = json.loads(SAVED.read_text(encoding="utf-8"))
-    assert saved == attract_tour(), "Run npm run content to update src/content/attract.json"
+    assert saved == attract_tours(), "Run npm run content to update src/content/attract.json"
 
 
 def test_the_tour_solves_both_ways_in_the_fewest_moves() -> None:

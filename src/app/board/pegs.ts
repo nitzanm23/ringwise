@@ -35,9 +35,5 @@ export function applyMove(board: Board, move: Move): Board {
 /** The letter for a peg in messages and labels: A, B, C, D */
 export const pegName = (peg: number): string => String.fromCharCode(65 + peg);
 
-/** The name a player sees for a disk: 1 is the smallest */
-export const diskName = (disk: number): string => `disk ${disk + 1}`;
-
-/** The text with its first letter capitalized, for a disk name at the start of a sentence */
-export const capital = (text: string): string =>
-  text ? text[0]!.toUpperCase() + text.slice(1) : text;
+/** The number a player sees for a disk: 1 is the smallest. Messages name it (i18n/) */
+export const diskNumber = (disk: number): number => disk + 1;

@@ -279,3 +279,8 @@ dialog {
   animation-duration: 0.01ms !important;
   transition-duration: 0.01ms !important;
 }
+
+/* Arrows that point along the reading direction mirror right to left: back, next, undo, redo */
+:dir(rtl) :is(.icon-back, .icon-next, .icon-undo, .icon-redo) {
+  transform: scaleX(-1);
+}

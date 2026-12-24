@@ -3,7 +3,8 @@
 The session holds the board, the lifted peg, the moves made with the coach's report on each, and
 the hints and undos used. The game screen sends it clicks and keys and draws what it returns.
 Undo is free: an undone move leaves the count, and only the undo itself is noted for the review.
-Blocked tries stay in the log, since they say something about the placing.
+Blocked tries stay in the log, since they say something about the placing. The coach and the
+review write in the session's language.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from .coach import Hint, Report, hint, judge
 from .puzzles import Game
 from .review import GameLog, Review, moves_made, review
 from .solver import distance
+from .words import Language
 
 
 @dataclass(frozen=True)
@@ -31,8 +33,9 @@ class Selection:
 class Session:
     """A game from its first board to the goal."""
 
-    def __init__(self, game: Game) -> None:
+    def __init__(self, game: Game, lang: Language = "en") -> None:
         self.game = game
+        self.lang: Language = lang
         self.board: Board = game.start
         self.held: int | None = None
         self.reports: list[Report] = []
@@ -70,7 +73,9 @@ class Session:
     def move(self, move: Move) -> Report:
         """Attempts a move, records the coach's report, and applies it when it is legal."""
         self.held = None
-        report = judge(self.board, move, self.game.pegs, self.game.goal, self._last_move())
+        report = judge(
+            self.board, move, self.game.pegs, self.game.goal, self._last_move(), self.lang
+        )
         self.reports.append(report)
         if report.verdict != "blocked":
             self.board = apply_move(self.board, move)
@@ -114,14 +119,14 @@ class Session:
     def ask_hint(self) -> Hint | None:
         """The next move with its reason, counted as help."""
         self.held = None
-        found = hint(self.board, self.game.pegs, self.game.goal)
+        found = hint(self.board, self.game.pegs, self.game.goal, self.lang)
         if found:
             self.hints += 1
         return found
 
     def demo_step(self) -> tuple[Hint, Report] | None:
         """Plays the coach's next move for "Show me". A game finished this way is not scored."""
-        found = hint(self.board, self.game.pegs, self.game.goal)
+        found = hint(self.board, self.game.pegs, self.game.goal, self.lang)
         if found is None:
             return None
         self.watched = True
@@ -156,7 +161,7 @@ class Session:
 
     def review(self) -> Review:
         """The review of the game so far."""
-        return review(self.log())
+        return review(self.log(), self.lang)
 
     def _last_move(self) -> Move | None:
         for report in reversed(self.reports):

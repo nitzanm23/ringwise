@@ -5,6 +5,8 @@
  * it apart from the screen means the tests can check every shortcut without a page.
  */
 
+import { t } from "../i18n";
+
 export type Command =
   | { kind: "peg"; peg: number }
   | { kind: "cursor"; step: -1 | 1 }
@@ -64,16 +66,5 @@ export function commandFor(event: KeyInput, pegs: number): Command | null {
   }
 }
 
-/** The shortcuts for the help dialog, in the order they are listed */
-export const SHORTCUTS: readonly [string, string][] = [
-  ["1, 2, 3, 4", "Lift from or drop on a peg"],
-  ["Left, Right", "Move between pegs"],
-  ["Enter, Space", "Lift or drop at the chosen peg"],
-  ["Escape", "Put the lifted disk back"],
-  ["U or Ctrl+Z", "Undo (free)"],
-  ["Shift+Ctrl+Z", "Redo"],
-  ["H", "Hint with a reason"],
-  ["R", "Start over"],
-  ["V", "Switch between 2D and 3D"],
-  ["?", "These shortcuts"],
-];
+/** The shortcuts for the help dialog, in the order they are listed, in the game's language */
+export const shortcuts = (): readonly [string, string][] => t().help.keys;

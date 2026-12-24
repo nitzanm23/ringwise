@@ -222,3 +222,59 @@ describe("playing", () => {
     );
   });
 });
+
+describe("in Hebrew", () => {
+  afterEach(() => {
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
+  });
+
+  it("opens in the language saved in the settings, right to left, engine included", async () => {
+    localStorage.setItem(
+      STORAGE_KEYS.settings,
+      JSON.stringify({ language: "he" }),
+    );
+    const app = await startApp("#/");
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(document.querySelector("h1")?.textContent).toBe(
+      "מזיזים את המגדל.לומדים את התוכנית.",
+    );
+    expect(app.catalog.climb[0]?.title).toBe("שלב 1: 3 דיסקיות, 3 מוטות");
+    expect(app.lessons[0]?.title).toBe("כלל אחד");
+  });
+
+  it("has the coach speak Hebrew in a game", async () => {
+    localStorage.setItem(
+      STORAGE_KEYS.settings,
+      JSON.stringify({ language: "he" }),
+    );
+    await startApp("#/play/climb-1");
+    await until(() => !!document.querySelector(".play"));
+    press("1");
+    await tick(20);
+    press("3");
+    await until(() =>
+      (document.querySelector(".coach-line")?.textContent ?? "").includes(
+        "מהלך מיטבי",
+      ),
+    );
+  });
+
+  it("switches language from Settings, and remembers it for the product page", async () => {
+    const app = await startApp("#/");
+    expect(document.querySelector("h1")?.textContent).toBe(
+      "Move the tower.Learn the plan.",
+    );
+    await app.switchLanguage("he");
+    await until(
+      () =>
+        document.querySelector("h1")?.textContent?.startsWith("מזיזים") ??
+        false,
+    );
+    expect(app.settings.language).toBe("he");
+    expect(localStorage.getItem("ringwise:lang:v1")).toBe("he");
+    expect(
+      JSON.parse(localStorage.getItem(STORAGE_KEYS.settings)!).language,
+    ).toBe("he");
+  });
+});

@@ -9,6 +9,8 @@ from __future__ import annotations
 
 from typing import NamedTuple
 
+from .words import Language, say
+
 Board = tuple[int, ...]
 
 MIN_PEGS = 3
@@ -100,6 +102,6 @@ def peg_name(peg: int) -> str:
     return chr(65 + peg)
 
 
-def disk_name(disk: int) -> str:
+def disk_name(disk: int, lang: Language = "en") -> str:
     """The name a player sees for a disk: 1 is the smallest."""
-    return f"disk {disk + 1}"
+    return say(lang, "disk", number=disk + 1)

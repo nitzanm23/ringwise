@@ -222,7 +222,8 @@
   align-items: center;
   gap: 8px;
   height: 46px;
-  padding: 0 18px 0 14px;
+  padding-block: 0;
+  padding-inline: 14px 18px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface-raised);

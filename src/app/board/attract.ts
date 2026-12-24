@@ -5,10 +5,11 @@
  * as the caption, then carries the stack back the other way. It is the shortest way to show
  * what the game is: the puzzle, and a coach that explains it. The moves and reasons were
  * worked out by the Python coach and saved in src/content/attract.json (python/src/ringwise/
- * content.py), so the product page shows them without starting Python.
+ * content.py), in each language, so the product page shows them without starting Python. The
+ * tour plays in the page's language.
  */
 
-import tour from "../../content/attract.json";
+import tours from "../../content/attract.json";
 import { Board2D } from "./board2d";
 import { applyMove, stacked } from "./pegs";
 
@@ -25,6 +26,7 @@ export function attract(motion: boolean): {
   const element = document.createElement("figure");
   element.className = "attract";
   element.append(view.element, figcaption);
+  const tour = document.documentElement.lang === "he" ? tours.he : tours.en;
   let board = stacked(tour.disks, 0);
   let running = true;
   view.show(board, 3, tour.legs[0]!.goal);

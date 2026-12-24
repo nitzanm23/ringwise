@@ -7,6 +7,7 @@
  * play. The website shows the credit lines at the bottom, and the desktop app shows them in About.
  */
 
+import { t } from "../../i18n";
 import { brandUrl, type Screen } from "../app";
 import { attract } from "../board/attract";
 import { h, icon, stars, type IconName } from "../dom";
@@ -58,6 +59,7 @@ export const homeScreen: Screen = (app, root) => {
   const nextLesson =
     lessons.find((lesson) => !progress.lessons[lesson.id]) ?? lessons[0]!;
   const show = attract(app.motion);
+  const words = t().home;
 
   root.append(
     h(
@@ -79,7 +81,7 @@ export const homeScreen: Screen = (app, root) => {
               "a",
               { class: "bar-button labelled home-link", href: app.homePage },
               icon("home"),
-              h("span", {}, "Home"),
+              h("span", {}, t().bar.home),
             )
           : null,
         h(
@@ -87,7 +89,7 @@ export const homeScreen: Screen = (app, root) => {
           {
             class: "bar-button",
             type: "button",
-            "aria-label": "Settings",
+            "aria-label": t().bar.settings,
             onclick: () => void app.openSettings(),
           },
           icon("settings"),
@@ -97,7 +99,7 @@ export const homeScreen: Screen = (app, root) => {
           {
             class: "bar-button",
             type: "button",
-            "aria-label": "About RingWise",
+            "aria-label": t().bar.about,
             onclick: () => void app.openAbout(),
           },
           icon("info"),
@@ -109,18 +111,8 @@ export const homeScreen: Screen = (app, root) => {
         h(
           "div",
           { class: "hero-text" },
-          h(
-            "h1",
-            { tabindex: -1 },
-            "Move the tower.",
-            h("br"),
-            "Learn the plan.",
-          ),
-          h(
-            "p",
-            { class: "lede" },
-            "The Tower of Hanoi, with a coach that judges every move and tells you why the best one is best. Solve it in 2D or 3D, and learn the recursion behind it in six short lessons.",
-          ),
+          h("h1", { tabindex: -1 }, words.title[0], h("br"), words.title[1]),
+          h("p", { class: "lede" }, words.lede),
           h(
             "div",
             { class: "hero-actions" },
@@ -129,14 +121,14 @@ export const homeScreen: Screen = (app, root) => {
               { class: "button primary", href: `#/play/climb-${open}` },
               icon("play"),
               open === 1 && !progress.best["climb-1"]
-                ? "Start playing"
-                : `Continue: step ${open}`,
+                ? words.start
+                : words.continue(open),
             ),
             h(
               "a",
               { class: "button", href: `#/academy/${nextLesson.id}` },
               icon("book"),
-              lessonsDone ? "Next lesson" : "First lesson",
+              lessonsDone ? words.nextLesson : words.firstLesson,
             ),
           ),
         ),
@@ -144,43 +136,39 @@ export const homeScreen: Screen = (app, root) => {
       ),
       h(
         "nav",
-        { class: "modes", "aria-label": "Ways to play" },
+        { class: "modes", "aria-label": words.modes },
         card(
           "climb",
-          "The climb",
-          "Ten steps, from 3 disks to 8, then four pegs.",
-          `${climbSolved} of ${catalog.climb.length} solved, ${climbStars} stars`,
+          words.climb,
+          words.climbText,
+          words.climbStatus(climbSolved, catalog.climb.length, climbStars),
           { href: "#/climb" },
         ),
         card(
           "calendar",
-          "Daily puzzle",
-          `A new scrambled board every day. Today: ${today.disks} disks, ${today.pegs} pegs, ${today.minimum} moves.`,
-          daily ? stars(daily.stars) : "Not solved yet",
+          words.daily,
+          words.dailyText(today.disks, today.pegs, today.minimum),
+          daily ? stars(daily.stars) : words.notSolved,
           { href: `#/play/${today.id}` },
           "daily",
         ),
         card(
           "puzzle",
-          "Puzzles",
-          "Boards that start in the middle of a game. Find the shortest way home.",
-          `${solvedPuzzles} of ${catalog.puzzles.length} solved`,
+          words.puzzles,
+          words.puzzlesText,
+          words.solved(solvedPuzzles, catalog.puzzles.length),
           { href: "#/puzzles" },
         ),
         card(
           "book",
-          "Academy",
-          "Six short lessons on the plan behind the puzzle.",
-          `${lessonsDone} of ${lessons.length} lessons`,
+          words.academy,
+          words.academyText,
+          words.lessonsDone(lessonsDone, lessons.length),
           { href: "#/academy" },
         ),
-        card(
-          "sliders",
-          "Free play",
-          "Any size: 1 to 10 disks, three or four pegs.",
-          "Choose a size",
-          { onclick: () => void app.openFreePlay() },
-        ),
+        card("sliders", words.free, words.freeText, words.chooseSize, {
+          onclick: () => void app.openFreePlay(),
+        }),
       ),
       __DESKTOP__ ? null : credit("home-footer", brandUrl("logo-dark.svg")),
     ),

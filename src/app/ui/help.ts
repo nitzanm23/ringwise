@@ -2,7 +2,8 @@
  * RingWise: the keyboard shortcuts and the ways to move, in a dialog.
  */
 
-import { SHORTCUTS } from "../keys";
+import { t } from "../../i18n";
+import { shortcuts } from "../keys";
 import { h } from "../dom";
 import { showDialog } from "./dialog";
 
@@ -11,19 +12,15 @@ export async function showHelp(host: HTMLElement): Promise<void> {
   const body = h(
     "div",
     { class: "help" },
-    h(
-      "p",
-      {},
-      "Click a peg to lift its top disk, then click where it should go. You can also drag a disk, or tap on a phone. In 3D, drag the background to turn the board, and double-click to face it again.",
-    ),
+    h("p", {}, t().help.text),
     h(
       "table",
       { class: "shortcuts" },
-      h("caption", { class: "visually-hidden" }, "Keyboard shortcuts"),
+      h("caption", { class: "visually-hidden" }, t().help.caption),
       h(
         "tbody",
         {},
-        ...SHORTCUTS.map(([keys, action]) =>
+        ...shortcuts().map(([keys, action]) =>
           h(
             "tr",
             {},
@@ -35,8 +32,8 @@ export async function showHelp(host: HTMLElement): Promise<void> {
     ),
   );
   await showDialog(host, {
-    title: "How to move",
+    title: t().help.title,
     body,
-    actions: [{ value: "close", label: "Close", tone: "primary" }],
+    actions: [{ value: "close", label: t().help.close, tone: "primary" }],
   });
 }

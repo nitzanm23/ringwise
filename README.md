@@ -85,6 +85,7 @@ The game is one Python package. The rules, the solver, the coach, the scoring, t
 - **2D and 3D:** The 2D board is SVG, with glass disks that carry their numbers. The 3D board is drawn with Three.js and loads only when it is chosen.
 - **Desktop game:** A native window for macOS and Windows, with saves in the app data folder and its own icon in the Dock and on the taskbar.
 - **Sound without files:** Every sound is made with the Web Audio API. Larger disks land on lower notes.
+- **English and Hebrew:** The product page, the web game and the desktop game all come in both languages, with a Hebrew product page at [`/he/`](https://nitzanm23.github.io/ringwise/he/) and a right to left game. The coach's reasons, the six lessons and the reviews are written by the engine in Hebrew too. A first visit follows the browser's or the system's language, the choice in Settings is remembered, and the Windows installer speaks Hebrew on a Hebrew Windows.
 - **Accessible:** Every peg is a real button with a label that says what is on it, the whole game works from the keyboard, the coach's notes are read out by screen readers, and reduced motion turns off the animation.
 
 ---
@@ -102,6 +103,9 @@ The game is one Python package. The rules, the solver, the coach, the scoring, t
 - **Seeded puzzles:** Puzzles and the daily puzzle come from a small seeded random number generator (mulberry32, with 32-bit masks in Python), so puzzle 7 and today's puzzle are the same on every device, and their fewest moves come from the same distance table.
 - **Saves that can't break the game:** Saved data is checked field by field by `progress.py` when it loads, and anything damaged falls back to the default. In the desktop app, Python writes each save to a temporary file and moves it into place, so a crash never leaves half a save.
 - **Installers built in CI:** On a version tag, GitHub Actions builds the app with PyInstaller on macOS (Apple silicon and Intel) and Windows, runs `--self-test` on each build (the bundled game, a whole game played through the engine to its review, a save and a load), then makes the `.dmg` images and an Inno Setup installer and publishes a release.
+- **The engine speaks both languages:** The coach's reasons, the review and the game names come from templates in `words.py`, and the lessons' Hebrew lies over the English steps in `lessons_he.py`, so the boards, tasks and answers stay in one place. `Engine.set_language` switches every answer after it. A game keeps its English title in saved history, and the engine names it in the current language when progress loads. Tests check that every template has a Hebrew partner with the same values, and every lesson step has its Hebrew.
+- **One page source, typed messages:** `index.html` is the English product page and marks its text with `data-i18n` keys. A Vite plugin (`scripts/hebrew-page.ts`) builds `/he/` from the finished English page with the Hebrew from `src/i18n/page-he.ts`, sets it right to left, and fails the build if a key has no Hebrew. The screens build themselves from typed English and Hebrew catalogs (`src/i18n/messages.ts`), so TypeScript checks that both languages take the same values. Changing the language rebuilds the open screen without reloading Python.
+- **Right to left by logical sides:** The layout mirrors through `inset-inline-start` and `margin-inline-end`, arrows that point along the reading direction mirror, and the board keeps peg A on the left. Rubik follows the Latin fonts in the stack and downloads only where Hebrew shows.
 - **A quiet console:** Pyodide makes a shared memory as it loads, for a sleep this project never uses, and browsers warn about that on any site that isn't cross-origin isolated, which GitHub Pages can't be. The build changes that one line so the memory is made on first use (`scripts/lazy-memory.mjs`, with a test).
 
 ---
@@ -128,35 +132,38 @@ flowchart LR
 | `src/app/board/`               | The layout both views share, the 2D view, the 3D view, the self-solving board        | Browser, desktop game |
 | `src/app/ui/`                  | Dialogs, the review, the shortcuts, the credit lines, the confetti                   | Browser, desktop game |
 | `src/site/`                    | The product page's self-solving board, its Menu button and its download button       | Browser               |
+| `src/i18n/`                    | The language machinery, the screens' messages, the Hebrew product page text          | Browser, desktop game |
 | `packaging/`                   | The PyInstaller spec, app icons, the Windows installer, the macOS disk image         | GitHub Actions        |
 
 ---
 
 ## 🧪 Testing
 
-**118 Python tests** with pytest, and **49 TypeScript tests** with Vitest:
+**127 Python tests** with pytest, and **66 TypeScript tests** with Vitest:
 
 ```bash
 cd python && pytest    # the rules, the coach, the review, the content, the engine, the desktop app
 npm test               # the package inside Pyodide, the app against it in a simulated browser, the pages
 ```
 
-| File                                 | What it checks                                                                                                                                |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| `python/tests/test_board.py`         | Board rules, encoding, 2^n - 1 and Frame-Stewart against the search, solutions from any board, the recursive plan and the goal chain          |
-| `python/tests/test_coach.py`         | Best moves, detours and their cost, undo and blocked moves, hints and their reasons, the session, Show me, the review's score and notes       |
-| `python/tests/test_content.py`       | The climb, free play limits, seeded and daily puzzles, game ids, the lessons' tasks and questions, saved data with damaged entries            |
-| `python/tests/test_engine.py`        | Every call through `Engine.call` as JSON: the allowlist, a full game to its review, undo, redo, hints, Show me, closed sessions               |
-| `python/tests/test_saved_content.py` | The product page's recorded tour matches the coach, and solves both ways in the fewest moves                                                  |
-| `python/tests/test_cli.py`           | The `ringwise` command: solve, four pegs, a puzzle, the daily puzzle, refused input                                                           |
-| `python/tests/test_store.py`         | Saving and loading, damaged and refused saves, no temporary files left, each system's app data folder                                         |
-| `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line                 |
-| `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, and the answers' shapes. The browser engine matches replies by id       |
-| `tests/lazy-memory.test.ts`          | The change to Pyodide's shared memory, made against the real Pyodide file                                                                     |
-| `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a locked step, a full game to the review, a refused move, hints, undo       |
-| `tests/ui.test.ts`                   | Every keyboard shortcut, the board layout, the compact board for phones, the path of a move                                                   |
-| `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places      |
-| `tests/menu.test.ts`                 | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside |
+| File                                 | What it checks                                                                                                                                                                      |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `python/tests/test_board.py`         | Board rules, encoding, 2^n - 1 and Frame-Stewart against the search, solutions from any board, the recursive plan and the goal chain                                                |
+| `python/tests/test_coach.py`         | Best moves, detours and their cost, undo and blocked moves, hints and their reasons, the session, Show me, the review's score and notes                                             |
+| `python/tests/test_content.py`       | The climb, free play limits, seeded and daily puzzles, game ids, the lessons' tasks and questions, saved data with damaged entries                                                  |
+| `python/tests/test_engine.py`        | Every call through `Engine.call` as JSON: the allowlist, a full game to its review, undo, redo, hints, Show me, closed sessions                                                     |
+| `python/tests/test_saved_content.py` | The product page's recorded tour matches the coach, and solves both ways in the fewest moves                                                                                        |
+| `python/tests/test_hebrew.py`        | Every template with a Hebrew partner, the coach, the review and the lessons in Hebrew, the engine after set_language, history named in the language                                 |
+| `python/tests/test_cli.py`           | The `ringwise` command: solve, four pegs, a puzzle, the daily puzzle, refused input                                                                                                 |
+| `python/tests/test_store.py`         | Saving and loading, damaged and refused saves, no temporary files left, each system's app data folder                                                                               |
+| `python/tests/test_app.py`           | The desktop API and its errors, the engine through it, the self-test on a complete and a broken build, the app's command line                                                       |
+| `tests/python.test.ts`               | The package inside Pyodide, in Node, with the worker's own glue code, and the answers' shapes. The browser engine matches replies by id                                             |
+| `tests/lazy-memory.test.ts`          | The change to Pyodide's shared memory, made against the real Pyodide file                                                                                                           |
+| `tests/app.test.ts`                  | The app in happy-dom against the real engine in Pyodide: routing, a locked step, a full game to the review, a refused move, hints, undo, the game in Hebrew and the language switch |
+| `tests/i18n.test.ts`                 | The Hebrew product page, the first visit script, how the game picks its language, both catalogs, the tour in both languages, the font preloads                                      |
+| `tests/ui.test.ts`                   | Every keyboard shortcut, the board layout, the compact board for phones, the path of a move                                                                                         |
+| `tests/pages.test.ts`                | Both pages' heads, icons, the download links, the footer, the lessons as the engine names them, the sitemap, and the version in 3 places                                            |
+| `tests/menu.test.ts`                 | The Menu button on narrow screens: hidden without the script, opens with focus on the first link, closes on Escape, a link or a click outside                                       |
 
 CI also runs Ruff and mypy in strict mode on the Python package, on Python 3.12 and 3.14.
 
@@ -169,7 +176,7 @@ CI also runs Ruff and mypy in strict mode on the Python package, on Python 3.12 
 - **pywebview 6** for the desktop window, **PyInstaller** for the app, **Inno Setup** for the Windows installer
 - **TypeScript 6.0 (strict)** and **Vite 8** for the screen, with no UI framework
 - **Three.js** for the 3D board, loaded on demand
-- **Fonts:** Bricolage Grotesque and Atkinson Hyperlegible Next, self-hosted with Fontsource
+- **Fonts:** Bricolage Grotesque and Atkinson Hyperlegible Next, and Rubik for Hebrew, self-hosted with Fontsource
 - **pytest**, **Ruff**, **mypy** (strict), **Vitest** with **happy-dom**, **ESLint 10 + typescript-eslint**, **Prettier**
 - **GitHub Actions:** Python checks, site checks, HTML validation, Lighthouse CI, GitHub Pages deployment, and release builds for macOS and Windows
 
@@ -183,7 +190,8 @@ ringwise/
 ├── app/index.html          # the game, on the website and in the desktop app
 ├── python/
 │   ├── src/ringwise/       # board, solver, recursive, coach, review, session, puzzles, lessons,
-│   │   │                   # progress, engine (the JSON calls), content, cli
+│   │   │                   # progress, engine (the JSON calls), content, cli, words and
+│   │   │                   # lessons_he (the Hebrew)
 │   │   └── desktop/        # app (window), api, store (save files), selftest, icon
 │   ├── scripts/            # write_content.py: records the product page's tour
 │   ├── tests/              # pytest tests
@@ -195,10 +203,11 @@ ringwise/
 │   │   ├── board/          # pegs, layout, the 2D and 3D views, the self-solving board
 │   │   └── ui/             # dialog, review, help, credit, confetti
 │   ├── content/            # attract.json, the tour the Python coach recorded
+│   ├── i18n/               # the language, the screens' messages, the Hebrew product page text
 │   ├── site/               # the product page's script, Menu button and download platform
 │   └── styles/             # tokens, base, board, site, and app/ (screens, play, dialogs, narrow)
 ├── packaging/              # PyInstaller spec, app icons, Inno Setup script, disk image script
-├── scripts/                # prepare-python.mjs (Pyodide into public/python/), lazy-memory.mjs, verify-build.mjs
+├── scripts/                # hebrew-page.ts, prepare-python.mjs (Pyodide into public/python/), lazy-memory.mjs, verify-build.mjs
 ├── tests/                  # Vitest tests
 ├── docs/                   # demo GIF, screenshots, signatures
 ├── public/                 # logo, icons, screenshots for the product page, social preview, manifest, sitemap
@@ -310,7 +319,7 @@ Dependabot opens grouped monthly updates for npm, pip, and the workflows' action
 - **Artwork:** The logo, the mark and the app icon are my own design.
 - **Sounds:** Made in the browser with the Web Audio API. There are no audio files.
 - **Libraries:** Pyodide (MPL 2.0, with the one change in `scripts/lazy-memory.mjs` made at build time), Three.js (MIT), pywebview (BSD), PyInstaller (GPL 2.0 with an exception that allows any license for the apps it builds).
-- **Fonts:** Bricolage Grotesque and Atkinson Hyperlegible Next (both OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
+- **Fonts:** Bricolage Grotesque, Atkinson Hyperlegible Next and Rubik (all OFL 1.1, self-hosted with [Fontsource](https://fontsource.org/)).
 - **The puzzle:** The Tower of Hanoi was published by Édouard Lucas in 1883. The four-peg method is by J. S. Frame and B. M. Stewart (1941), proven optimal for four pegs by Thierry Bousch (2014).
 - **License:** My own code is released under the [MIT License](LICENSE). Third-party assets above keep their own terms.
 

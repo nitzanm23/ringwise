@@ -1,166 +1,334 @@
 {
-  "disks": 4,
-  "legs": [
-    {
-      "goal": 2,
-      "moves": [
-        {
-          "from": 0,
-          "to": 1,
-          "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg B."
-        },
-        {
-          "from": 0,
-          "to": 2,
-          "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 2 to peg C."
-        },
-        {
-          "from": 1,
-          "to": 2,
-          "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg C."
-        },
-        {
-          "from": 0,
-          "to": 1,
-          "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 3 to peg B."
-        },
-        {
-          "from": 2,
-          "to": 0,
-          "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg A."
-        },
-        {
-          "from": 2,
-          "to": 1,
-          "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 2 to peg B."
-        },
-        {
-          "from": 0,
-          "to": 1,
-          "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg B."
-        },
-        {
-          "from": 0,
-          "to": 2,
-          "reason": "Disk 4 is free and peg C has room for it. Move it there."
-        },
-        {
-          "from": 1,
-          "to": 2,
-          "reason": "Disk 3 has to reach peg C, so the 2 smaller disks wait on peg A first. Next: disk 1 to peg C."
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "reason": "Disk 3 has to reach peg C, so the 2 smaller disks wait on peg A first. Next: disk 2 to peg A."
-        },
-        {
-          "from": 2,
-          "to": 0,
-          "reason": "Disk 3 has to reach peg C, so the 2 smaller disks wait on peg A first. Next: disk 1 to peg A."
-        },
-        {
-          "from": 1,
-          "to": 2,
-          "reason": "Disk 3 is free and peg C has room for it. Move it there."
-        },
-        {
-          "from": 0,
-          "to": 1,
-          "reason": "Disk 2 has to reach peg C, so the smaller disk waits on peg B first. Next: disk 1 to peg B."
-        },
-        {
-          "from": 0,
-          "to": 2,
-          "reason": "Disk 2 is free and peg C has room for it. Move it there."
-        },
-        {
-          "from": 1,
-          "to": 2,
-          "reason": "Disk 1 is free and peg C has room for it. Move it there."
-        }
-      ]
-    },
-    {
-      "goal": 0,
-      "moves": [
-        {
-          "from": 2,
-          "to": 1,
-          "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg B."
-        },
-        {
-          "from": 2,
-          "to": 0,
-          "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 2 to peg A."
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg A."
-        },
-        {
-          "from": 2,
-          "to": 1,
-          "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 3 to peg B."
-        },
-        {
-          "from": 0,
-          "to": 2,
-          "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg C."
-        },
-        {
-          "from": 0,
-          "to": 1,
-          "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 2 to peg B."
-        },
-        {
-          "from": 2,
-          "to": 1,
-          "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg B."
-        },
-        {
-          "from": 2,
-          "to": 0,
-          "reason": "Disk 4 is free and peg A has room for it. Move it there."
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "reason": "Disk 3 has to reach peg A, so the 2 smaller disks wait on peg C first. Next: disk 1 to peg A."
-        },
-        {
-          "from": 1,
-          "to": 2,
-          "reason": "Disk 3 has to reach peg A, so the 2 smaller disks wait on peg C first. Next: disk 2 to peg C."
-        },
-        {
-          "from": 0,
-          "to": 2,
-          "reason": "Disk 3 has to reach peg A, so the 2 smaller disks wait on peg C first. Next: disk 1 to peg C."
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "reason": "Disk 3 is free and peg A has room for it. Move it there."
-        },
-        {
-          "from": 2,
-          "to": 1,
-          "reason": "Disk 2 has to reach peg A, so the smaller disk waits on peg B first. Next: disk 1 to peg B."
-        },
-        {
-          "from": 2,
-          "to": 0,
-          "reason": "Disk 2 is free and peg A has room for it. Move it there."
-        },
-        {
-          "from": 1,
-          "to": 0,
-          "reason": "Disk 1 is free and peg A has room for it. Move it there."
-        }
-      ]
-    }
-  ],
-  "solved": "Solved in 15 moves, the fewest possible. Now back the other way."
+  "en": {
+    "disks": 4,
+    "legs": [
+      {
+        "goal": 2,
+        "moves": [
+          {
+            "from": 0,
+            "to": 1,
+            "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg B."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 2 to peg C."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg C."
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 3 to peg B."
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg A."
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 2 to peg B."
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "reason": "Disk 4 has to reach peg C, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg B."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "reason": "Disk 4 is free and peg C has room for it. Move it there."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "Disk 3 has to reach peg C, so the 2 smaller disks wait on peg A first. Next: disk 1 to peg C."
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "reason": "Disk 3 has to reach peg C, so the 2 smaller disks wait on peg A first. Next: disk 2 to peg A."
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "reason": "Disk 3 has to reach peg C, so the 2 smaller disks wait on peg A first. Next: disk 1 to peg A."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "Disk 3 is free and peg C has room for it. Move it there."
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "reason": "Disk 2 has to reach peg C, so the smaller disk waits on peg B first. Next: disk 1 to peg B."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "reason": "Disk 2 is free and peg C has room for it. Move it there."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "Disk 1 is free and peg C has room for it. Move it there."
+          }
+        ]
+      },
+      {
+        "goal": 0,
+        "moves": [
+          {
+            "from": 2,
+            "to": 1,
+            "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg B."
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 2 to peg A."
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg A."
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 3 to peg B."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg C."
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 2 to peg B."
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "reason": "Disk 4 has to reach peg A, so the 3 smaller disks wait on peg B first. Next: disk 1 to peg B."
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "reason": "Disk 4 is free and peg A has room for it. Move it there."
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "reason": "Disk 3 has to reach peg A, so the 2 smaller disks wait on peg C first. Next: disk 1 to peg A."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "Disk 3 has to reach peg A, so the 2 smaller disks wait on peg C first. Next: disk 2 to peg C."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "reason": "Disk 3 has to reach peg A, so the 2 smaller disks wait on peg C first. Next: disk 1 to peg C."
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "reason": "Disk 3 is free and peg A has room for it. Move it there."
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "reason": "Disk 2 has to reach peg A, so the smaller disk waits on peg B first. Next: disk 1 to peg B."
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "reason": "Disk 2 is free and peg A has room for it. Move it there."
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "reason": "Disk 1 is free and peg A has room for it. Move it there."
+          }
+        ]
+      }
+    ],
+    "solved": "Solved in 15 moves, the fewest possible. Now back the other way."
+  },
+  "he": {
+    "disks": 4,
+    "legs": [
+      {
+        "goal": 2,
+        "moves": [
+          {
+            "from": 0,
+            "to": 1,
+            "reason": "דיסקית 4 צריכה להגיע למוט C, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 1 למוט B."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "reason": "דיסקית 4 צריכה להגיע למוט C, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 2 למוט C."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "דיסקית 4 צריכה להגיע למוט C, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 1 למוט C."
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "reason": "דיסקית 4 צריכה להגיע למוט C, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 3 למוט B."
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "reason": "דיסקית 4 צריכה להגיע למוט C, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 1 למוט A."
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "reason": "דיסקית 4 צריכה להגיע למוט C, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 2 למוט B."
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "reason": "דיסקית 4 צריכה להגיע למוט C, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 1 למוט B."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "reason": "דיסקית 4 פנויה, ובמוט C יש לה מקום. הזיזו אותה לשם."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "דיסקית 3 צריכה להגיע למוט C, ולכן קודם שתי הדיסקיות הקטנות ממנה מחכות על מוט A. הבא בתור: דיסקית 1 למוט C."
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "reason": "דיסקית 3 צריכה להגיע למוט C, ולכן קודם שתי הדיסקיות הקטנות ממנה מחכות על מוט A. הבא בתור: דיסקית 2 למוט A."
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "reason": "דיסקית 3 צריכה להגיע למוט C, ולכן קודם שתי הדיסקיות הקטנות ממנה מחכות על מוט A. הבא בתור: דיסקית 1 למוט A."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "דיסקית 3 פנויה, ובמוט C יש לה מקום. הזיזו אותה לשם."
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "reason": "דיסקית 2 צריכה להגיע למוט C, ולכן קודם הדיסקית הקטנה ממנה מחכה על מוט B. הבא בתור: דיסקית 1 למוט B."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "reason": "דיסקית 2 פנויה, ובמוט C יש לה מקום. הזיזו אותה לשם."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "דיסקית 1 פנויה, ובמוט C יש לה מקום. הזיזו אותה לשם."
+          }
+        ]
+      },
+      {
+        "goal": 0,
+        "moves": [
+          {
+            "from": 2,
+            "to": 1,
+            "reason": "דיסקית 4 צריכה להגיע למוט A, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 1 למוט B."
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "reason": "דיסקית 4 צריכה להגיע למוט A, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 2 למוט A."
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "reason": "דיסקית 4 צריכה להגיע למוט A, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 1 למוט A."
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "reason": "דיסקית 4 צריכה להגיע למוט A, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 3 למוט B."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "reason": "דיסקית 4 צריכה להגיע למוט A, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 1 למוט C."
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "reason": "דיסקית 4 צריכה להגיע למוט A, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 2 למוט B."
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "reason": "דיסקית 4 צריכה להגיע למוט A, ולכן קודם שלוש הדיסקיות הקטנות ממנה מחכות על מוט B. הבא בתור: דיסקית 1 למוט B."
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "reason": "דיסקית 4 פנויה, ובמוט A יש לה מקום. הזיזו אותה לשם."
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "reason": "דיסקית 3 צריכה להגיע למוט A, ולכן קודם שתי הדיסקיות הקטנות ממנה מחכות על מוט C. הבא בתור: דיסקית 1 למוט A."
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "דיסקית 3 צריכה להגיע למוט A, ולכן קודם שתי הדיסקיות הקטנות ממנה מחכות על מוט C. הבא בתור: דיסקית 2 למוט C."
+          },
+          {
+            "from": 0,
+            "to": 2,
+            "reason": "דיסקית 3 צריכה להגיע למוט A, ולכן קודם שתי הדיסקיות הקטנות ממנה מחכות על מוט C. הבא בתור: דיסקית 1 למוט C."
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "reason": "דיסקית 3 פנויה, ובמוט A יש לה מקום. הזיזו אותה לשם."
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "reason": "דיסקית 2 צריכה להגיע למוט A, ולכן קודם הדיסקית הקטנה ממנה מחכה על מוט B. הבא בתור: דיסקית 1 למוט B."
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "reason": "דיסקית 2 פנויה, ובמוט A יש לה מקום. הזיזו אותה לשם."
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "reason": "דיסקית 1 פנויה, ובמוט A יש לה מקום. הזיזו אותה לשם."
+          }
+        ]
+      }
+    ],
+    "solved": "נפתר ב־15 מהלכים, המספר הקטן ביותר האפשרי. ועכשיו בחזרה."
+  }
 }
