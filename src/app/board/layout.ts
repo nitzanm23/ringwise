@@ -6,7 +6,7 @@
  * these numbers as they are, and the 3D view scales them into its scene.
  */
 
-/** The disk colors, smallest disk first: a spectrum, so neighbors are easy to tell apart */
+/** The disk colors, smallest disk first: a spectrum, so neighbors are easy to tell apart. */
 export const DISK_COLORS = [
   "#FF5D73",
   "#FF8A4C",
@@ -20,36 +20,36 @@ export const DISK_COLORS = [
   "#FF6FB5",
 ] as const;
 
-/** The board's width in layout units on wider screens */
+/** The board's width in layout units on wider screens. */
 export const BOARD_WIDTH = 1000;
 
-/** The width on phones: a narrower board scales up, so the disks stay big enough to tap */
+/** The width on phones: a narrower board scales up, so the disks stay big enough to tap. */
 export const COMPACT_WIDTH = 620;
 
-/** Everything the views need to place pegs and disks */
+/** Everything the views need to place pegs and disks. */
 export interface Layout {
   pegs: number;
   disks: number;
   width: number;
   height: number;
-  /** The top of the base, where the bottom disk sits */
+  /** The top of the base, where the bottom disk sits. */
   floor: number;
   diskHeight: number;
   pegHeight: number;
-  /** Where a lifted disk hovers */
+  /** Where a lifted disk hovers. */
   liftY: number;
   pegX: number[];
   diskWidth: number[];
 }
 
-/** Computes the layout for a number of pegs and disks, on a board of a given width */
+/** Computes the layout for a number of pegs and disks, on a board of a given width. */
 export function layout(
   pegs: number,
   disks: number,
   width = BOARD_WIDTH,
 ): Layout {
   const column = width / pegs;
-  // A compact board is shown on tall, narrow screens, so its disks can be thicker
+  // A compact board is shown on tall, narrow screens, so its disks can be thicker.
   const compact = width < BOARD_WIDTH;
   const diskHeight = Math.min(
     compact ? 56 : 40,
@@ -77,7 +77,7 @@ export function layout(
   };
 }
 
-/** The resting place of a disk: the center of its peg, at its height in the stack */
+/** The resting place of a disk: the center of its peg, at its height in the stack. */
 export function restingPoint(
   shape: Layout,
   peg: number,
@@ -89,13 +89,13 @@ export function restingPoint(
   };
 }
 
-/** Returns the peg whose column holds an x position (in board units) */
+/** Returns the peg whose column holds an x position (in board units). */
 export function pegAt(shape: Layout, x: number): number {
   const peg = Math.floor((x / shape.width) * shape.pegs);
   return Math.min(Math.max(peg, 0), shape.pegs - 1);
 }
 
-/** Smooth start and stop for movement: 0 to 1 */
+/** Smooth start and stop for movement: 0 to 1. */
 export const ease = (t: number): number =>
   t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 

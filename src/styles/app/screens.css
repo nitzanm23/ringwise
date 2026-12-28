@@ -3,7 +3,6 @@
  */
 
 /* ========== BARS ========== */
-
 .bar-button {
   display: inline-flex;
   align-items: center;
@@ -42,7 +41,6 @@
 }
 
 /* ========== HOME ========== */
-
 .home {
   display: flex;
   flex-direction: column;
@@ -92,7 +90,6 @@
 }
 
 /* ========== WAYS TO PLAY ========== */
-
 .modes {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -176,7 +173,6 @@
 }
 
 /* ========== FOOTER ========== */
-
 .home-footer,
 .about-credit {
   display: grid;
@@ -201,7 +197,6 @@
 }
 
 /* ========== LISTS ========== */
-
 .list,
 .lesson {
   max-width: 1160px;
@@ -294,7 +289,6 @@ a.tile:hover {
 }
 
 /* ========== ACADEMY ========== */
-
 .lessons {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -565,8 +559,7 @@ a.tile:hover {
 }
 
 /* ========== BOOT ========== */
-
-/* Shown only when Python takes more than a moment to start, such as on a first visit */
+/* Shown only when Python takes more than a moment to start, such as on a first visit. */
 .boot {
   display: grid;
   align-content: center;
@@ -586,7 +579,7 @@ a.tile:hover {
   text-align: start;
 }
 
-/* The board's height follows its width here, not the stretched grid row */
+/* The board's height follows its width here, not the stretched grid row. */
 .boot .attract .board-view {
   height: auto;
 }

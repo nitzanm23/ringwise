@@ -28,14 +28,14 @@ class Step:
     kind: Literal["read", "watch", "task", "quiz"]
     title: str = ""
     paragraphs: tuple[str, ...] = ()
-    # A board to look at while reading: disks, pegs, the board and the goal peg
+    # A board to look at while reading: disks, pegs, the board and the goal peg.
     board: tuple[int, int, Board, int] | None = None
-    # How many disks the recursion replays
+    # How many disks the recursion replays.
     disks: int = 0
     caption: str = ""
     prompt: str = ""
     game: Game | None = None
-    # A task that only counts when solved in the fewest moves
+    # A task that only counts when solved in the fewest moves.
     fewest: bool = False
     question: str = ""
     options: tuple[str, ...] = ()

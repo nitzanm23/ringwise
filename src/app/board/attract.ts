@@ -13,7 +13,7 @@ import tours from "../../content/attract.json";
 import { Board2D } from "./board2d";
 import { applyMove, stacked } from "./pegs";
 
-/** Returns the figure with the board and its caption, and a function that stops it */
+/** Returns the figure with the board and its caption, and a function that stops it. */
 export function attract(motion: boolean): {
   element: HTMLElement;
   stop: () => void;

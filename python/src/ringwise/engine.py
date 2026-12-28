@@ -37,7 +37,7 @@ from .review import Review
 from .session import Selection, Session
 from .words import Language, language, say
 
-# The methods call() may run, which are all the game needs
+# The methods call() may run, which are all the game needs.
 CALLS = frozenset(
     {
         "versions",
@@ -63,7 +63,7 @@ CALLS = frozenset(
     }
 )
 
-# Sessions kept at once: a game, a lesson task, and room for a few left open
+# Sessions kept at once: a game, a lesson task, and room for a few left open.
 MAX_SESSIONS = 8
 
 
@@ -177,7 +177,7 @@ class Engine:
         self.lang: Language = "en"
         self._sessions: dict[int, Session] = {}
         self._next = 1
-        # Lesson tasks start from these games, which aren't in the catalog
+        # Lesson tasks start from these games, which aren't in the catalog.
         self._lesson_games = {
             step.game.id: step.game for lesson in LESSONS for step in lesson.steps if step.game
         }
@@ -190,7 +190,6 @@ class Engine:
         return json.dumps(result)
 
     # --- What there is to play ---
-
     def versions(self) -> dict[str, str]:
         """The engine's version and the Python it runs on."""
         return {"Engine": __version__, "Python": platform.python_version()}
@@ -220,7 +219,6 @@ class Engine:
         return game_json(found, self.lang) if found else None
 
     # --- Playing ---
-
     def start(self, game_id: str) -> dict[str, Any] | None:
         """Opens a session for a game and returns its id, the game and the first state."""
         found = game_for(game_id) or self._lesson_games.get(game_id)
@@ -297,7 +295,6 @@ class Engine:
         self._sessions.pop(session_id, None)
 
     # --- Saved data ---
-
     def read_progress(self, raw: object) -> dict[str, Any]:
         """Saved progress, checked entry by entry, with its history named in the language."""
         return self._named(progress.read_progress(raw))
@@ -323,7 +320,6 @@ class Engine:
         return lesson_stars(bool(first_answer_right), bool(task_in_fewest))
 
     # --- Internals ---
-
     def _named(self, saved: dict[str, Any]) -> dict[str, Any]:
         """Progress whose history names each game in the language, whatever it was saved in."""
         history = []

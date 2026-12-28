@@ -24,7 +24,7 @@ def distance_table(disks: int, pegs: int, goal: int) -> array[int]:
     """Moves to the goal for every encoded board (see encode in board.py)."""
     size = pegs**disks
     distances: array[int] = array("H", [UNSEEN]) * size
-    # Each disk's digit weight in the code, so a move changes the code by (to - from) * weight
+    # Each disk's digit weight in the code, so a move changes the code by (to - from) * weight.
     weight = [pegs**disk for disk in range(disks)]
     start = encode((goal,) * disks, pegs)
     distances[start] = 0
@@ -32,7 +32,7 @@ def distance_table(disks: int, pegs: int, goal: int) -> array[int]:
     tops = [-1] * pegs
     for code in queue:
         step = distances[code] + 1
-        # The top of each peg is its smallest disk, so read the digits from the smallest disk up
+        # The top of each peg is its smallest disk, so read the digits from the smallest disk up.
         for peg in range(pegs):
             tops[peg] = -1
         rest = code

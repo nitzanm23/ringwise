@@ -18,7 +18,7 @@ from typing import Literal
 Language = Literal["en", "he"]
 LANGUAGES: tuple[Language, ...] = ("en", "he")
 
-# Keeps a formula left to right inside Hebrew text
+# Keeps a formula left to right inside Hebrew text.
 LTR, END = "\u2066", "\u2069"
 
 
@@ -27,14 +27,14 @@ def language(value: object) -> Language:
     return "he" if value == "he" else "en"
 
 
-# A counted noun: the form for one, and the form for any other count with {n} in it
+# A counted noun: the form for one, and the form for any other count with {n} in it.
 NOUNS: dict[Language, dict[str, tuple[str, str]]] = {
     "en": {
         "move": ("1 move", "{n} moves"),
         "hint": ("1 hint", "{n} hints"),
         "undo": ("1 undo", "{n} undos"),
         "try": ("1 try", "{n} tries"),
-        # The same counts, for sentences where Hebrew counts times rather than moves or tries
+        # The same counts, for sentences where Hebrew counts times rather than moves or tries.
         "move_times": ("1 move", "{n} moves"),
         "try_times": ("1 try", "{n} tries"),
         "disk": ("1 disk", "{n} disks"),
@@ -204,7 +204,7 @@ def say(lang: Language, key: str, **values: object) -> str:
     return TEXT[lang][key].format(**values)
 
 
-# Hebrew writes a small count before "the" and a feminine noun in words: "שלוש הדיסקיות"
+# Hebrew writes a small count before "the" and a feminine noun in words: "שלוש הדיסקיות".
 CONSTRUCT_HE = {
     2: "שתי",
     3: "שלוש",
@@ -225,7 +225,7 @@ def all_of(lang: Language, count: int) -> str:
 def counted(lang: Language, count: int, noun: str) -> str:
     """A count with its noun: "1 move" and "3 moves", or "מהלך אחד" and "3 מהלכים"."""
     one, other = NOUNS[lang][noun]
-    # Hebrew has its own word for twice
+    # Hebrew has its own word for twice.
     if lang == "he" and count == 2 and noun.endswith("_times"):
         return "פעמיים"
     return one if count == 1 else other.format(n=count)

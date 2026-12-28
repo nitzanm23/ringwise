@@ -5,7 +5,6 @@
  */
 
 /* ========== RESET ========== */
-
 *,
 *::before,
 *::after {
@@ -124,8 +123,7 @@ kbd {
 }
 
 /* ========== SURFACES ========== */
-
-/* A frosted panel over the sky, with a faint light along its top edge */
+/* A frosted panel over the sky, with a faint light along its top edge. */
 .glass,
 dialog {
   background:
@@ -140,7 +138,7 @@ dialog {
   backdrop-filter: var(--blur);
 }
 
-/* Without backdrop blur the panels would be hard to read, so they turn solid */
+/* Without backdrop blur the panels would be hard to read, so they turn solid. */
 @supports not (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
 ) {
@@ -151,7 +149,6 @@ dialog {
 }
 
 /* ========== BUTTONS ========== */
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -199,7 +196,6 @@ dialog {
 }
 
 /* ========== STARS ========== */
-
 .stars {
   display: inline-flex;
   gap: 2px;
@@ -218,7 +214,6 @@ dialog {
 }
 
 /* ========== CREDIT ========== */
-
 .footer-credit {
   color: var(--text);
   font-weight: 700;
@@ -230,7 +225,7 @@ dialog {
   color: var(--jade);
 }
 
-/* Inline, not flex: a flex box takes its baseline from the icon and lifts the text */
+/* Inline, not flex: a flex box takes its baseline from the icon and lifts the text. */
 .footer-credit svg {
   display: inline;
   width: 1.05em;
@@ -244,8 +239,7 @@ dialog {
 }
 
 /* ========== START-UP ========== */
-
-/* What the page shows until the script has built the first screen */
+/* What the page shows until the script has built the first screen. */
 .boot {
   display: grid;
   place-content: center;
@@ -263,7 +257,6 @@ dialog {
 }
 
 /* ========== MOTION ========== */
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -280,7 +273,7 @@ dialog {
   transition-duration: 0.01ms !important;
 }
 
-/* Arrows that point along the reading direction mirror right to left: back, next, undo, redo */
+/* Arrows that point along the reading direction mirror right to left: back, next, undo, redo. */
 :dir(rtl) :is(.icon-back, .icon-next, .icon-undo, .icon-redo) {
   transform: scaleX(-1);
 }

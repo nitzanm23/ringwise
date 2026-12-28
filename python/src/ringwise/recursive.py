@@ -63,5 +63,5 @@ def frame_stewart(disks: int) -> int:
 def smallest_disk_cycle(disks: int, source: int, target: int) -> list[int]:
     """The circle the smallest disk travels in the fewest-moves three-peg solution."""
     spare = 3 - source - target
-    # With an odd number of disks the smallest disk goes straight to the goal first
+    # With an odd number of disks the smallest disk goes straight to the goal first.
     return [source, target, spare] if disks % 2 == 1 else [source, spare, target]

@@ -13,7 +13,7 @@ import { h, icon, stars } from "../dom";
 import type { Game } from "../engine/types";
 import { PlayScreen } from "./play";
 
-/** The header of a list screen, with the way back */
+/** The header of a list screen, with the way back. */
 function listHeader(title: string, text: string): HTMLElement {
   return h(
     "header",
@@ -28,7 +28,7 @@ function listHeader(title: string, text: string): HTMLElement {
   );
 }
 
-/** One game in a list, with its size, minimum and best result */
+/** One game in a list, with its size, minimum and best result. */
 function gameTile(
   app: App,
   game: Game,
@@ -64,7 +64,7 @@ function gameTile(
       );
 }
 
-/** The climb: ten steps, each open once the one before is solved */
+/** The climb: ten steps, each open once the one before is solved. */
 export const climbScreen: Screen = (app, root) => {
   const open = app.climbOpen;
   root.append(
@@ -83,7 +83,7 @@ export const climbScreen: Screen = (app, root) => {
   );
 };
 
-/** Today's daily puzzle and the set of twelve */
+/** Today's daily puzzle and the set of twelve. */
 export const puzzlesScreen: Screen = (app, root) => {
   const today = app.catalog.daily;
   root.append(
@@ -105,7 +105,7 @@ export const puzzlesScreen: Screen = (app, root) => {
   );
 };
 
-/** The Academy: the six lessons with their stars */
+/** The Academy: the six lessons with their stars. */
 export const academyScreen: Screen = (app, root) => {
   root.append(
     h(
@@ -140,7 +140,7 @@ export const academyScreen: Screen = (app, root) => {
   );
 };
 
-/** Where the review's Next button leads after a game */
+/** Where the review's Next button leads after a game. */
 function nextFor(app: App, game: Game): { label: string; path: string } | null {
   const { climb: steps, puzzles, limits } = app.catalog;
   const climb = /^climb-(\d+)$/.exec(game.id);
@@ -172,10 +172,10 @@ function nextFor(app: App, game: Game): { label: string; path: string } | null {
   return null;
 }
 
-/** A game, from the id in the URL */
+/** A game, from the id in the URL. */
 export const playScreen: Screen = (app, root, path) => {
   const id = path[0] ?? "";
-  // A locked climb step, or an id that doesn't exist, goes back to its list
+  // A locked climb step, or an id that doesn't exist, goes back to its list.
   const climb = /^climb-(\d+)$/.exec(id);
   if (climb && Number(climb[1]) > app.climbOpen) {
     app.go("climb");

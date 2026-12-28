@@ -19,7 +19,7 @@ export type Command =
   | { kind: "view" }
   | { kind: "help" };
 
-/** The parts of a keyboard event that commandFor reads */
+/** The parts of a keyboard event that commandFor reads. */
 export interface KeyInput {
   key: string;
   ctrlKey?: boolean;
@@ -28,7 +28,7 @@ export interface KeyInput {
   altKey?: boolean;
 }
 
-/** Returns the command for a key, given how many pegs the board has */
+/** Returns the command for a key, given how many pegs the board has. */
 export function commandFor(event: KeyInput, pegs: number): Command | null {
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
   const command = event.ctrlKey || event.metaKey;
@@ -66,5 +66,5 @@ export function commandFor(event: KeyInput, pegs: number): Command | null {
   }
 }
 
-/** The shortcuts for the help dialog, in the order they are listed, in the game's language */
+/** The shortcuts for the help dialog, in the order they are listed, in the game's language. */
 export const shortcuts = (): readonly [string, string][] => t().help.keys;

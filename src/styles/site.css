@@ -7,7 +7,6 @@
  */
 
 /* ========== PAGE ========== */
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -35,7 +34,6 @@ main {
 }
 
 /* ========== HEADER ========== */
-
 .site-header {
   position: sticky;
   top: 0;
@@ -43,7 +41,7 @@ main {
   display: flex;
   align-items: center;
   gap: 24px;
-  /* Full width for the background, with the content kept to the page's 1240 pixels */
+  /* Full width for the background, with the content kept to the page's 1240 pixels. */
   padding: 14px max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter)));
   background: linear-gradient(
     rgb(42 30 92 / 0.92),
@@ -63,7 +61,7 @@ main {
   margin-inline-end: auto;
 }
 
-/* The links sit in a pill in the middle of the header */
+/* The links sit in a pill in the middle of the header. */
 .site-nav {
   display: flex;
   gap: 2px;
@@ -86,7 +84,7 @@ main {
   color: var(--text);
 }
 
-/* The other language, set apart from the section links by a short rule */
+/* The other language, set apart from the section links by a short rule. */
 .site-nav .lang-switch {
   position: relative;
   margin-inline-start: 9px;
@@ -105,7 +103,7 @@ main {
   margin-inline-start: auto;
 }
 
-/* The Menu button and its panel, on narrow screens only (src/site/menu.ts) */
+/* The Menu button and its panel, on narrow screens only (src/site/menu.ts). */
 .menu-button {
   display: none;
 }
@@ -116,7 +114,6 @@ main {
 }
 
 /* ========== HERO ========== */
-
 .hero {
   max-width: 1240px;
   margin: 0 auto;
@@ -152,7 +149,7 @@ main {
   font-size: 0.9rem;
 }
 
-/* The stage: the board stands on the horizon, with its warm glow spreading under it */
+/* The stage: the board stands on the horizon, with its warm glow spreading under it. */
 .hero-stage {
   position: relative;
   max-width: 1040px;
@@ -172,7 +169,7 @@ main {
   );
 }
 
-/* The board is added by the script, so its space is kept from the start and nothing shifts */
+/* The board is added by the script, so its space is kept from the start and nothing shifts. */
 .hero-board {
   aspect-ratio: 1000 / 600;
 }
@@ -196,7 +193,6 @@ main {
 }
 
 /* ========== SECTIONS ========== */
-
 .section {
   max-width: 1240px;
   margin: 0 auto;
@@ -224,7 +220,7 @@ main {
   gap: clamp(24px, 5vw, 64px);
 }
 
-/* The three steps hang from a brass rail like pegs, lettered A to C in the order they happen */
+/* The three steps hang from a brass rail like pegs, lettered A to C in the order they happen. */
 .steps {
   position: relative;
   display: grid;
@@ -255,7 +251,7 @@ main {
   counter-increment: step;
 }
 
-/* The peg from the rail down to the step */
+/* The peg from the rail down to the step. */
 .step::after {
   content: "";
   position: absolute;
@@ -292,8 +288,7 @@ main {
 }
 
 /* ========== COACH ========== */
-
-/* The coach's notes read like the log under the board, one note per line */
+/* The coach's notes read like the log under the board, one note per line. */
 .coach-demo {
   display: grid;
   gap: 18px;
@@ -338,7 +333,6 @@ main {
 }
 
 /* ========== VIEWS ========== */
-
 .views {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -362,7 +356,6 @@ main {
 }
 
 /* ========== ACADEMY ========== */
-
 .academy {
   text-align: center;
 }
@@ -373,7 +366,7 @@ main {
   margin-inline-start: auto;
 }
 
-/* Six disks on one brass peg, each wider than the one above, in the board's own colors */
+/* Six disks on one brass peg, each wider than the one above, in the board's own colors. */
 .tower {
   position: relative;
   display: grid;
@@ -397,7 +390,7 @@ main {
   background: linear-gradient(90deg, #8a6a2c, #f0d08a, #8a6a2c);
 }
 
-/* The base the peg stands on */
+/* The base the peg stands on. */
 .tower::after {
   content: "";
   position: absolute;
@@ -468,7 +461,6 @@ main {
 }
 
 /* ========== WAYS TO PLAY ========== */
-
 .modes-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -507,7 +499,6 @@ main {
 }
 
 /* ========== ONE ENGINE ========== */
-
 .places {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -545,7 +536,7 @@ main {
   color: var(--text-soft);
 }
 
-/* The engine's own output, as a terminal prints it */
+/* The engine's own output, as a terminal prints it. */
 .terminal {
   margin-top: 14px;
   padding: 20px 22px;
@@ -571,7 +562,6 @@ main {
 }
 
 /* ========== DOWNLOAD ========== */
-
 .platforms {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -608,7 +598,7 @@ main {
   font-size: 0.94rem;
 }
 
-/* The section for this visitor's computer comes first */
+/* The section for this visitor's computer comes first. */
 [data-platform="windows"] .platform[data-platform="windows"] {
   order: -1;
 }
@@ -619,7 +609,6 @@ main {
 }
 
 /* ========== FOOTER ========== */
-
 .site-footer {
   display: grid;
   justify-items: center;
@@ -641,7 +630,6 @@ main {
 }
 
 /* ========== NARROW ========== */
-
 @media (max-width: 960px) {
   .split {
     grid-template-columns: minmax(0, 1fr);
@@ -657,7 +645,7 @@ main {
 }
 
 @media (max-width: 760px) {
-  /* The rail gives way to a stack of steps */
+  /* The rail gives way to a stack of steps. */
   .steps {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 0;
@@ -670,7 +658,7 @@ main {
 }
 
 /* The links fold into the Menu button where the five links and Play now stop fitting on one
-   line beside the logo. Keep in step with src/site/main.ts */
+   line beside the logo. Keep in step with src/site/main.ts. */
 @media (max-width: 1001px) {
   .site-header {
     flex-wrap: wrap;
@@ -681,7 +669,7 @@ main {
     margin-inline-start: 0;
   }
 
-  /* Without the script, the links wrap onto a row of their own under the header */
+  /* Without the script, the links wrap onto a row of their own under the header. */
   .site-nav {
     order: 3;
     flex-basis: 100%;
@@ -691,7 +679,7 @@ main {
   }
 
   /* With scripting on, the links fold behind the Menu button from the first paint, so
-     nothing moves when the script arrives */
+     nothing moves when the script arrives. */
   @media (scripting: enabled) {
     .menu-button {
       display: inline-flex;
@@ -719,7 +707,7 @@ main {
       display: none;
     }
 
-    /* The open menu lies over the page, under the header, instead of pushing the page down */
+    /* The open menu lies over the page, under the header, instead of pushing the page down. */
     .menu-open .site-nav {
       position: absolute;
       top: calc(100% - 4px);
@@ -738,7 +726,7 @@ main {
       border-radius: 10px;
     }
 
-    /* In the panel, the rule above the language link runs across instead of beside it */
+    /* In the panel, the rule above the language link runs across instead of beside it. */
     .menu-open .site-nav .lang-switch {
       margin: 4px 0 0;
       border-top: 1px solid var(--line);

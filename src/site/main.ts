@@ -37,7 +37,7 @@ const FILES: Record<Exclude<Platform, "other">, string> = {
 
 const text = SITE[pageLang(document)];
 
-/** Starts the self-solving board in the hero */
+/** Starts the self-solving board in the hero. */
 function startBoard(): void {
   const host = document.querySelector<HTMLElement>("[data-attract]");
   if (!host) return;
@@ -45,7 +45,7 @@ function startBoard(): void {
   host.append(attract(motion).element);
 }
 
-/** Points the main button at this computer's installer, when there is one */
+/** Points the main button at this computer's installer, when there is one. */
 function startDownload(): void {
   const platform = platformOf(navigator.userAgent, navigator.maxTouchPoints);
   const button = document.querySelector<HTMLAnchorElement>(
@@ -59,7 +59,7 @@ function startDownload(): void {
   note.textContent = text[platform].note;
 }
 
-// The board labels its goal peg in the page's language
+// The board labels its goal peg in the page's language.
 useLanguage(pageLang(document));
 rememberLanguagePicks(document, browserStorage());
 startBoard();

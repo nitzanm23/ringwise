@@ -7,7 +7,7 @@
  * in Hebrew too. A test fails if a key is missing here or no longer used by the page.
  */
 
-// Keeps a formula left to right inside Hebrew text
+// Keeps a formula left to right inside Hebrew text.
 const LTR = "\u2066";
 const END = "\u2069";
 

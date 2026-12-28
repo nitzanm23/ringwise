@@ -11,7 +11,7 @@
 #endif
 
 [Setup]
-; The same id in every version, so a new installer updates the installed app in place
+; The same id in every version, so a new installer updates the installed app in place.
 AppId={{4389BBF2-9102-4057-828C-27D7DCDE16D7}
 AppName=RingWise
 AppVersion={#AppVersion}

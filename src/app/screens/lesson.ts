@@ -152,7 +152,7 @@ class LessonPlayer {
       icon(last ? "check" : "next"),
     );
     // The task can be skipped, but a lesson only finishes with its task solved and its
-    // question answered
+    // question answered.
     this.next.disabled = last && (blocked || !this.solved);
   }
 
@@ -161,7 +161,7 @@ class LessonPlayer {
     else void this.finish();
   }
 
-  /** A small board that doesn't move, for reading steps */
+  /** A small board that doesn't move, for reading steps. */
   private still(board: Board, pegs: number, goal: number): HTMLElement {
     const view = new Board2D();
     view.setSpeed(0);
@@ -426,7 +426,7 @@ class LessonPlayer {
   }
 }
 
-/** One lesson, from the id in the URL */
+/** One lesson, from the id in the URL. */
 export const lessonScreen: Screen = (app, root, path) => {
   const lesson = app.lessons.find((item) => item.id === path[0]);
   if (!lesson) {

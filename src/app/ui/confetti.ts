@@ -7,7 +7,7 @@
 
 import { DISK_COLORS } from "../board/layout";
 
-/** Celebrates over an element */
+/** Celebrates over an element. */
 export function celebrate(over: HTMLElement): void {
   const canvas = document.createElement("canvas");
   canvas.className = "confetti";

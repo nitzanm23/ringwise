@@ -10,15 +10,15 @@ import type { Board, Move } from "../engine/types";
 
 export type { Board, Move };
 
-/** A board with every disk stacked on one peg */
+/** A board with every disk stacked on one peg. */
 export const stacked = (disks: number, peg = 0): Board =>
   Array.from({ length: disks }, () => peg);
 
-/** The smallest disk on a peg, the one on top, or -1 when the peg is empty */
+/** The smallest disk on a peg, the one on top, or -1 when the peg is empty. */
 export const topDisk = (board: Board, peg: number): number =>
   board.indexOf(peg);
 
-/** The disks on each peg from the bottom (largest) to the top (smallest) */
+/** The disks on each peg from the bottom (largest) to the top (smallest). */
 export function stacks(board: Board, pegs: number): number[][] {
   const result: number[][] = Array.from({ length: pegs }, () => []);
   for (let disk = board.length - 1; disk >= 0; disk--)
@@ -26,14 +26,14 @@ export function stacks(board: Board, pegs: number): number[][] {
   return result;
 }
 
-/** The board after a move the engine already approved, such as one from the recorded tour */
+/** The board after a move the engine already approved, such as one from the recorded tour. */
 export function applyMove(board: Board, move: Move): Board {
   const disk = topDisk(board, move.from);
   return board.map((peg, index) => (index === disk ? move.to : peg));
 }
 
-/** The letter for a peg in messages and labels: A, B, C, D */
+/** The letter for a peg in messages and labels: A, B, C, D. */
 export const pegName = (peg: number): string => String.fromCharCode(65 + peg);
 
-/** The number a player sees for a disk: 1 is the smallest. Messages name it (i18n/) */
+/** The number a player sees for a disk: 1 is the smallest. Messages name it (i18n/). */
 export const diskNumber = (disk: number): number => disk + 1;

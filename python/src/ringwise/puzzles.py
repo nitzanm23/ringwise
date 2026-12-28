@@ -30,11 +30,11 @@ class Game:
     pegs: int
     start: Board
     goal: int
-    # The fewest moves from start to goal
+    # The fewest moves from start to goal.
     minimum: int
 
 
-# The climb: each step opens when the one before it is solved
+# The climb: each step opens when the one before it is solved.
 CLIMB: tuple[tuple[int, int], ...] = (
     (3, 3),
     (4, 3),
@@ -48,7 +48,7 @@ CLIMB: tuple[tuple[int, int], ...] = (
     (8, 4),
 )
 
-# The puzzle set: disks, pegs, and the window for the fewest moves, from gentle to hard
+# The puzzle set: disks, pegs, and the window for the fewest moves, from gentle to hard.
 PUZZLES: tuple[tuple[int, int, int, int], ...] = (
     (3, 3, 4, 6),
     (4, 3, 7, 10),
@@ -97,7 +97,6 @@ def free_game(disks: int, pegs: int) -> Game:
 
 
 # --- Seeded puzzles ---
-
 MASK = 0xFFFFFFFF
 
 
@@ -142,7 +141,7 @@ def scramble(
         start = tuple(int(random() * pegs) for _ in range(disks))
         goal = int(random() * pegs)
         minimum = distance(start, pegs, goal)
-        # Give up on the window after many tries rather than loop forever on a narrow one
+        # Give up on the window after many tries rather than loop forever on a narrow one.
         if fewest <= minimum <= most or (attempt > 500 and minimum > 0):
             return start, goal, minimum
         attempt += 1

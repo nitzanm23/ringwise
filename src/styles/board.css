@@ -6,7 +6,6 @@
  */
 
 /* ========== BOARD ========== */
-
 .board-view {
   width: 100%;
   height: 100%;
@@ -148,7 +147,6 @@
 }
 
 /* ========== VERDICTS ========== */
-
 .verdict {
   padding: 3px 10px;
   border-radius: 999px;
@@ -179,7 +177,6 @@
 }
 
 /* ========== MOVE MARKS ========== */
-
 .mark {
   flex: none;
   width: 7px;
@@ -203,8 +200,7 @@
 }
 
 /* ========== SELF-SOLVING BOARD ========== */
-
-/* The board that plays itself, with the coach's reason under it */
+/* The board that plays itself, with the coach's reason under it. */
 .attract {
   padding: 18px 18px 16px;
   border: 1px solid var(--line);

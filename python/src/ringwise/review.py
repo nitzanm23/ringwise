@@ -23,9 +23,9 @@ class GameLog:
 
     disks: int
     pegs: int
-    # The fewest moves from the starting board
+    # The fewest moves from the starting board.
     minimum: int
-    # Every attempted move that is still on the board, and every blocked try
+    # Every attempted move that is still on the board, and every blocked try.
     reports: list[Report] = field(default_factory=list)
     hints: int = 0
     undos: int = 0
@@ -52,7 +52,7 @@ class Review:
     minimum: int
     parts: list[ScorePart]
     headline: str
-    # Specific, short advice from this game
+    # Specific, short advice from this game.
     notes: list[str]
 
 

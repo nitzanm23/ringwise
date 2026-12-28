@@ -22,21 +22,21 @@ import { celebrate } from "../ui/confetti";
 import { showHelp } from "../ui/help";
 import { showReview } from "../ui/review";
 
-/** How the play screen is used */
+/** How the play screen is used. */
 export interface PlayOptions {
-  /** A lesson task: no top bar, no record, and the lesson hears about the solve */
+  /** A lesson task: no top bar, no record, and the lesson hears about the solve. */
   lesson?: boolean;
-  /** Called on a solve. watched is true when "Show me" finished it, which doesn't count */
+  /** Called on a solve. watched is true when "Show me" finished it, which doesn't count. */
   onSolved?: (result: Review, watched: boolean) => void;
-  /** Where the review's Next button goes, or nothing for no Next button */
+  /** Where the review's Next button goes, or nothing for no Next button. */
   next?: { label: string; path: string } | null;
 }
 
-/** Formats seconds as m:ss */
+/** Formats seconds as m:ss. */
 const clock = (seconds: number): string =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 
-/** The state of a game before its first move, while Python opens the session */
+/** The state of a game before its first move, while Python opens the session. */
 const opening = (game: Game): State => ({
   board: game.start,
   stacks: [],
@@ -51,11 +51,11 @@ const opening = (game: Game): State => ({
   watched: false,
 });
 
-/** The play screen: one game, its board, the coach line and the controls */
+/** The play screen: one game, its board, the coach line and the controls. */
 export class PlayScreen {
   readonly element: HTMLElement;
   readonly game: Game;
-  /** The last state Python sent */
+  /** The last state Python sent. */
   state: State;
   private app: App;
   private options: PlayOptions;
@@ -71,9 +71,9 @@ export class PlayScreen {
   >;
   private viewButtons: HTMLButtonElement[] = [];
   private session: Promise<number>;
-  /** Every call to Python, chained so they run in the order they were made */
+  /** Every call to Python, chained so they run in the order they were made. */
   private chain: Promise<void>;
-  /** Peg choices waiting in the chain, kept short so mashing a key doesn't pile up moves */
+  /** Peg choices waiting in the chain, kept short so mashing a key doesn't pile up moves. */
   private waiting = 0;
   private busy = false;
   private watching = false;
@@ -169,7 +169,7 @@ export class PlayScreen {
         type: "button",
         onclick: (event: MouseEvent) => {
           // Pointer clicks are handled on the stage, so only keyboard and assistive clicks
-          // land here
+          // land here.
           if (event.detail === 0) void this.choose(peg);
         },
         onfocus: () => {
@@ -206,7 +206,7 @@ export class PlayScreen {
     requestAnimationFrame(() => this.placeButtons());
   }
 
-  /** Stops the timer and listeners when the screen closes, and lets Python forget the game */
+  /** Stops the timer and listeners when the screen closes, and lets Python forget the game. */
   destroy(): void {
     clearInterval(this.timer);
     this.closed = true;
@@ -219,7 +219,7 @@ export class PlayScreen {
     });
   }
 
-  /** Runs a step after every step before it, and shows what went wrong if Python refuses */
+  /** Runs a step after every step before it, and shows what went wrong if Python refuses. */
   private queue(step: (session: number) => Promise<void>): Promise<void> {
     this.chain = this.chain.then(async () => {
       if (this.closed) return;
@@ -239,7 +239,6 @@ export class PlayScreen {
   }
 
   // --- Layout ---
-
   private topBar(game: Game): HTMLElement {
     const stat = (label: string, value: HTMLElement, name: string) =>
       h("div", { class: `stat stat-${name}` }, h("span", {}, label), value);
@@ -314,7 +313,7 @@ export class PlayScreen {
     );
   }
 
-  /** Lays the peg buttons over the view's columns, for focus rings and screen readers */
+  /** Lays the peg buttons over the view's columns, for focus rings and screen readers. */
   private placeButtons(): void {
     const stage = this.stage.getBoundingClientRect();
     this.view.columns().forEach((column, peg) => {
@@ -331,7 +330,7 @@ export class PlayScreen {
 
   private async applySettings(): Promise<void> {
     this.view.setSpeed(this.app.motion ? (this.watching ? 520 : 380) : 0);
-    // A lesson task has no top bar, so its stats are not on the page
+    // A lesson task has no top bar, so its stats are not on the page.
     const left = this.stats.left.parentElement;
     if (left) left.hidden = !this.app.settings.showLeft;
     const wanted = this.app.settings.view;
@@ -345,7 +344,7 @@ export class PlayScreen {
     if (wanted !== current) await this.switchView(wanted);
   }
 
-  /** Swaps the board view, keeping the game and the lifted disk as they are */
+  /** Swaps the board view, keeping the game and the lifted disk as they are. */
   private async switchView(view: "2d" | "3d"): Promise<void> {
     let next: BoardView;
     if (view === "3d") {
@@ -371,7 +370,6 @@ export class PlayScreen {
   }
 
   // --- Input ---
-
   private async pointerDown(event: PointerEvent): Promise<void> {
     if (event.button !== 0 || this.busy || this.watching) return;
     const peg = this.view.pegAt(event.clientX, event.clientY);
@@ -382,7 +380,7 @@ export class PlayScreen {
       return;
     }
     // Capture the pointer now, while it is still down, so the drag can follow it once Python
-    // has lifted the disk
+    // has lifted the disk.
     this.stage.setPointerCapture(event.pointerId);
     const drag = {
       id: event.pointerId,
@@ -413,7 +411,7 @@ export class PlayScreen {
     const drag = this.drag;
     if (!drag || event.pointerId !== drag.id) return;
     this.cancelDrag();
-    // A press without a drag leaves the disk lifted, ready for a click on another peg
+    // A press without a drag leaves the disk lifted, ready for a click on another peg.
     if (!drag.moved) return;
     const target = this.view.pegAt(event.clientX, event.clientY) ?? drag.peg;
     await this.choose(target);
@@ -473,8 +471,7 @@ export class PlayScreen {
   }
 
   // --- Game ---
-
-  /** Handles a peg chosen by click, tap, drag or key */
+  /** Handles a peg chosen by click, tap, drag or key. */
   private choose(peg: number): Promise<void> {
     if (this.finished || this.watching || this.waiting >= 4)
       return Promise.resolve();
@@ -512,7 +509,7 @@ export class PlayScreen {
     });
   }
 
-  /** Animates a move Python has made, then lets the coach speak */
+  /** Animates a move Python has made, then lets the coach speak. */
   private async played(report: MoveReport, state: State): Promise<void> {
     this.state = state;
     if (report.verdict === "blocked") {
@@ -535,7 +532,7 @@ export class PlayScreen {
     if (state.solved) await this.finish();
   }
 
-  /** Moves a disk on the board to match the state, with the buttons locked meanwhile */
+  /** Moves a disk on the board to match the state, with the buttons locked meanwhile. */
   private async animate(move: { from: number; to: number }): Promise<void> {
     this.busy = true;
     this.refresh();
@@ -591,7 +588,7 @@ export class PlayScreen {
 
   private restart(): Promise<void> {
     if (this.busy) return Promise.resolve();
-    // Stop "Show me" now, so its loop ends and the restart, queued behind it, can run
+    // Stop "Show me" now, so its loop ends and the restart, queued behind it, can run.
     this.watching = false;
     return this.queue(async (session) => {
       const { state } = await this.app.engine.call("restart", session);
@@ -608,7 +605,7 @@ export class PlayScreen {
     });
   }
 
-  /** Plays the rest of the solution with the reason for each move, until done or stopped */
+  /** Plays the rest of the solution with the reason for each move, until done or stopped. */
   private showMe(): Promise<void> {
     if (this.watching) {
       this.watching = false;
@@ -633,7 +630,7 @@ export class PlayScreen {
         this.app.sound.land(report.disk, this.game.disks);
         this.addTrace(report);
         this.refresh();
-        // Pressing Stop ends the loop after the move on screen, so the board and Python agree
+        // Pressing Stop ends the loop after the move on screen, so the board and Python agree.
       }
       this.watching = false;
       void this.applySettings();
@@ -643,7 +640,7 @@ export class PlayScreen {
     });
   }
 
-  /** Records the solve, celebrates, and opens the review (or tells the lesson) */
+  /** Records the solve, celebrates, and opens the review (or tells the lesson). */
   private async finish(): Promise<void> {
     this.finished = true;
     clearInterval(this.timer);
@@ -672,7 +669,7 @@ export class PlayScreen {
     });
     await pause(this.app.motion ? 900 : 200);
     if (this.closed) return;
-    // The review waits outside the chain, so "Again" can queue the restart behind it
+    // The review waits outside the chain, so "Again" can queue the restart behind it.
     void this.offerReview(result);
   }
 
@@ -690,7 +687,6 @@ export class PlayScreen {
   }
 
   // --- Display ---
-
   private startClock(): void {
     if (this.timer) return;
     this.timer = window.setInterval(() => {
@@ -735,7 +731,7 @@ export class PlayScreen {
     this.trace.scrollLeft = this.trace.scrollWidth;
   }
 
-  /** Updates the numbers, the buttons and the peg labels after anything changes */
+  /** Updates the numbers, the buttons and the peg labels after anything changes. */
   private refresh(): void {
     const { state, game } = this;
     this.stats.moves.textContent = String(state.moves);
@@ -745,7 +741,7 @@ export class PlayScreen {
     this.actions.redo.disabled = this.watching || locked || !state.canRedo;
     this.actions.hint.disabled = this.watching || locked || state.solved;
     this.actions.restart.disabled = this.busy;
-    // While watching, the button is Stop, which stays usable through each move
+    // While watching, the button is Stop, which stays usable through each move.
     this.actions.show.disabled =
       (!this.watching && locked) || (state.solved && !this.watching);
     this.actions.show.replaceChildren(

@@ -15,16 +15,16 @@ export type { Lang };
 type Verdict = "best" | "detour" | "undo" | "blocked";
 
 export interface Messages {
-  /** "disk 3": a disk's name inside a sentence */
+  /** "disk 3": a disk's name inside a sentence. */
   disk(number: number): string;
-  /** "Disk 3": a disk's name at the start of a sentence */
+  /** "Disk 3": a disk's name at the start of a sentence. */
   Disk(number: number): string;
   disks(count: number): string;
   pegs(count: number): string;
   moves(count: number): string;
   stars(count: number, of: number): string;
   verdicts: Record<Verdict, string>;
-  /** The word under the goal peg on the 2D board */
+  /** The word under the goal peg on the 2D board. */
   goal: string;
   boot: { starting: string; failed: string; retry: string };
   bar: {
@@ -109,7 +109,7 @@ export interface Messages {
     ): string;
   };
   review: {
-    /** The legend under the trace of moves */
+    /** The legend under the trace of moves. */
     legend: Record<Verdict, string>;
     outOf: string;
     parts: string;
@@ -410,10 +410,10 @@ export const en: Messages = {
   },
 };
 
-/** Keeps a formula left to right inside Hebrew text, such as "2^4 - 1" */
+/** Keeps a formula left to right inside Hebrew text, such as "2^4 - 1". */
 const ltr = (text: string) => `\u2066${text}\u2069`;
 
-/** Hebrew addresses the player in the plural, which is the usual gender neutral form */
+/** Hebrew addresses the player in the plural, which is the usual gender neutral form. */
 export const he: Messages = {
   disk: (number) => `דיסקית ${number}`,
   Disk: (number) => `דיסקית ${number}`,
@@ -489,7 +489,7 @@ export const he: Messages = {
     moves: "מהלכים",
     left: "נותרו",
     time: "זמן",
-    // The usual Hebrew pair for undo and redo, short enough to fit on a phone beside the others
+    // The usual Hebrew pair for undo and redo, short enough to fit on a phone beside the others.
     undo: "בטל",
     redo: "בצע שוב",
     hint: "רמז",

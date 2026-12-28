@@ -32,9 +32,8 @@ from ringwise.puzzles import (
 )
 from ringwise.solver import distance
 
+
 # --- Games ---
-
-
 def test_every_step_of_the_climb_has_its_true_minimum() -> None:
     assert climb_game(0).minimum == 7
     assert climb_game(5).minimum == 255
@@ -84,8 +83,6 @@ def test_ids_lead_back_to_their_games() -> None:
 
 
 # --- Lessons ---
-
-
 def test_lessons_have_unique_ids_a_task_and_valid_answers() -> None:
     assert len({lesson.id for lesson in LESSONS}) == len(LESSONS)
     for lesson in LESSONS:
@@ -118,8 +115,6 @@ def test_lessons_score_one_star_for_finishing_and_one_each_for_answer_and_fewest
 
 
 # --- Saved data ---
-
-
 def entry(game_id: str, stars: int, moves: int) -> dict[str, object]:
     return {
         "id": game_id,

@@ -7,6 +7,7 @@
  */
 
 :root {
+  /* ========== SKY AND BRASS ========== */
   --night: #120f33;
   --dusk: #1a1642;
   --dusk-high: #2a1e5c;
@@ -14,16 +15,19 @@
   --glow: #f2a65a;
   --brass: #d9b25e;
 
+  /* ========== TEXT ========== */
   --text: #f4f0ff;
   --text-soft: #c9c2ea;
   --text-faint: #9a92c4;
 
+  /* ========== ACCENTS ========== */
   --jade: #4fe0b0;
   --jade-deep: #1f9f7a;
   --gold: #ffc547;
   --rose: #ff5d73;
   --slate: #7c76a6;
 
+  /* ========== SURFACES ========== */
   --surface: rgb(30 25 74 / 0.62);
   --surface-solid: #221d55;
   --surface-raised: rgb(255 255 255 / 0.06);
@@ -32,8 +36,9 @@
   --blur: blur(18px) saturate(1.3);
   --shadow: 0 18px 50px rgb(8 5 30 / 0.45);
 
+  /* ========== TYPE ========== */
   /* Hebrew letters come from Rubik, which follows the Latin fonts and loads only where Hebrew
-     shows: round and open like Atkinson, with the weight Bricolage has in titles */
+     shows: round and open like Atkinson, with the weight Bricolage has in titles. */
   --font-display:
     "Bricolage Grotesque Variable", "Rubik Variable", "Avenir Next", system-ui,
     sans-serif;
@@ -41,10 +46,12 @@
     "Atkinson Hyperlegible Next Variable", "Rubik Variable", system-ui,
     -apple-system, "Segoe UI", sans-serif;
 
+  /* ========== SHAPE ========== */
   --radius: 14px;
   --radius-panel: 22px;
   --gutter: clamp(16px, 4vw, 40px);
 
+  /* ========== BACKDROP ========== */
   --sky:
     radial-gradient(
       120% 70% at 50% 108%,

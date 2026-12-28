@@ -3,7 +3,6 @@
  */
 
 /* ========== LAYOUT ========== */
-
 .play {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto auto;
@@ -113,7 +112,6 @@
 }
 
 /* ========== STAGE ========== */
-
 .stage {
   position: relative;
   min-height: 0;
@@ -143,7 +141,7 @@
   cursor: grabbing;
 }
 
-/* Invisible buttons over the pegs: the keyboard and screen readers use them, the mouse doesn't */
+/* Invisible buttons over the pegs: the keyboard and screen readers use them, the mouse doesn't. */
 .peg-buttons {
   position: absolute;
   inset: 0;
@@ -173,7 +171,6 @@
 }
 
 /* ========== COACH ========== */
-
 .coach {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -194,7 +191,7 @@
   color: var(--text);
 }
 
-/* One mark per move, colored by the coach's verdict */
+/* One mark per move, colored by the coach's verdict. */
 .trace {
   display: flex;
   gap: 3px;
@@ -206,7 +203,6 @@
 }
 
 /* ========== ACTIONS ========== */
-
 .actions {
   display: flex;
   flex-wrap: wrap;

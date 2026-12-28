@@ -22,7 +22,7 @@ import {
 } from "./layout";
 import type { BoardView } from "./view";
 
-/** Mixes a hex color with white (amount > 0) or black (amount < 0) */
+/** Mixes a hex color with white (amount > 0) or black (amount < 0). */
 export function shade(hex: string, amount: number): string {
   const value = parseInt(hex.slice(1), 16);
   const channel = (shift: number) => {
@@ -33,7 +33,7 @@ export function shade(hex: string, amount: number): string {
   return `rgb(${channel(16)} ${channel(8)} ${channel(0)})`;
 }
 
-/** The 2D board, drawn in SVG */
+/** The 2D board, drawn in SVG. */
 export class Board2D implements BoardView {
   readonly element: HTMLElement;
   private svg: SVGSVGElement;
@@ -55,7 +55,7 @@ export class Board2D implements BoardView {
     this.element = document.createElement("div");
     this.element.className = "board-view board-view-2d";
     this.element.append(this.svg);
-    // Switch to the compact board when the view gets narrow, and back when it widens
+    // Switch to the compact board when the view gets narrow, and back when it widens.
     this.observer = new ResizeObserver(() => {
       if (
         this.diskNodes.length &&
@@ -73,7 +73,7 @@ export class Board2D implements BoardView {
     this.observer.observe(this.element);
   }
 
-  /** The board width for the view's size: compact under 560 pixels */
+  /** The board width for the view's size: compact under 560 pixels. */
   private boardWidth(): number {
     const width = this.element.clientWidth;
     return width > 0 && width < 560 ? COMPACT_WIDTH : BOARD_WIDTH;
@@ -108,7 +108,7 @@ export class Board2D implements BoardView {
     const disk = topDisk(this.board, peg);
     if (disk < 0) return;
     this.diskNodes[disk]!.classList.add("lifted");
-    // Drawn last, so it passes over every other disk while it moves or is dragged
+    // Drawn last, so it passes over every other disk while it moves or is dragged.
     this.svg.append(this.diskNodes[disk]!);
     this.place(disk, { x: this.shape.pegX[peg]!, y: this.shape.liftY });
   }
@@ -234,8 +234,7 @@ export class Board2D implements BoardView {
   }
 
   // --- Drawing ---
-
-  /** Where the drawing sits on the screen: the SVG keeps its shape and centers in its box */
+  /** Where the drawing sits on the screen: the SVG keeps its shape and centers in its box. */
   private fit(): { left: number; top: number; scale: number } {
     const box = this.svg.getBoundingClientRect();
     const scale =
@@ -248,7 +247,7 @@ export class Board2D implements BoardView {
     };
   }
 
-  /** Converts a point on the screen into board units */
+  /** Converts a point on the screen into board units. */
   private toBoard(clientX: number, clientY: number): { x: number; y: number } {
     const { left, top, scale } = this.fit();
     return { x: (clientX - left) / scale, y: (clientY - top) / scale };
@@ -262,7 +261,7 @@ export class Board2D implements BoardView {
     );
   }
 
-  /** Puts every disk where the board says, with the lifted one hovering */
+  /** Puts every disk where the board says, with the lifted one hovering. */
   private placeAll(): void {
     stacks(this.board, this.shape.pegs).forEach((stack, peg) =>
       stack.forEach((disk, level) =>
@@ -271,7 +270,7 @@ export class Board2D implements BoardView {
     );
   }
 
-  /** Builds the scene for a new size: gradients, floor, pegs and one group per disk */
+  /** Builds the scene for a new size: gradients, floor, pegs and one group per disk. */
   private build(shape: Layout): void {
     this.shape = shape;
     const { width, height, floor, pegHeight, diskHeight, pegX } = shape;
@@ -316,7 +315,7 @@ export class Board2D implements BoardView {
       ry: 70,
       fill: "url(#rw-glow)",
     });
-    // The base is a slab: a lit top face and a darker front face, so it has some depth
+    // The base is a slab: a lit top face and a darker front face, so it has some depth.
     const base = s(
       "g",
       { class: "base" },

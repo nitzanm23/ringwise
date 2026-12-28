@@ -23,7 +23,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "motion": "system",
     "coach": True,
     "showLeft": True,
-    # "auto" follows the browser or the system until the player picks English or Hebrew
+    # "auto" follows the browser or the system until the player picks English or Hebrew.
     "language": "auto",
 }
 

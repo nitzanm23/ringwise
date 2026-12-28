@@ -39,26 +39,26 @@ import { createStore, type Store } from "./store";
 import { credit } from "./ui/credit";
 import { showDialog } from "./ui/dialog";
 
-/** A screen fills the root, and returns what to undo when it closes */
+/** A screen fills the root, and returns what to undo when it closes. */
 export type Screen = (
   app: App,
   root: HTMLElement,
   path: string[],
 ) => (() => void) | void;
 
-/** Today's date where the player is, as the engine's daily puzzles name it */
+/** Today's date where the player is, as the engine's daily puzzles name it. */
 export function dayKey(date: Date): string {
   const pad = (value: number) => String(value).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
-/** What App needs from outside, so the tests can give it an engine and a store of their own */
+/** What App needs from outside, so the tests can give it an engine and a store of their own. */
 export interface AppParts {
   engine?: Engine | Promise<Engine>;
   store?: Store;
 }
 
-/** Settings until the engine has checked the saved ones: the same as Python's defaults */
+/** Settings until the engine has checked the saved ones: the same as Python's defaults. */
 const STARTING_SETTINGS: Settings = {
   view: "2d",
   sound: true,
@@ -69,17 +69,17 @@ const STARTING_SETTINGS: Settings = {
   language: "auto",
 };
 
-/** The website's localStorage, which the product page shares. The desktop app has none to share */
+/** The website's localStorage, which the product page shares. The desktop app has none to share. */
 const pageStorage = () => (__DESKTOP__ ? null : browserStorage());
 
-/** The game app: starts the engine, routes between screens, and keeps settings and progress */
+/** The game app: starts the engine, routes between screens, and keeps settings and progress. */
 export class App {
   progress: Progress = { best: {}, lessons: {}, history: [] };
   settings: Settings = { ...STARTING_SETTINGS };
-  /** The climb, the puzzles, today's daily puzzle and the size limits */
+  /** The climb, the puzzles, today's daily puzzle and the size limits. */
   catalog!: Catalog;
   lessons: Lesson[] = [];
-  /** How many steps of the climb are open */
+  /** How many steps of the climb are open. */
   climbOpen = 1;
   engine!: Engine;
   readonly sound = new Sound();
@@ -90,7 +90,7 @@ export class App {
   private cleanup: (() => void) | void = undefined;
   private listeners = new Set<() => void>();
   private day = "";
-  /** The language the screens and the engine use */
+  /** The language the screens and the engine use. */
   lang: Lang = "en";
 
   constructor(
@@ -104,16 +104,16 @@ export class App {
     this.store = parts.store ?? createStore();
   }
 
-  /** Starts Python, loads the saves and the content, and opens the screen in the URL */
+  /** Starts Python, loads the saves and the content, and opens the screen in the URL. */
   async start(): Promise<void> {
     // A first guess, so the wait screen is already in the right language. The saved settings
-    // can still change it once the engine has read them
+    // can still change it once the engine has read them.
     applyLanguage(
       document,
       gameLanguage(location.search, "auto", pageStorage(), navigator.languages),
     );
     // On a first visit Python takes a few seconds to start. Meanwhile the board plays the
-    // coach's recorded tour, which needs no engine, so the wait already shows the game
+    // coach's recorded tour, which needs no engine, so the wait already shows the game.
     let tour: ReturnType<typeof attract> | null = null;
     const showBoot = setTimeout(() => {
       tour = attract(this.motion);
@@ -190,21 +190,21 @@ export class App {
     await this.route();
   }
 
-  /** Opens a screen by its hash path, such as "play/climb-2" */
+  /** Opens a screen by its hash path, such as "play/climb-2". */
   go(path: string): void {
     const hash = `#/${path}`;
     if (location.hash === hash) this.route();
     else location.hash = hash;
   }
 
-  /** Records a finished game through the engine, which keeps the better result, and saves */
+  /** Records a finished game through the engine, which keeps the better result, and saves. */
   async recordGame(entry: HistoryEntry): Promise<void> {
     await this.saveProgress(
       await this.engine.call("record_game", this.progress, entry),
     );
   }
 
-  /** Records a finished lesson's stars, keeping the best, and saves */
+  /** Records a finished lesson's stars, keeping the best, and saves. */
   async recordLesson(lesson: string, stars: number): Promise<void> {
     await this.saveProgress(
       await this.engine.call("record_lesson", this.progress, lesson, stars),
@@ -219,7 +219,7 @@ export class App {
 
   /**
    * Opens the game in another language: the engine and the screens switch, the lists are loaded
-   * again in it, and the open screen is built again. A game in progress starts over
+   * again in it, and the open screen is built again. A game in progress starts over.
    */
   async switchLanguage(lang: Lang): Promise<void> {
     if (lang === this.lang) return;
@@ -236,34 +236,33 @@ export class App {
     await this.route();
   }
 
-  /** Changes settings, saves them and tells the open screen */
+  /** Changes settings, saves them and tells the open screen. */
   updateSettings(change: Partial<Settings>): void {
     this.applySettings({ ...this.settings, ...change });
     void this.store.save("settings", this.settings);
   }
 
-  /** Runs a function whenever settings change, until the returned function is called */
+  /** Runs a function whenever settings change, until the returned function is called. */
   onSettings(listener: () => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
   }
 
-  /** True when moves should animate: the setting, or the system's reduced motion */
+  /** True when moves should animate: the setting, or the system's reduced motion. */
   get motion(): boolean {
     if (this.settings.motion === "full") return true;
     if (this.settings.motion === "reduced") return false;
     return !matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 
-  /** The link back to the product page in the game's language, which only the website has */
+  /** The link back to the product page in the game's language, which only the website has. */
   get homePage(): string | null {
     if (__DESKTOP__) return null;
     return new URL(this.lang === "he" ? "../he/" : "../", location.href).href;
   }
 
   // --- Shared dialogs ---
-
-  /** The settings dialog: view, coach, sound, motion and language */
+  /** The settings dialog: view, coach, sound, motion and language. */
   async openSettings(): Promise<void> {
     const current = this.settings;
     const words = t().settings;
@@ -356,7 +355,7 @@ export class App {
           ["reduced", words.reduced],
         ]),
       ),
-      // Each language is named in itself, so it can be found by someone who can't read the other
+      // Each language is named in itself, so it can be found by someone who can't read the other.
       row(
         words.language,
         segmented("language", this.lang, [
@@ -366,7 +365,7 @@ export class App {
         words.languageNote,
       ),
     );
-    // Changes apply as they are made, so the board behind the dialog shows them at once
+    // Changes apply as they are made, so the board behind the dialog shows them at once.
     body.addEventListener("input", () => {
       const read = (name: string) =>
         body.querySelector<HTMLInputElement>(`[name="${name}"]`)!;
@@ -386,14 +385,14 @@ export class App {
       body,
       actions: [{ value: "done", label: words.done, tone: "primary" }],
     });
-    // The language changes once the dialog is closed, since the screens are built again
+    // The language changes once the dialog is closed, since the screens are built again.
     const picked = body.querySelector<HTMLInputElement>(
       '[name="language"]:checked',
     )?.value;
     if (picked === "en" || picked === "he") await this.switchLanguage(picked);
   }
 
-  /** About: versions, the source code, and the credit lines */
+  /** About: versions, the source code, and the credit lines. */
   async openAbout(): Promise<void> {
     const versions = {
       RingWise: __APP_VERSION__,
@@ -438,7 +437,7 @@ export class App {
     });
   }
 
-  /** Asks for a free game's size, then opens it */
+  /** Asks for a free game's size, then opens it. */
   async openFreePlay(): Promise<void> {
     const disks = h("input", {
       type: "range",
@@ -506,10 +505,9 @@ export class App {
   }
 
   // --- Internals ---
-
   /**
    * Settles the language from the saved settings and tells the engine. A ?lang= link counts as
-   * a pick: it is saved like one, and taken out of the address
+   * a pick: it is saved like one, and taken out of the address.
    */
   private async pickLanguage(settings: Settings): Promise<void> {
     const lang = gameLanguage(
@@ -541,7 +539,7 @@ export class App {
     for (const listener of this.listeners) listener();
   }
 
-  /** Loads the catalog again when the date has changed, for a new daily puzzle */
+  /** Loads the catalog again when the date has changed, for a new daily puzzle. */
   private async refreshDay(): Promise<void> {
     const today = dayKey(new Date());
     if (today === this.day) return;
@@ -557,7 +555,7 @@ export class App {
     this.listeners.clear();
     this.root.replaceChildren();
     this.cleanup = screen(this, this.root, path.slice(1));
-    // Moving focus to the new screen's heading tells screen readers the page changed
+    // Moving focus to the new screen's heading tells screen readers the page changed.
     this.root
       .querySelector<HTMLElement>("h1, h2")
       ?.focus({ preventScroll: true });
@@ -565,6 +563,6 @@ export class App {
   }
 }
 
-/** The URL of a brand file, which works on the website and in the desktop build */
+/** The URL of a brand file, which works on the website and in the desktop build. */
 export const brandUrl = (file: string): string =>
   `${import.meta.env.BASE_URL}brand/${file}`;

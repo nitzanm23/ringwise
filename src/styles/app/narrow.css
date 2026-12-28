@@ -3,7 +3,6 @@
  */
 
 /* ========== TABLETS ========== */
-
 @media (max-width: 1080px) {
   .modes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -32,9 +31,8 @@
 }
 
 /* ========== PHONES ========== */
-
 @media (max-width: 640px) {
-  /* Under 560 pixels the board is drawn compact (620 units wide), so it is taller for its width */
+  /* Under 560 pixels the board is drawn compact (620 units wide), so it is taller for its width. */
   .attract .board-view,
   .board-view.still,
   .lesson-watch .board-view {

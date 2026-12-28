@@ -16,7 +16,7 @@ Board = tuple[int, ...]
 MIN_PEGS = 3
 MAX_PEGS = 4
 MAX_DISKS = 10
-# Four pegs have 4^n positions, so they stop at 8 disks (65,536 positions)
+# Four pegs have 4^n positions, so they stop at 8 disks (65,536 positions).
 MAX_DISKS_FOUR_PEGS = 8
 
 

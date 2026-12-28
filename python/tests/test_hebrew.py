@@ -32,7 +32,7 @@ def test_every_template_has_a_hebrew_partner_with_the_same_values() -> None:
     assert TEXT["en"].keys() == TEXT["he"].keys()
     assert NOUNS["en"].keys() == NOUNS["he"].keys()
     for key, english in TEXT["en"].items():
-        # English starts some sentences with "Disk", Hebrew has no capitals to start with
+        # English starts some sentences with "Disk", Hebrew has no capitals to start with.
         assert fields(TEXT["he"][key]) <= fields(english) | {"disk"}, key
         assert HEBREW_LETTER.search(TEXT["he"][key]), key
 

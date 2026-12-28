@@ -20,9 +20,8 @@ from ringwise.coach import goal_chain
 from ringwise.recursive import frame_stewart, recursive_plan, smallest_disk_cycle
 from ringwise.solver import UNSEEN, best_moves, distance, distance_table, minimum_moves, solve
 
+
 # --- The board ---
-
-
 def test_only_the_smallest_disk_on_a_peg_can_lift() -> None:
     board: Board = (1, 0, 1, 0)
     assert top_disk(board, 0) == 1
@@ -50,8 +49,6 @@ def test_every_board_packs_and_unpacks() -> None:
 
 
 # --- Distances ---
-
-
 @pytest.mark.parametrize("disks", range(1, 11))
 def test_a_full_stack_on_three_pegs_takes_two_to_the_n_minus_one(disks: int) -> None:
     assert distance(stacked(disks, 0), 3, 2) == 2**disks - 1
@@ -65,7 +62,7 @@ def test_four_pegs_match_the_frame_stewart_counts() -> None:
 def test_the_search_reaches_every_position() -> None:
     distances = distance_table(6, 3, 2)
     assert UNSEEN not in distances
-    # The farthest positions from a full stack on three pegs are exactly 2^n - 1 away
+    # The farthest positions from a full stack on three pegs are exactly 2^n - 1 away.
     assert max(distances) == 63
 
 
@@ -93,8 +90,6 @@ def test_the_best_moves_are_exactly_the_ones_that_lower_the_distance() -> None:
 
 
 # --- The recursive plan ---
-
-
 @pytest.mark.parametrize("disks", range(1, 9))
 def test_the_recursive_plan_is_legal_and_as_short_as_the_search(disks: int) -> None:
     plan = list(recursive_plan(disks, 0, 2, 1))

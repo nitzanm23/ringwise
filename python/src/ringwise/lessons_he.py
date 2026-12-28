@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
-# Keeps a formula left to right inside Hebrew text
+# Keeps a formula left to right inside Hebrew text.
 LTR, END = "\u2066", "\u2069"
 
 HEBREW: dict[str, dict[str, Any]] = {

@@ -13,7 +13,7 @@ import { attract } from "../board/attract";
 import { h, icon, stars, type IconName } from "../dom";
 import { credit } from "../ui/credit";
 
-/** One way to play, as a card */
+/** One way to play, as a card. */
 function card(
   iconName: IconName,
   title: string,
@@ -37,7 +37,7 @@ function card(
       );
 }
 
-/** Home: the self-solving board, and the ways to play with progress on each */
+/** Home: the self-solving board, and the ways to play with progress on each. */
 export const homeScreen: Screen = (app, root) => {
   const { progress, catalog, lessons } = app;
   const open = app.climbOpen;

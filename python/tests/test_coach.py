@@ -15,8 +15,6 @@ def new_session(disks: int = 3) -> Session:
 
 
 # --- Judging a move ---
-
-
 def test_a_shortest_route_move_is_best_with_the_moves_left() -> None:
     report = judge(stacked(3), Move(0, 2), 3, 2)
     assert (report.verdict, report.extra, report.left, report.disk) == ("best", 0, 6, 0)
@@ -44,8 +42,6 @@ def test_the_move_that_brings_the_largest_disk_home_is_marked() -> None:
 
 
 # --- Hints ---
-
-
 def test_a_hint_explains_the_goal_behind_the_next_move() -> None:
     found = hint(stacked(4), 3, 2)
     assert found is not None
@@ -69,8 +65,6 @@ def test_four_pegs_get_a_best_move_and_a_solved_board_gets_none() -> None:
 
 
 # --- The session ---
-
-
 def test_a_game_is_played_to_the_end_by_lifting_and_dropping() -> None:
     session = new_session()
     assert session.select(2).kind == "empty"
@@ -131,8 +125,6 @@ def test_show_me_plays_the_coachs_move_and_marks_the_game_watched() -> None:
 
 
 # --- The review ---
-
-
 def play(moves: list[Move], hints: int = 0) -> Review:
     session = new_session()
     for _ in range(hints):

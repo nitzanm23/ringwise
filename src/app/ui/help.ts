@@ -7,7 +7,7 @@ import { shortcuts } from "../keys";
 import { h } from "../dom";
 import { showDialog } from "./dialog";
 
-/** Opens the shortcuts dialog */
+/** Opens the shortcuts dialog. */
 export async function showHelp(host: HTMLElement): Promise<void> {
   const body = h(
     "div",

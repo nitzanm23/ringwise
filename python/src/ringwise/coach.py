@@ -28,9 +28,9 @@ class Report:
     move: Move
     disk: int
     verdict: Verdict
-    # Moves this move added to the shortest solution: 0 for a best move
+    # Moves this move added to the shortest solution: 0 for a best move.
     extra: int
-    # Moves left to the goal after the move
+    # Moves left to the goal after the move.
     left: int
     message: str
 
@@ -72,7 +72,7 @@ def goal_chain(board: Board, goal: int) -> list[Goal]:
         if peg == target:
             continue
         chain.append(Goal(disk, target))
-        # Before this disk can move, every smaller disk has to wait on the third peg
+        # Before this disk can move, every smaller disk has to wait on the third peg.
         target = 3 - peg - target
     return chain
 
@@ -113,7 +113,7 @@ def hint(board: Board, pegs: int, goal: int, lang: Language = "en") -> Hint | No
                 next_peg=peg_name(step.peg),
             )
         return Hint(move, step.disk, left, plan, reason)
-    # Four pegs: of the best moves, prefer the one that moves the smallest disk, as people do
+    # Four pegs: of the best moves, prefer the one that moves the smallest disk, as people do.
     move = min(best_moves(board, pegs, goal), key=lambda m: top_disk(board, m.source))
     disk = top_disk(board, move.source)
     return Hint(

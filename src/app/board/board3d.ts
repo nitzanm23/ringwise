@@ -54,17 +54,17 @@ import {
 } from "./layout";
 import type { BoardView } from "./view";
 
-/** Board units (the 2D view's numbers) per scene unit */
+/** Board units (the 2D view's numbers) per scene unit. */
 const UNIT = 100;
 const PEG_RADIUS = 0.075;
 
-/** A disk's cross-section, a rounded rectangle, spun around the peg to make a ring */
+/** A disk's cross-section, a rounded rectangle, spun around the peg to make a ring. */
 function ringGeometry(outer: number, height: number): LatheGeometry {
   const inner = PEG_RADIUS + 0.05;
   const round = Math.min(height * 0.48, (outer - inner) * 0.45);
   const points: Vector2[] = [];
   // Once around the cross-section: out along the bottom, up the outside, back along the top
-  // and down the inside, so every face points out of the ring
+  // and down the inside, so every face points out of the ring.
   const corners: [number, number, number][] = [
     [outer - round, round, -Math.PI / 2],
     [outer - round, height - round, 0],
@@ -82,7 +82,7 @@ function ringGeometry(outer: number, height: number): LatheGeometry {
   return new LatheGeometry(points, 72);
 }
 
-/** A small text sprite, for the peg letters and the numbers on the disks */
+/** A small text sprite, for the peg letters and the numbers on the disks. */
 function label(text: string, color: string, size: number): Sprite {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 128;
@@ -102,7 +102,7 @@ function label(text: string, color: string, size: number): Sprite {
   return sprite;
 }
 
-/** The 3D board, drawn with Three.js and rendered only when something moves */
+/** The 3D board, drawn with Three.js and rendered only when something moves. */
 export class Board3D implements BoardView {
   readonly element: HTMLElement;
   private renderer: WebGLRenderer;
@@ -127,7 +127,7 @@ export class Board3D implements BoardView {
   constructor() {
     this.element = document.createElement("div");
     this.element.className = "board-view board-view-3d";
-    // Throws where WebGL is missing, and the play screen falls back to 2D with a note
+    // Throws where WebGL is missing, and the play screen falls back to 2D with a note.
     this.renderer = new WebGLRenderer({
       antialias: true,
       alpha: true,
@@ -181,7 +181,7 @@ export class Board3D implements BoardView {
       maxAzimuthAngle: 0.6,
     });
     this.controls.addEventListener("change", () => this.render());
-    // A press on a peg is a move, not a turn of the camera
+    // A press on a peg is a move, not a turn of the camera.
     this.renderer.domElement.addEventListener(
       "pointerdown",
       (event) => {
@@ -326,7 +326,7 @@ export class Board3D implements BoardView {
 
   columns(): DOMRect[] {
     const box = this.renderer.domElement.getBoundingClientRect();
-    // The camera may have moved since the last frame, so the matrices are brought up to date
+    // The camera may have moved since the last frame, so the matrices are brought up to date.
     this.camera.updateMatrixWorld();
     this.world.updateMatrixWorld();
     return this.columnsHit.map((column) => {
@@ -365,8 +365,7 @@ export class Board3D implements BoardView {
   }
 
   // --- Scene ---
-
-  /** Converts board units (y down from the top) into the scene (y up from the base) */
+  /** Converts board units (y down from the top) into the scene (y up from the base). */
   private toScene(point: { x: number; y: number }): Vector3 {
     return new Vector3(
       (point.x - this.shape.width / 2) / UNIT,
@@ -375,7 +374,7 @@ export class Board3D implements BoardView {
     );
   }
 
-  /** The disk's current spot in board units */
+  /** The disk's current spot in board units. */
   private boardPoint(disk: number): { x: number; y: number } {
     const at = this.disks[disk]!.position;
     const height = (this.shape.diskHeight / UNIT) * 0.9;
@@ -412,7 +411,7 @@ export class Board3D implements BoardView {
     );
   }
 
-  /** Builds the scene for a new size: base, pegs, labels, goal ring and disks */
+  /** Builds the scene for a new size: base, pegs, labels, goal ring and disks. */
   private build(shape: Layout): void {
     this.shape = shape;
     this.world.clear();
@@ -463,7 +462,7 @@ export class Board3D implements BoardView {
       rod.add(cap);
       this.pegRods.push(rod);
       const letter = label(pegName(peg), "#ece8ff", 0.3);
-      // On the base's front face, below the disks
+      // On the base's front face, below the disks.
       letter.position.set(sceneX, -0.17, 1.8);
       this.world.add(rod, letter);
       if (peg === this.goal) {
@@ -479,7 +478,7 @@ export class Board3D implements BoardView {
         ring.position.set(sceneX, 0.012, 0);
         this.world.add(ring);
       }
-      // An invisible column per peg, which the pointer hits
+      // An invisible column per peg, which the pointer hits.
       const column = new Mesh(
         new CylinderGeometry(
           width / shape.pegs / 2.1,
@@ -526,25 +525,25 @@ export class Board3D implements BoardView {
     this.frameCamera();
   }
 
-  /** Points the camera at the board from the front, far enough for the whole width to fit */
+  /** Points the camera at the board from the front, far enough for the whole width to fit. */
   private frameCamera(): void {
     const width = this.shape.width / UNIT;
     const height = this.shape.pegHeight / UNIT;
     const aspect = this.camera.aspect || 1.6;
     const halfFov = (this.camera.fov * Math.PI) / 360;
     const fitWidth = (width * 0.6) / (Math.tan(halfFov) * aspect);
-    // Half the pegs' height and the hover space above them, plus the base below
+    // Half the pegs' height and the hover space above them, plus the base below.
     const fitHeight = (height * 0.66 + 1.05) / Math.tan(halfFov);
     const distance = Math.max(fitWidth, fitHeight);
     const target = new Vector3(0, height * 0.36, 0);
-    // A low camera keeps the pegs upright: looking down steeply makes the outer ones lean
+    // A low camera keeps the pegs upright: looking down steeply makes the outer ones lean.
     this.camera.position.set(0, target.y + distance * 0.13, distance);
     this.controls.target.copy(target);
     this.controls.update();
     this.render();
   }
 
-  /** The board width for the view's size: compact under 560 pixels, as in the 2D view */
+  /** The board width for the view's size: compact under 560 pixels, as in the 2D view. */
   private boardWidth(): number {
     const width = this.element.clientWidth;
     return width > 0 && width < 560 ? COMPACT_WIDTH : BOARD_WIDTH;
@@ -572,7 +571,7 @@ export class Board3D implements BoardView {
   private render(): void {
     cancelAnimationFrame(this.frame);
     this.frame = requestAnimationFrame(() => {
-      // Damping keeps the camera gliding for a moment after a drag
+      // Damping keeps the camera gliding for a moment after a drag.
       if (this.controls.update()) this.render();
       this.renderer.render(this.scene, this.camera);
     });

@@ -6,16 +6,16 @@
  * field. Calls maps each call's name to its arguments and its answer.
  */
 
-/** The peg of each disk, smallest disk first */
+/** The peg of each disk, smallest disk first. */
 export type Board = number[];
 
-/** A move from one peg to another */
+/** A move from one peg to another. */
 export interface Move {
   from: number;
   to: number;
 }
 
-/** A game to play: its size, start, goal peg and fewest moves */
+/** A game to play: its size, start, goal peg and fewest moves. */
 export interface Game {
   id: string;
   title: string;
@@ -26,21 +26,21 @@ export interface Game {
   minimum: number;
 }
 
-/** How a move compares with the shortest route */
+/** How a move compares with the shortest route. */
 export type Verdict = "best" | "detour" | "undo" | "blocked";
 
-/** The coach's verdict on one move */
+/** The coach's verdict on one move. */
 export interface MoveReport extends Move {
   disk: number;
   verdict: Verdict;
-  /** Moves the move added to the shortest route, or 0 */
+  /** Moves the move added to the shortest route, or 0. */
   extra: number;
-  /** Fewest moves left after it */
+  /** Fewest moves left after it. */
   left: number;
   message: string;
 }
 
-/** The next move and the reason for it */
+/** The next move and the reason for it. */
 export interface Hint extends Move {
   disk: number;
   left: number;
@@ -48,10 +48,10 @@ export interface Hint extends Move {
   reason: string;
 }
 
-/** Everything the play screen shows about a game in progress */
+/** Everything the play screen shows about a game in progress. */
 export interface State {
   board: Board;
-  /** Each peg's disks from the bottom up */
+  /** Each peg's disks from the bottom up. */
   stacks: number[][];
   held: number | null;
   moves: number;
@@ -61,11 +61,11 @@ export interface State {
   canRedo: boolean;
   hints: number;
   undos: number;
-  /** "Show me" played some of it, so a solve doesn't count */
+  /** "Show me" played some of it, so a solve doesn't count. */
   watched: boolean;
 }
 
-/** What a click on a peg did: lift, drop (with the coach's report), put back, or nothing */
+/** What a click on a peg did: lift, drop (with the coach's report), put back, or nothing. */
 export type Selection =
   | { kind: "lift"; peg: number; disk: number; report: null }
   | { kind: "drop"; peg: number; disk: number; report: MoveReport }
@@ -76,7 +76,7 @@ export type Selection =
       report: null;
     };
 
-/** One part of the score, with the rule behind it */
+/** One part of the score, with the rule behind it. */
 export interface ScorePart {
   label: string;
   points: number;
@@ -84,7 +84,7 @@ export interface ScorePart {
   rule: string;
 }
 
-/** The review of a game: the score, stars, parts and notes */
+/** The review of a game: the score, stars, parts and notes. */
 export interface Review {
   score: number;
   stars: number;
@@ -93,11 +93,11 @@ export interface Review {
   parts: ScorePart[];
   headline: string;
   notes: string[];
-  /** Every move of the game, blocked tries included, for the move list */
+  /** Every move of the game, blocked tries included, for the move list. */
   reports: MoveReport[];
 }
 
-/** Everything there is to play, from the engine */
+/** Everything there is to play, from the engine. */
 export interface Catalog {
   climb: Game[];
   puzzles: Game[];
@@ -105,7 +105,7 @@ export interface Catalog {
   limits: { disks: number; disksWithFourPegs: number };
 }
 
-/** A lesson step to read, with a board to look at */
+/** A lesson step to read, with a board to look at. */
 export interface ReadStep {
   kind: "read";
   title: string;
@@ -113,14 +113,14 @@ export interface ReadStep {
   board?: { disks: number; pegs: number; start: Board; goal: number };
 }
 
-/** One open call of the recursion, such as "carry 3 disks from A to C" */
+/** One open call of the recursion, such as "carry 3 disks from A to C". */
 export interface Call {
   count: number;
   from: number;
   to: number;
 }
 
-/** A lesson step that replays the recursion, with the calls open at each move */
+/** A lesson step that replays the recursion, with the calls open at each move. */
 export interface WatchStep {
   kind: "watch";
   title: string;
@@ -129,17 +129,17 @@ export interface WatchStep {
   plan: (Move & { disk: number; calls: Call[] })[];
 }
 
-/** A lesson step with a board to solve */
+/** A lesson step with a board to solve. */
 export interface TaskStep {
   kind: "task";
   title: string;
   prompt: string;
   game: Game;
-  /** The task asks for the fewest moves */
+  /** The task asks for the fewest moves. */
   fewest: boolean;
 }
 
-/** A lesson step with one question */
+/** A lesson step with one question. */
 export interface QuizStep {
   kind: "quiz";
   question: string;
@@ -148,10 +148,10 @@ export interface QuizStep {
   explanation: string;
 }
 
-/** Any lesson step */
+/** Any lesson step. */
 export type Step = ReadStep | WatchStep | TaskStep | QuizStep;
 
-/** One lesson of the Academy */
+/** One lesson of the Academy. */
 export interface Lesson {
   id: string;
   title: string;
@@ -159,14 +159,14 @@ export interface Lesson {
   steps: Step[];
 }
 
-/** The best result on one game */
+/** The best result on one game. */
 export interface Best {
   stars: number;
   moves: number;
   score: number;
 }
 
-/** One finished game in the history */
+/** One finished game in the history. */
 export interface HistoryEntry extends Best {
   id: string;
   title: string;
@@ -174,14 +174,14 @@ export interface HistoryEntry extends Best {
   minimum: number;
 }
 
-/** Saved progress, as the engine checked it */
+/** Saved progress, as the engine checked it. */
 export interface Progress {
   best: Record<string, Best>;
   lessons: Record<string, number>;
   history: HistoryEntry[];
 }
 
-/** Saved settings, as the engine checked them */
+/** Saved settings, as the engine checked them. */
 export interface Settings {
   view: "2d" | "3d";
   sound: boolean;
@@ -189,21 +189,21 @@ export interface Settings {
   motion: "system" | "full" | "reduced";
   coach: boolean;
   showLeft: boolean;
-  /** "auto" follows the browser or the system until the player picks a language */
+  /** "auto" follows the browser or the system until the player picks a language. */
   language: "auto" | "en" | "he";
 }
 
-/** Version numbers by name, for About */
+/** Version numbers by name, for About. */
 export type Versions = Record<string, string>;
 
-/** A started game: its session id, the game, and the first state */
+/** A started game: its session id, the game, and the first state. */
 export interface Started {
   session: number;
   game: Game;
   state: State;
 }
 
-/** Each call by name: its arguments, then its answer */
+/** Each call by name: its arguments, then its answer. */
 export interface Calls {
   versions: [[], Versions];
   catalog: [[day: string], Catalog];
@@ -233,13 +233,13 @@ export interface Calls {
   lesson_stars: [[firstAnswerRight: boolean, taskInFewest: boolean], number];
 }
 
-/** The name of any engine call */
+/** The name of any engine call. */
 export type CallName = keyof Calls;
 
-/** The Python engine, wherever it runs */
+/** The Python engine, wherever it runs. */
 export interface Engine {
   readonly kind: "browser" | "desktop" | "test";
-  /** Settles once Python is running, with its versions */
+  /** Settles once Python is running, with its versions. */
   readonly ready: Promise<Versions>;
   call<K extends CallName>(name: K, ...args: Calls[K][0]): Promise<Calls[K][1]>;
 }
