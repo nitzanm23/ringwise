@@ -2,7 +2,7 @@
 
 One search starts at the goal (every disk on the goal peg) and walks the moves backwards, which
 works because every move can be undone. It records how many moves each of the pegs^disks
-positions needs. With that table, the coach, the hints, the solver and the puzzle generator all
+positions needs. With that table, the coach, the hints, the solver, and the puzzle generator all
 ask the same question: how far is this board from the goal?
 
 The largest table is 4 pegs and 8 disks, 65,536 positions. Tables are kept, one per size and

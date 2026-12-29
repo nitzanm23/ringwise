@@ -1,7 +1,7 @@
 /**
  * RingWise: the play screen, for every game and for the Academy's tasks.
  *
- * It joins a game session in the Python engine (the rules, the coach and the record) to a board
+ * It joins a game session in the Python engine (the rules, the coach, and the record) to a board
  * view (2D or 3D) and to the input: click or tap a peg and then another, drag a disk, or use the
  * keys. Each choice goes to Python, and the screen draws the state Python sends back. Choices
  * run one at a time, in order, so a quick second click waits for the first move to land. After
@@ -51,7 +51,7 @@ const opening = (game: Game): State => ({
   watched: false,
 });
 
-/** The play screen: one game, its board, the coach line and the controls. */
+/** The play screen: one game, its board, the coach line, and the controls. */
 export class PlayScreen {
   readonly element: HTMLElement;
   readonly game: Game;
@@ -471,7 +471,7 @@ export class PlayScreen {
   }
 
   // --- Game ---
-  /** Handles a peg chosen by click, tap, drag or key. */
+  /** Handles a peg chosen by click, tap, drag, or key. */
   private choose(peg: number): Promise<void> {
     if (this.finished || this.watching || this.waiting >= 4)
       return Promise.resolve();
@@ -731,7 +731,7 @@ export class PlayScreen {
     this.trace.scrollLeft = this.trace.scrollWidth;
   }
 
-  /** Updates the numbers, the buttons and the peg labels after anything changes. */
+  /** Updates the numbers, the buttons, and the peg labels after anything changes. */
   private refresh(): void {
     const { state, game } = this;
     this.stats.moves.textContent = String(state.moves);

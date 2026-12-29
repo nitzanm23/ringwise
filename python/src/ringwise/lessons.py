@@ -1,7 +1,7 @@
 """The Academy's lessons, as data.
 
 Six short lessons go from the one rule to the recursive plan and the four-peg puzzle. Each has
-a few steps: something to read, a recursion to watch, a board to solve and a question to answer.
+a few steps: something to read, a recursion to watch, a board to solve, and a question to answer.
 A lesson's stars come from the first answer to its question and from solving its task in the
 fewest moves, the same skills the coach watches in a normal game.
 
@@ -28,7 +28,7 @@ class Step:
     kind: Literal["read", "watch", "task", "quiz"]
     title: str = ""
     paragraphs: tuple[str, ...] = ()
-    # A board to look at while reading: disks, pegs, the board and the goal peg.
+    # A board to look at while reading: disks, pegs, the board, and the goal peg.
     board: tuple[int, int, Board, int] | None = None
     # How many disks the recursion replays.
     disks: int = 0

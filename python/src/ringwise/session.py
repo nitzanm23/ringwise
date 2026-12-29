@@ -22,7 +22,7 @@ from .words import Language
 
 @dataclass(frozen=True)
 class Selection:
-    """What a click on a peg did: lift, drop (with the report), cancel, empty or done."""
+    """What a click on a peg did: lift, drop (with the report), cancel, empty, or done."""
 
     kind: Literal["lift", "drop", "cancel", "empty", "done"]
     peg: int

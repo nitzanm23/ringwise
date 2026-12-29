@@ -15,7 +15,7 @@ export interface Move {
   to: number;
 }
 
-/** A game to play: its size, start, goal peg and fewest moves. */
+/** A game to play: its size, start, goal peg, and fewest moves. */
 export interface Game {
   id: string;
   title: string;
@@ -84,7 +84,7 @@ export interface ScorePart {
   rule: string;
 }
 
-/** The review of a game: the score, stars, parts and notes. */
+/** The review of a game: the score, stars, parts, and notes. */
 export interface Review {
   score: number;
   stars: number;

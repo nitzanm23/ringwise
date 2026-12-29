@@ -1,7 +1,7 @@
 """The Academy's lessons in Hebrew.
 
 The same six lessons as lessons.py, step for step: only the words are here, and lessons() puts
-them over the English steps, so the boards, tasks and answers stay in one place. Each step lists
+them over the English steps, so the boards, tasks, and answers stay in one place. Each step lists
 only the fields it shows. A test checks that every lesson and step has its Hebrew, with as many
 paragraphs and options as the English.
 """

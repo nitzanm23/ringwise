@@ -1,6 +1,6 @@
 """Everything the engine writes for a player, in English and Hebrew.
 
-The coach's reasons, the review, the names of games and the tour are put together from these
+The coach's reasons, the review, the names of games, and the tour are put together from these
 templates, so the rules stay in one place and each language only says them its own way. A
 template names its values in braces. Both languages get the same values, and a test checks
 that every template in one language has a partner in the other that uses only those values.

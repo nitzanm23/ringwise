@@ -220,7 +220,7 @@ class Engine:
 
     # --- Playing ---
     def start(self, game_id: str) -> dict[str, Any] | None:
-        """Opens a session for a game and returns its id, the game and the first state."""
+        """Opens a session for a game and returns its id, the game, and the first state."""
         found = game_for(game_id) or self._lesson_games.get(game_id)
         if found is None:
             return None

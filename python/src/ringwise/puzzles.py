@@ -134,7 +134,7 @@ def scramble(
     """A scrambled board and a goal whose fewest moves fall between the bounds.
 
     Every assignment of disks to pegs is a legal position, since each peg's order follows from
-    the sizes. Returns the board, the goal and the fewest moves.
+    the sizes. Returns the board, the goal, and the fewest moves.
     """
     attempt = 0
     while True:

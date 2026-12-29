@@ -1,4 +1,4 @@
-"""RingWise: games, puzzles, lessons and saved data tests."""
+"""RingWise: games, puzzles, lessons, and saved data tests."""
 
 from __future__ import annotations
 

@@ -1,18 +1,18 @@
 /**
- * RingWise: the app around the screens, with progress, settings, sound and routing.
+ * RingWise: the app around the screens, with progress, settings, sound, and routing.
  *
  * Screens are addressed by the URL hash, so the browser's back button works and a link can open
- * a game: #/ (home), #/climb, #/puzzles, #/academy, #/academy/<lesson> and #/play/<game>, where
- * a game is climb-3, puzzle-4, daily-2026-12-20 or free-5-3. Each screen is a function that
+ * a game: #/ (home), #/climb, #/puzzles, #/academy, #/academy/<lesson>, and #/play/<game>, where
+ * a game is climb-3, puzzle-4, daily-2026-12-20, or free-5-3. Each screen is a function that
  * fills the root and returns a cleanup, which runs before the next screen opens.
  *
- * The game's rules, its content and the checks on saved data all come from the Python engine.
+ * The game's rules, its content, and the checks on saved data all come from the Python engine.
  * The App starts it first, then loads what every screen lists: the climb, the puzzles, today's
  * daily puzzle and the lessons.
  *
  * The game runs in English or Hebrew (i18n/). The App picks the language as it starts, from the
  * address, the settings, the product page's pick or the browser, and tells the engine, which
- * writes the coach's words, the lessons and the reviews in it.
+ * writes the coach's words, the lessons, and the reviews in it.
  */
 
 import {
@@ -236,7 +236,7 @@ export class App {
     await this.route();
   }
 
-  /** Changes settings, saves them and tells the open screen. */
+  /** Changes settings, saves them, and tells the open screen. */
   updateSettings(change: Partial<Settings>): void {
     this.applySettings({ ...this.settings, ...change });
     void this.store.save("settings", this.settings);
@@ -262,7 +262,7 @@ export class App {
   }
 
   // --- Shared dialogs ---
-  /** The settings dialog: view, coach, sound, motion and language. */
+  /** The settings dialog: view, coach, sound, motion, and language. */
   async openSettings(): Promise<void> {
     const current = this.settings;
     const words = t().settings;

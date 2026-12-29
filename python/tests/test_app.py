@@ -1,4 +1,4 @@
-"""RingWise: desktop app, API and self-test tests."""
+"""RingWise: desktop app, API, and self-test tests."""
 
 from __future__ import annotations
 

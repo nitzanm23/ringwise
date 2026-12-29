@@ -3,7 +3,7 @@
  *
  * A board solves itself slowly beside the title, with the coach's reason for each move under it,
  * so the first thing a visitor sees is what the game is about. Below are the ways to play, each
- * with the player's progress: the climb, the daily puzzle, the puzzles, the Academy and free
+ * with the player's progress: the climb, the daily puzzle, the puzzles, the Academy, and free
  * play. The website shows the credit lines at the bottom, and the desktop app shows them in About.
  */
 

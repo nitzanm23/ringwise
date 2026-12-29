@@ -270,7 +270,7 @@ export class Board2D implements BoardView {
     );
   }
 
-  /** Builds the scene for a new size: gradients, floor, pegs and one group per disk. */
+  /** Builds the scene for a new size: gradients, floor, pegs, and one group per disk. */
   private build(shape: Layout): void {
     this.shape = shape;
     const { width, height, floor, pegHeight, diskHeight, pegX } = shape;

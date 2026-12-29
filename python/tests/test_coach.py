@@ -1,4 +1,4 @@
-"""RingWise: coach, session and review tests."""
+"""RingWise: coach, session, and review tests."""
 
 from __future__ import annotations
 

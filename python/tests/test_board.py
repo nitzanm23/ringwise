@@ -1,4 +1,4 @@
-"""RingWise: board, solver and recursion tests."""
+"""RingWise: board, solver, and recursion tests."""
 
 from __future__ import annotations
 

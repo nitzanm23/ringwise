@@ -28,7 +28,7 @@ function listHeader(title: string, text: string): HTMLElement {
   );
 }
 
-/** One game in a list, with its size, minimum and best result. */
+/** One game in a list, with its size, minimum, and best result. */
 function gameTile(
   app: App,
   game: Game,

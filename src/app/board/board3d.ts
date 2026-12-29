@@ -2,7 +2,7 @@
  * RingWise: the 3D view, drawn with Three.js.
  *
  * The same layout as the 2D view, turned into a scene: glass rings made by spinning a rounded
- * profile (LatheGeometry), brass pegs, a stone base and a warm light from the front. The play
+ * profile (LatheGeometry), brass pegs, a stone base, and a warm light from the front. The play
  * screen loads this file only when a player picks 3D, so Three.js stays out of the 2D game.
  * The scene renders only when something moves, and dragging the background turns the camera a
  * little within limits, so the board can never end up on its side.
@@ -411,7 +411,7 @@ export class Board3D implements BoardView {
     );
   }
 
-  /** Builds the scene for a new size: base, pegs, labels, goal ring and disks. */
+  /** Builds the scene for a new size: base, pegs, labels, goal ring, and disks. */
   private build(shape: Layout): void {
     this.shape = shape;
     this.world.clear();
