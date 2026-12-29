@@ -135,6 +135,10 @@ flowchart LR
 | `src/i18n/`                    | The language machinery, the screens' messages, the Hebrew product page text          | Browser, desktop game |
 | `packaging/`                   | The PyInstaller spec, app icons, the Windows installer, the macOS disk image         | GitHub Actions        |
 
+### Why the screen has no UI framework
+
+The screen is plain TypeScript, with no React. Most of what it shows is the board, which Three.js draws in 3D, or SVG in the 2D view, and both animate every move with their own code. Around it are four screens, addressed by the URL hash, and a few dialogs: each screen is a function that fills the page and returns a cleanup. A framework such as React would be the usual choice for the menus and dialogs of a larger app, and [MaskLight](https://github.com/nitzanm23/masklight#moving-the-editor-to-react-130) shows that move in 1.3.0. Here the board is the work, and the screens around it stay small enough to build directly.
+
 ---
 
 ## 🧪 Testing
