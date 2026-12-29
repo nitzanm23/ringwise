@@ -1,7 +1,7 @@
 # ringwise
 
 The game engine of [RingWise](https://github.com/nitzanm23/ringwise), the Tower of Hanoi with a
-coach. The rules, the shortest paths, the coach, the scoring, the puzzles and the lessons are all
+coach. The rules, the shortest paths, the coach, the scoring, the puzzles, and the lessons are all
 here, in plain Python with only the standard library. The web game runs this package in the
 browser with Pyodide, and the desktop app runs it in the computer's own Python and shows the
 game's page in a native window.
@@ -18,7 +18,7 @@ ringwise puzzle 3                    # a puzzle from the set, and how to solve i
 | `solver.py`    | Breadth-first search from the goal: the fewest moves from every position               |
 | `recursive.py` | The recursive plan with its open calls, the three-peg formula, Frame-Stewart           |
 | `coach.py`     | The verdict on each move (best, detour, undo, blocked) and hints with their reasons    |
-| `review.py`    | The score out of 100, its four parts with their rules, the stars and the notes          |
+| `review.py`    | The score out of 100, its four parts with their rules, the stars, and the notes          |
 | `session.py`   | One game in progress: lift and drop, undo and redo, hints, Show me                     |
 | `puzzles.py`   | The climb, seeded puzzles, the daily puzzle and free play                              |
 | `lessons.py`   | The Academy's six lessons                                                              |

@@ -256,7 +256,7 @@ export const en: Messages = {
     set: "The set",
     puzzle: (number) => `Puzzle ${number}`,
     academyText:
-      "Six short lessons, from the one rule to the recursion behind every solution. Each has something to read, a board to solve and a question.",
+      "Six short lessons, from the one rule to the recursion behind every solution. Each has something to read, a board to solve, and a question.",
     notStarted: "Not started",
     locked: "Solve the step before",
     best: (moves) => `Best ${moves}`,

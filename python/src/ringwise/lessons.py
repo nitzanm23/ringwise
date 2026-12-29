@@ -73,7 +73,7 @@ LESSONS: tuple[Lesson, ...] = (
                     "You can only move the top disk of a peg, and a disk can only land on an empty "
                     "peg or on a larger disk. That is the only rule.",
                     "Click a peg to lift its top disk, then click where it should go. You can also "
-                    "drag it, or use the keys 1, 2 and 3.",
+                    "drag it, or use the keys 1, 2, and 3.",
                 ),
                 board=(3, 3, (0, 0, 0), 2),
             ),
@@ -190,7 +190,7 @@ LESSONS: tuple[Lesson, ...] = (
                 paragraphs=(
                     "If T(n) is the number of moves for n disks, the plan says T(n) = T(n - 1) + 1 "
                     "+ T(n - 1), which is 2 T(n - 1) + 1.",
-                    "Starting from T(1) = 1, that gives 1, 3, 7, 15, 31 and so on. Each is one "
+                    "Starting from T(1) = 1, that gives 1, 3, 7, 15, 31, and so on. Each is one "
                     "less than a power of two: T(n) = 2^n - 1.",
                     "Ten disks take 1,023 moves. The legend's 64 golden disks would take about "
                     "585 billion years at one move a second.",
@@ -227,7 +227,7 @@ LESSONS: tuple[Lesson, ...] = (
                     "1st, the 3rd, the 5th. On the even moves there is always exactly one legal "
                     "move that doesn't touch it.",
                     "The smallest disk also travels in a fixed circle. With an odd number of disks "
-                    "it goes A, C, B, A and so on. With an even number it goes A, B, C, A.",
+                    "it goes A, C, B, A, and so on. With an even number it goes A, B, C, A.",
                     "So you can solve any stack with two habits: move the smallest disk one step "
                     "around its circle, then make the only other move.",
                 ),
@@ -245,7 +245,7 @@ LESSONS: tuple[Lesson, ...] = (
                 "the first move?",
                 options=("Peg B", "Peg C"),
                 answer=1,
-                explanation="Five is odd, so the smallest disk circles A, C, B and its first move "
+                explanation="Five is odd, so the smallest disk circles A, C, B, and its first move "
                 "is to C.",
             ),
         ),
