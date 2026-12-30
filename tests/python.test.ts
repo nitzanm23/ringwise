@@ -24,7 +24,7 @@ describe("the package in Pyodide", () => {
     expect(versions.Python).toMatch(/^3\.\d+/);
   });
 
-  it("lists the climb, the puzzles and the daily puzzle for a date", async () => {
+  it("lists the climb, the puzzles, and the daily puzzle for a date", async () => {
     const catalog = await engine.call("catalog", "2026-12-20");
     expect(catalog.climb).toHaveLength(10);
     expect(catalog.climb[0]).toEqual({

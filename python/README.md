@@ -20,7 +20,7 @@ ringwise puzzle 3                    # a puzzle from the set, and how to solve i
 | `coach.py`     | The verdict on each move (best, detour, undo, blocked) and hints with their reasons    |
 | `review.py`    | The score out of 100, its four parts with their rules, the stars, and the notes          |
 | `session.py`   | One game in progress: lift and drop, undo and redo, hints, Show me                     |
-| `puzzles.py`   | The climb, seeded puzzles, the daily puzzle and free play                              |
+| `puzzles.py`   | The climb, seeded puzzles, the daily puzzle, and free play                              |
 | `lessons.py`   | The Academy's six lessons                                                              |
 | `progress.py`  | Checks saved progress and settings, and records games and lessons                      |
 | `engine.py`    | Every call the page makes, as JSON in and JSON out, through an allowlist               |

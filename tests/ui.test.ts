@@ -18,7 +18,7 @@ describe("keyboard shortcuts", () => {
     expect(commandFor({ key: "4" }, 4)).toEqual({ kind: "peg", peg: 3 });
   });
 
-  it("move the cursor and lift or drop with the arrows, Enter and Space", () => {
+  it("move the cursor and lift or drop with the arrows, Enter, and Space", () => {
     expect(commandFor({ key: "ArrowLeft" }, 3)).toEqual({
       kind: "cursor",
       step: -1,
@@ -89,7 +89,7 @@ describe("the board layout", () => {
     expect(restingPoint(shape, 1, 0).x).toBe(shape.pegX[1]);
   });
 
-  it("moves a disk up, across and down, through the hover height", () => {
+  it("moves a disk up, across, and down, through the hover height", () => {
     const path = movePath({ x: 100, y: 400 }, { x: 700, y: 420 }, 100);
     expect(path(0)).toEqual({ x: 100, y: 400 });
     expect(path(1)).toEqual({ x: 700, y: 420 });

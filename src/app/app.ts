@@ -76,7 +76,7 @@ const pageStorage = () => (__DESKTOP__ ? null : browserStorage());
 export class App {
   progress: Progress = { best: {}, lessons: {}, history: [] };
   settings: Settings = { ...STARTING_SETTINGS };
-  /** The climb, the puzzles, today's daily puzzle and the size limits. */
+  /** The climb, the puzzles, today's daily puzzle, and the size limits. */
   catalog!: Catalog;
   lessons: Lesson[] = [];
   /** How many steps of the climb are open. */
